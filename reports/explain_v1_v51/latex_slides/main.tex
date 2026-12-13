@@ -36,7 +36,7 @@
       Test & \TestRows\\\bottomrule
     \end{tabular}
     \par\vspace{4mm}
-    \fact{Tỷ lệ gian lận: \PositivePct\%}
+    \metricvalue{Tỷ lệ gian lận: \PositivePct\%}
   \end{column}
   \begin{column}{.39\textwidth}
     \paneltitle{Đầu vào}
@@ -237,9 +237,9 @@ D2 & CatBoost & Điều chỉnh trên điểm nền GLM\\\bottomrule
   \end{column}
   \begin{column}{.28\textwidth}
     \paneltitle{Pooled OOF}
-    V1\par\fact{\VoneAUC}\par\vspace{3mm}
-    V3\par\fact{\VthreeAUC}\par\vspace{3mm}
-    Chênh lệch\par\fact{+\AUCdelta}\par\vspace{3mm}
+    V1\par\metricvalue{\VoneAUC}\par\vspace{3mm}
+    V3\par\metricvalue{\VthreeAUC}\par\vspace{3mm}
+    Chênh lệch\par\metricvalue{+\AUCdelta}\par\vspace{3mm}
     {\small\color{Slate}Gain theo fold khác nhau. Trục AUC đã phóng to.}
   \end{column}
 \end{columns}
