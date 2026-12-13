@@ -1,0 +1,186 @@
+NB44 — OUTER FOLD 0 HOÀN TẤT: KẾT QUẢ KIỂM LẠI — 12/12/2026
+
+KẾT LUẬN
+
+Lượt resume đã hoàn tất outer fold 0. Cả C68 và M có dự đoán cho 139.992
+ dòng held-out, gồm 2.337 ca fraud. Blend C68/M 50/50 có AUC cao nhất
+trong bốn công thức cố định được báo cáo ở fold này: 0,950570630716.
+
+So với C68, delta AUC = +0,000309468704 (+309,469 ppm; +3,095 bp).
+Khoảng tin cậy 95% paired DeLong: [+0,000055004128; +0,000563933280].
+Đây là bằng chứng tích cực trên một fold theo so sánh chính đã đăng ký.
+So với M riêng và 75/25, CI đều còn chứa 0; chưa xác lập 50/50 là tối ưu.
+
+Trạng thái: OUTER_FOLD_COMPLETE_FULL_INCOMPLETE.
+- stage_complete = True; full_outer_complete = False.
+- Đã hoàn tất: [0]. Coverage: 139992/699960 = 20%.
+- 559.968 dòng còn lại vẫn NaN; chưa có OOF đầy đủ cho toàn bộ train.
+
+NHẬN DIỆN ARTIFACT
+
+File: outputs_kaggle/results_nb44_sucess.zip (giữ nguyên tên người dùng).
+Kích thước: 23.213.312 bytes; 22 entries; 57.909.128 bytes khi giải nén.
+SHA-256: a8c8fb938535dfebc70ed447ba94a887ad4fec4693067af9d93e3095c4afd0ff
+Engine: 4dae78c72ba830f2077fbfe05623d7aa71f82488c870ab9876b76c6dd74907a6
+
+Đây là gói recovery trực tiếp: recovery_index.json nằm ở root và đánh
+chỉ mục 21 data members. Context, source, data và môi trường khớp với
+lần chạy dở ngày 10/12. Hai pipeline hoàn chỉnh cùng fit trên 559.968 ID
+và dự đoán 139.992 ID held-out của outer fold 0, theo SKF5 shuffle/seed42.
+Không dùng dự đoán test/full-refit để tự tạo OOF.
+
+KẾT QUẢ TÍNH LẠI ĐỘC LẬP TRÊN OUTER FOLD 0
+
+Recipe                    ROC-AUC          Logloss         Brier
+C68                       0,950261162012   0,044659287179  0,010838881963
+M                         0,950503403430   0,044631934728  0,010837768058
+C68/M 75/25               0,950463136067   0,044605500459  0,010829127634
+C68/M 50/50               0,950570630716   0,044582850352  0,010825491169
+
+Blend áp dụng trên logit, epsilon = 1e-12. Kiểm lại bằng công thức odds
+độc lập: sai số tối đa 50/50 = 1,1102230246251565e-16; 75/25 =
+1,6653345369377348e-16. Đọc CSV với float_precision=round_trip: hai cột
+endpoint trong outer_oof.csv bằng chính xác query.npz đã commit.
+Logloss được tính với clip 1e-12.
+
+So sánh                    Delta (ppm)      CI 95% (ppm)                p thô
+50/50 − C68                +309,469         [+55,004; +563,933]        0,01714
+50/50 − M                  +67,227          [−181,044; +315,499]       0,59561
+50/50 − 75/25              +107,495         [−18,867; +233,856]        0,09545
+
+Metric chính đã đăng ký là trung bình delta AUC từng fold của 50/50 so
+với C68. Hiện chỉ có một fold nên mean-fold và pooled trên phần đã có
+prediction trùng nhau. CI ở trên có điều kiện theo các fitted scores;
+không phải CI mô tả biến thiên qua 5 lần train. CI chưa bao gồm training
+randomness, lựa chọn mô hình trong lịch sử, hoặc bất định khi chuyển từ
+80% train sang mô hình refit toàn bộ dữ liệu. p thô không hiệu chỉnh toàn
+bộ quá trình nghiên cứu. Không dùng so sánh phụ để chọn lại alpha.
+
+METRIC PHỤ CHO BÁO CÁO, CHỈ MÔ TẢ
+
+Recipe                    AP (grouped ties)  TP@top2%       Recall@top2%
+C68                       0,523684463        1271           54,385965%
+M                         0,523727771        1278           54,685494%
+75/25                     0,524329410        1275           54,557125%
+50/50                     0,524550635        1282           54,856654%
+
+Top 2% lấy ceil(0,02 × 139992) = 2800 ID. Không có ties tại biên; mỗi
+vector có 139.992 giá trị khác nhau. 50/50 bắt được thêm 11 fraud so với
+C68 và thêm 4 so với M trong cùng top 2800. Đây là metric thăm dò, chưa
+có CI cho AP/Recall và không thay đổi metric chính ROC-AUC.
+
+Không so trực tiếp bảng này với H186656 của NB39 hoặc M legacy OOF
+699960: chúng khác ID, tỷ lệ dữ liệu fit và cách validation. Không cộng
+H cũ vào outer fold 0 như một fold độc lập vì các tập có thể chồng nhau.
+
+RESUME ĐÃ TÁI DÙNG ĐÚNG GÌ
+
+- C68: query.npz/query_commit giữ nguyên byte, 12 manifest records giữ
+  nguyên nội dung so với lần chạy dở. C68 đã xong không bị train lại.
+- M: 55 cache records cũ giữ nguyên hash/schema, gồm 25 main units và
+  30 GLM helpers. Log xác nhận tái dùng 10 AUX, 10 F02e và 5 F03a;
+  tổng 25 lần main cache guard tái dùng dữ liệu.
+- Chạy thêm 26 main units: F03a_fold5..9, RealMLP 10 folds, EBM 10 folds
+  và một full refit. Cả 26 đã commit; outer fold 0 đủ 63 main units.
+- Manifest M có 81 records = 51 main + 30 helpers. Numeric payloads đã
+  được compact sau khi query commit. Gói 23 MB là phù hợp với chính sách
+  này. Audit xác minh metadata của 81 records và hai query thực tế;
+  không đọc lại 81 numeric caches đã bị xóa, không replay toàn pipeline M.
+- Thử loader thật trên gói mới, cấm write_scope: cả hai endpoint trả về
+  REUSED_QUERY với vector không đổi. Không fit estimator trên local.
+
+Phiên resume: 3695,130 giây ≈ 1 giờ 01 phút 35 giây.
+Riêng worker M trong phiên resume: 3615,398 giây.
+Lần chạy dở trước: 14418,126 giây.
+Tổng hai phiên: 18113,255 giây ≈ 5 giờ 01 phút 53 giây cho outer fold 0.
+Ước lượng trước đó 1–2 giờ để resume phù hợp với thời gian thực tế.
+
+total_runtime_s = 3574,3 trong M final_metrics chỉ là thời gian phần nội
+bộ của lần resume, không phải toàn bộ thời gian M hoặc toàn outer fold.
+
+CẢNH BÁO LOG VÀ MÔ TẢ STORAGE
+
+Worker log có hai traceback KeyError từ joblib/loky resource_tracker
+trong EBM folds 1/2. Cả hai fold vẫn hoàn tất; manifest đủ 10 EBM, worker
+đi đến full refit/export/COMPLETE và final query hợp lệ, không NaN.
+Không gọi log là sạch hoàn toàn. Chưa thấy bằng chứng các lỗi dọn dẹp
+nền này làm hỏng dự đoán; không cần train lại chỉ để xóa cảnh báo.
+
+Cụm “float64 checkpoint storage” trong report65/66 mô tả quá rộng.
+Adapter thực tế bỏ downcast float32 bắt buộc, giữ dtype của kết quả mới.
+RealMLP predict_proba tự trả float32 nên fold caches NN là float32;
+EBM và full-refit arrays được ghi float64. Đây khớp source đã pin.
+Context string “float64-storage-original-fresh-memory” giữ nguyên để
+cache tương thích; cách mô tả chuẩn là “giữ độ chính xác in-memory”.
+
+Audit đầu dừng ở assertion yêu cầu mọi NN cache là float64. Sau khi đọc
+source/schema, đã sửa giả định của auditor và chạy lại process mới PASS.
+Không sửa notebook, hyperparameter, cache, CSV hoặc metric để làm PASS.
+
+LEADERBOARD VÀ CÁC MỐC CẦN GIỮ RIÊNG
+
+R70 ghi xác nhận trực tiếp mới nhất của người dùng: NB37 Private
+0,94893 / Public 0,95240. Giữ đây là thông tin điểm mới nhất.
+
+Field private_score_user_reported=0,94882 trong NB44 vẫn là metadata
+hardcode từ bàn giao 08/12. Hai CSV test output là bản tham chiếu lịch
+sử có SHA fe29192b...97f0. Không tự gán điểm 0,94893 cho một SHA cụ thể
+khi chưa có mapping. Validation này không tạo candidate CSV hoặc điểm
+Public/Private mới.
+
+M internal meta-OOF trên 559.968 outer-fit rows = 0,95138365825 trong log
+là legacy internal meta-CV. Nó khác M outer-held AUC = 0,95050340343 và
+khác M legacy meta-OOF trên 699.960 rows = 0,9517736692. Chỉ bảng outer-held
+ở trên so sánh đúng cùng ID/fold. Chưa có endpoint A/B matched outer;
+NB44 chưa chứng minh vượt A/B trên whole OOF hoặc Private.
+
+QUYẾT ĐỊNH VÀ BƯỚC TIẾP THEO
+
+Giữ fixed 50/50 làm đối tượng đánh giá. Kết quả so với C68 trên fold 0
+có CI có điều kiện dương, đủ cơ sở tiếp tục thiết kế cố định để đo độ ổn
+định. Chưa đủ cơ sở tuyên bố mô hình thắng toàn bài hoặc đổi weight.
+
+Để hoàn tất 5 outer folds cho report: dùng chính notebook 44, gắn input
+competition + NB37 references như trước và results_nb44_sucess.zip mới.
+Đặt NB44_RESUME_PATH trỏ gói mới; FOLD_TO_RUN=1. Giữ cap 14400 giây /
+63 started units và cùng T4/package context. Fold 0 đã có được giữ lại,
+report sẽ cộng dồn. Dùng ZIP thành công mới làm nguồn resume chính.
+
+Còn 4 folds. Ngoại suy từ thời gian outer fold 0 là khoảng 20 giờ bổ sung
+để lên kế hoạch, không phải thời gian bảo đảm hoặc dự báo cả 4 folds đều
+có gain. Có thể vẫn cần resume khi một phiên chạm cap 4 giờ.
+Nếu dừng ở đây, report phải ghi rõ “outer fold 0, 139.992 held-out rows”.
+Không chọn chỉ các fold có kết quả đẹp hoặc đổi protocol theo điểm vừa xem.
+
+ĐOẠN VĂN CÓ THỂ ĐƯA VÀO REPORT
+
+“Trên outer fold đầu tiên của protocol SKF5 (seed42), mỗi pipeline hoàn
+chỉnh được fit bằng 559.968 dòng và đánh giá trên 139.992 dòng held-out
+chung. Fixed blend C68/M 50/50 trên logit đạt ROC-AUC 0,95057063, so với
+C68 0,95026116; chênh lệch 0,00030947 với paired DeLong conditional 95% CI
+[0,00005500; 0,00056393]. So với M và 75/25, CI của chênh lệch vẫn chứa 0.
+Kết quả này chỉ bao gồm outer fold 0, chưa là OOF toàn bộ 699.960 dòng,
+và chưa xác lập tỷ lệ tối ưu hoặc mức tăng Private. CI có điều kiện theo
+fitted scores, chưa bao gồm toàn bộ training/selection uncertainty.”
+
+KIỂM CHỨNG LOCAL
+
+Fresh process audit_completed_outer0_20261212.py: EXIT0; 390 checks PASS;
+21,406 giây nội bộ; 0 model fits; không thực thi code nhận trong ZIP.
+Đã kiểm SHA/CRC/index 22 entries/21 data hashes; tính liên tục của data,
+source, môi trường và scope; toàn bộ ID/fold/labels chuẩn; NPZ với
+allow_pickle=False, shape/probability/ID; hai blend bằng odds độc lập;
+AUC bằng Mann–Whitney average-rank và paired CI bằng midranks, khác cách
+binary-search placements trong notebook. Pooled/per-fold/macro metrics,
+logloss và Brier khớp artifact trong 1e-12. AP grouped-threshold có kiểm
+chứng ví dụ nhỏ. Reference CSV đủ 299.984 ID, đúng sample/schema/thứ tự,
+ID duy nhất, hữu hạn trong [0,1], khớp SHA champion lịch sử.
+
+Evidence: outputs/44_fixed_champion_validation/received_20261212_success/
+- audit_result.json, audit_checks.json, archive_inventory.json
+- independent_outer0_metrics.csv, independent_paired_comparisons.csv
+- Bản sao summary/report/fold metrics/log/context/internal metrics gốc
+Script và log nằm trong outputs/44_fixed_champion_validation/.
+
+Không thay đổi notebook/CSV/ZIP gốc, không thêm notebook hoặc thí nghiệm.
+Không chạy Kaggle CLI/API/browser/push/submit hoặc FULL local.

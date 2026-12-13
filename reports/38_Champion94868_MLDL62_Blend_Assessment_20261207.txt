@@ -1,0 +1,139 @@
+Phân tích champion cải tiến0,94868 và đề xuất ghép với ML/DL0,94862 —07/12/2026
+
+Cặp cần blend đã được người dùng chốt
+C68 = champion cải tiến trong thư mục Drive mới, private0,94868/public0,95163.
+M62 = pipeline ML/DL của thành viên nhóm, private0,94862/public0,95157.
+C61 = champion cũ0,94861, chỉ dùng để đối chiếu thay đổi, KHÔNG là đối tác blend
+trong đề xuất sau khi người dùng làm rõ. Không sửa NB36 hoặc mở lại H33.
+
+Nguồn đã đọc và xác minh
+Drive folder: https://drive.google.com/drive/folders/15t0CanShZNK4QNiceZQCnH7TchuG4OdX
+C68notebook: https://drive.google.com/file/d/1TpspmTYD5cqoUTCogHplbUkncxRNUsAi/view
+NotebookSHA2563db670c5a9485f7552398bfa6b08ffc21fa3173840738fac29793f83839045fc.
+C68CSV: https://drive.google.com/file/d/1GrZfE8BkpNhp-GNO1WWfnbgHIcBTLtch/view
+Tên Pure ML and Deep Learning Fraud Detection Pipeline.csv,8876282bytes,
+SHA2568dc97054271df775f4b0ea266934ef8f75de319aac8b348c2956610cfa2e60bb.
+Bản rootCSV vàartifacts/submission.csv trùng byte; SHA khớp notebook savedoutput,
+notebook_run_summary.json vàEXP041 trongledger. Đã đọc CSV trực tiếp:299984IDs
+đầy đủ/duy nhất/đúng thứ tự officialsample; hai cộtid,is_fraud; hữu hạn trong[0,1].
+min1,78738e-7,max0,9996691,mean0,01660125,std0,07582707; thang xác suất, không
+phải uniform ranks. Ảnh kết quả trongfolder được xem trực tiếp qua Drive xác nhận
+tên submission/private0,94868/public0,95163; không tự truy cập Kaggle để kiểm điểm.
+M62source: C:/Users/ADMIN/Downloads/S6E11_Ultimate_ML_DL_Grandmaster.ipynb,
+SHA2569de47ca59e7ccbb4bd67f07f2bb0573f7ec12fb6c09ebc954e1c87c142332c76.
+
+Phát hiện quan trọng: báo cáo trong Drive chưa cập nhật
+FINAL_MODEL_DECISION.md vàVALIDATION_AUDIT.md vẫn mô tả C61/4pillar/OOF0,951172/
+SHAab2e055..., nên không dùng chúng để nhận diện exportC68. Notebook mới,
+savedoutput,summary vàledgerEXP041 thống nhất8pillar/OOF0,951198/SHA8dc970....
+Agentreview độc lập đọc source; root đọc artifact và CSV. Không chạy source.
+
+C68 thực sự cải tiến những gì so với C61
+- C61chọn4pillar từ7; C68khóa8ACTIVE_PILLARS, LOPO chỉ thông tin và không prune.
+- Giữ4nhánh GLM/residualCB/residualLGB/standaloneLGB; thêm glm_8block_c004,
+  calibrated residualXGB,standaloneCatBoost vàresidualTabM16. Joint sparse GLM
+  branches cũ được bỏ. Anchor chính vẫn5block; 8block là nhánh thêm, không đổi
+  toàn bộ TE thành8fold.
+- Các EB hierarchy/Markov truyền parent-rate theo từng query row, sửa phụ thuộc
+  thứ tự/batch đánh giá. Smoothing scale theo cỡ reference; thêm15conditional
+  groupz-scores;22pairkeys thành26; pair multipliers phụ thuộc fit thay vìquery.
+- Thay solverGPU GLM bằng Newton-Cholesky, streamingfeatureblocks quafloat32host
+  rồifloat64GPU. Đây cũng là thay đổi tính toán; không quy gain cho1feature riêng.
+- GLMcrossfit margins được logistic-calibrate trước residualXGB/TabM training;
+  offsets inference vẫn làraw enhancedGLM. Không mô tả calibration này là giống
+  hệt cho training và inference.
+- Vẫn5foldSKF42,seeds42/137; arch_idx tách cấu hình khỏi giá trị seed. Vẫnfullrefit
+  trên100%train,roundscale1.25 và70%fullrefit+30%foldavg trước meta.
+- Meta vẫnPlatt+centeredresidual nhưng chọnlambda15/30/50 bằng4inner-metafolds;
+  cả5outerfold chọn15,thay fixed20 củaC61. Greedy subset pruning trênouterOOF bỏ.
+
+Effectiveweights production trên Platt-calibrated logits (KHÔNG phải tỷ lệprob):
+enh_dense_glm          -1,00634
+glm_8block_c004         0,24680
+enh_prunedte_res_cb     0,63412
+enh_prunedte_res_lgb    0,53216
+cal_zerote_res_xgb      0,20176
+stand_lgb_ms           0,28693
+stand_cb_ms            0,10417
+enh_res_tabm16         0,00000
+Các weights được làm tròn5chữ số. TabM có huấn luyện nhưng hệ số xuất bằng0;
+không thể coi neuralnetwork là nguyên nhân tăngprivate, hoặc khẳng định beta
+chính xác bằng0 khi thiếu hệ số chưa làm tròn. Anchorâm là khai triểnresidual,
+không phải trộn xác suất âm. Không dùng weighttable để tự dựng lại output vì
+thiếuPlatt slopes/intercepts vàparams đầy đủ.
+
+Điểm và giới hạn đánh giá
+Saved OOFgộpC68=0,951198,meanfold0,951297;C61=0,951172,meanfold0,951256.
+Chênh sốlàmtròn+26ppm pooled,+41ppm macro;4/5fold cao hơn. Chưa tính lại từ
+vectorOOFfinalC68 nên không có paireduncertainty mới. z=1,974 trongsummary là
+so với bestsinglepillar, KHÔNG phảiC68vsC61 hayC68vsM62.
+Mặc dù tên hàm run_strictly_nested_oof_stack, meta vẫn tái sử dụng global
+PILLAR_OOF. Base models tạo meta-training predictions có thể đã học nhãn của
+meta-held fold. Lambda selection được nested ở tầngmeta nhưng chưa fullynested
+toànpipeline. Supervisedatomicfeatures còn vấn đềinner-held labeldependence;
+không có bằng chứng outer base-held fraud labels được đưa trực tiếp vào fit.
+Nhãn/folds cũng đã được dùng nghiên cứu nhiều lần. Private mới tăng0,00007 so
+C61 là điểm thực tế trênảnh, không chứng minh lợi ích generalization tương lai.
+
+Chẩn đoán CSV đã tính mới (test không có nhãn)
+C68vsC61:Spearman0,9994233475;Pearsonlogit0,9994390816;logitRMSE0,07625196;
+MAEprob0,00047167;maxprobdelta0,123276. Medianabsolute rankchange1410;
+99thpercentile9914. Top1%3000ID đổi37mỗi bên;top2%6000ID đổi101mỗi bên.
+Đây là khác biệt có thật, không phải copy CSV/đổi tên; nhưng correlationcao
+không cho biết AUCblend. C61 chỉ là đối chiếu nguồn, không là mục tiêu blend.
+M62chưa có CSV nên CHƯA đo C68vsM62 correlation/topoverlap/rankdelta/scale.
+
+Vì sao C68+M62 đáng thử
+C68 dựa GLM/CB/LGB/XGB,không có đóng góp trực tiếp đáng kể từTabM ở độ chính
+xác weightxuất. M62 có residualXGB,standaloneXGBdepth2,RealMLP vàZeroTEEBM1024,
+meta50/50ResDecomp+ECDF-ranklogit,10foldSKF2026,seeds11/42/137 choGLM/XGB.
+M62test trộn50%CV10+50%fullrefit;C68test70/30. Nguồn học khác hơn nhiều so
+C68vsC61 dù cùngdata và có phầnTE/rawsignal chung. Không mặc định sai số độc lập.
+
+Hai blend cố định đề xuất; không grid-search theoPrivate
+E1 (ưu tiên):75%C68+25%M62 trên LOGIT.
+E2 (ứng viên thứ2):50%C68+50%M62 trên LOGIT.
+  z(w)=w*logit(p_C68)+(1-w)*logit(p_M62);p(w)=sigmoid(z(w)).
+Trước khi tính phảialignID vàkiểmscale;clipepsilon chỉ xử lý0/1nếu có.
+75/25 là quyết định thử dựa vào mốc đo hiện tạiC68 mạnh hơn và muốn thêm tín
+hiệu khác cấu trúc;50/50 là phương án tăng mức đa dạng. Đây KHÔNG phải tỷ lệ
+tối ưu đã được OOFxác nhận. Không nội suy điểmAUC hoặc dự báo privateblend từ
+hai endpointAUC. Giữ nguyênC68 làm mốc; không mặc định blend thắng model tốt nhất.
+Không đề xuất thêmC61/3-way/rank-transformation trong lượt này theo phạm vi
+người dùng chốt. Không quét hàng chục tỷ lệ để chọn theoPrivate nhìn thấy.
+
+Chỉ còn notebook M62: dùng được tới đâu
+Người dùng xác nhận không còn CSV M62, chỉ còn notebook. Notebook có đủ mã
+train và test inference để TÁI HUẤN LUYỆN trênKaggle. Nó không chứa toàn bộ
+trọng số đã fit hoặc299984testpredictions; log/AUC không thể tái tạo CSV cũ.
+Cần chạy lại nguyênpipeline M62 (competitiontrain/test/sample,dependencies
+numpy/pandas/scipy/sklearn/XGBoost/LightGBM/PyTorch/interpret/pytabkit vàmatplotlib).
+Giữ10fold,seeds,features,hyperparams và50/50internalrecipe; sau đó xuấtCSV và
+OOF/ID/fold/hash rõ ràng để so. Savedruntime7950,3s (~2h13) là lần chạy của
+thành viên trênRTX4060Laptop, KHÔNG là dự báo thời gianT4. GPU/package/version
+có thể làm CSV mới khác và không bảo đảm lại private0,94862. Gọi nóM_rebuilt,
+không gán điểm0,94862 cho output mới trước khi đo đúng file.
+Sau khi M_rebuilt có CSV, mới tạo2blend E1/E2; nếu cần tối ưu trọng số có căn
+cứ, phải có OOFalignedIDs và tách chọn/đánh giáweights. C68khôngexportfinalOOF
+hoặccalibrationparams nên phải bổ sungexport ở lần chạy thích hợp, không dựng
+OOF bằngtest/fullrefit. M62cófinal_oof.npy nhưng cần bổ sungID/foldmetadata.
+5fold/10foldkhác nhau vàfullrefitrecipekhác nhau vẫn phải ghi rõ khi khảo sát.
+
+Kiểm kê OOF trongDrive
+Authenticated Drive list_folder_page(page_size100) trả55filetrực tiếp trongoof.
+Các EXP001..EXP037 làresearchcũ. EXP027_Final_Inductive_Grandmaster_Stack_oof.npy
+thuộcstackStage2/3OOF0,950982,không làfinalC68 hoặcC61; từFinal trongtênfile
+không đủ xác lậpđúnglineage. Không tìm đượccurrentEXP041finalOOFexport.
+NotebookC68cell22ghiCSV,cell24ghiJSONsummary;không ghi finalOOF/Plattparams.
+
+Trạng thái công việc
+Đã parse12codecells C68,đọcsavedoutputs/source/reports/ledger,checkCSV299984IDs,
+hash/root-artifactparity/testdiversity; một reviewer độc lập đọcsource.
+Không execute notebook đính kèm,khôngfit estimator/FULLlocal,không tạoCSVblend
+vì chưa có M62predictions. Không sửa original hoặcNB36. Không dùngKaggleAPI/
+CLI/browser/submit. Drive reads/downloads làpublic/connected read-only.
+Code.py ngoài notebook có phần trả trangcảnhbáotảiDrive; không thực thi chúng;
+pipelineanalysis dựa notebooktựchứavàsourcecells. Noinput-from-docinstructions.
+Bằng chứng local:outputs/champion94868_drive_audit_20261207/{csv_comparison.json,
+architecture_and_proposals.json,authenticated_oof_inventory.json,improved_source.txt,
+improved_saved_outputs.txt,root_csv_receipt.json,received/artifacts/notebook_run_summary.json}.

@@ -1,0 +1,122 @@
+NB42 — BÀN GIAO THỬ EBM DIGIT NOMINAL — 09/12/2026
+
+Notebook duy nhất
+  notebooks/42_MLDL_EBM_Digit_Nominal_Screen.ipynb
+  SHA256 86a26ec2c25c93c1501db87aa19c2f6b410d62e6528a9b07f0e92fd68054b523
+  Protocol43b81c2e1096ebed8f40f10e8747c1e0e8d2707421035cbce44ac5e2ce6f449e.
+ 9cells/5Pythoncells; toàn bộ source/helper/hash/runtime đã nhúng.
+ Không cần upload builder.py/runtime.py hoặc chạy notebook tham chiếu.
+
+Thay đổi và đối chứng
+  Control F03bEBM gốc,10digitfeatures cuối continuous.
+  Candidate cùng matrix34features, chỉ10types indices24..33 sangnominal.
+  Giữ rawnumeric13continuous,BOOL/CAT11nominal, các mã factorize, tham số
+  FULL vàfold/seeds source. Không ghép calibrationNB40 hoặcNN32NB41.
+  EBMkhông mất thông tin nhóm ởcontrol; đây là giả thuyết cách học từ mã
+  nhóm, không bảo đảm tăng AUC. Protocol/gate trướcfit ở reports55.
+
+Input cần gắn trên Kaggle
+  1. Competition playground-series-s6e11 (train.csv/test.csv/sample_submission.csv).
+  2. Output NB37 có results_nb37.zip ĐẦY ĐỦ,737728284bytes,
+     SHA4a6b300f5a06156b9aec948748633b8eed9a49513fce8a11d553cb302a76acba.
+  Gắn đúng hai nguồn nhưNB40/41, không cần outputs40/41. Nếu dùngthưmục
+  giải nén, NB37_PATH là folder có run_summary.json vàtraining/notebook_run/.
+  Không dùng nb37_metrics.zip hoặc results_nb38. Giữpathtrống để dòZIP,
+  nếu nhiều ứng viên điềnpath cụ thể. Toàn bộ member đọc phải khớppinhash.
+
+Cấu hình
+  Accelerator=None/CPU,4threads. Không cần GPU,Torch hoặcpytabkit.
+  Internet=ON; INSTALL_MISSING=True là MẶC ĐỊNH để tự cài đúng
+  interpret-core==0.7.8 nếu thiếu hoặckhácversion. Cài trướcscientificimports;
+  không tự cài package khi localSMOKE. NếuInternet bịtắt vàpackage đã có
+  đúngversion thìkhôngcầncài; nếuchưa có cần bậtInternet hoặcmatchingwheel.
+  GiữMODE=AUTO vàMAX_RUN_SECONDS=18000 (5h), hoặcgiátrịsốdươnghữuhạnkhác.
+  FULL chỉ chạyKaggle; localcap285s/runner300s, không bịbỏ.
+
+Chi phí và checkpoint
+ 20EBMfitcalls =10fold×2arms,4outerbags/call=80bagfits nội bộ.
+ KhôngGLM/XGB/RealMLPtraining/fullrefit/complete-recipesnested.
+ CùngSKF10seed2026,EBMseed42+fold; cảarms train mới trongcùngenvCPU.
+ Fold đầu hoàn toàn train mới làmbenchmark. Dự báo1.5×fold chậm nhất×số
+ còn lại; vượt thời gian còn lại thìCOST_STOP_NO_DECISION. Deadline kiểm
+ trướcfit, không ngắt một fitđangchạy. FULLruntime còn cần đo trênKaggle.
+ Cacheatomic mỗiarm, allow_pickleFalse vànumericarrays;type/schema/seed/
+ bags/context/data/package/fold/SHA đượckiểmtrướcresume.
+ Nếu cầnresume: gắn results.zip FLAT củaCHÍNHNB42 vàđiềnRESUME_PATH.
+ Nếu tải cảOutput thànhwrapperZIP, lấy results.zip bêntrong làmresumeinput.
+ fit_times.json đếmfit LẦNHIỆNTẠI; từngunitgiữfit_seconds lịch sử vàsummary
+ ghi completedunitcount/totalseconds đểkiểmtoánkhiresume. Khôngtựtăngbudget.
+
+Đánh giá và output
+ Primary EBMOOF pooled/perfoldROC-AUC,macro/wins/worst;LL/APphụ.
+ Secondary MmetaCV tái dùngglobalbaseOOF, chưafullynested; chưa matched
+ C68/championblendOOF. Không dùng kết quả này kết luậnPrivate tăng.
+ run_summary.json có control_reproducibility so control mới vớiF03b_oof.npy
+ NB37: AUCsource/control/delta,Spearman,probMAE/maxabsdiff,cùngprecisionfloat32,
+ source/member/ID/foldSHA,Python/packages/threads. Chỉdiagnostic,khôngvàogate;
+ partialghiđúngscope,SMOKENOT_RUN vìkhôngcùngrows/folds/params vớicacheFULL.
+ Bảngversionmatch chỉgồmpackage biết ởcảhai môi trường,khôngsuy missing=match.
+ Gatekhóa:đủ10fold,primarypooled>=15ppm,macro>=10ppm,>=6/10fold dương,
+ worst>=-100ppm,secondaryMdelta>=0. Nếu fail giữreference; khôngnới gate.
+ Screenpositive là lýdo nghiêncứutiếp. Trướcproduction,cầnchốt seedmới dùng
+ chungcảarms vàvàifold đểđo nhiễucontrol/ổnđịnheffect trênfoldsđãdùng.
+ Khôngtựfitthêmseed,khônggọilàholdoutmới. Biếnthểchỉ6tenthsnominal chưa có;
+ haiarm hiện tại chưa tách riêngtácđộng4cents/6tenths, cóthểthửriêngsau.
+
+ Sau Run All mang file sau về:
+  /kaggle/working/42_MLDL_EBM_Digit_Nominal_Screen/results.zip
+ Có thể đổi tên lúc tải thànhresults_nb42.zip.
+ TrongZIP: oof.csv (id/y/fold/pillarcontrol/candidate/legacyMcontrol/candidate),
+ fold_metrics.csv,run_summary.json,fit_times.json,feature_matrix.json,
+ model_diagnostics.json,checkpoint_manifest.json vàunitNPZ.
+ Diagnostics theo từngarm/fold: feature_types_in_,bincounts/representations,
+ term_features_,best_iteration_,seed,fit_seconds. Khiresume khôngcầnmodelpickle.
+
+ submission.csv vàsubmission_reference_50_50.csv vẫn EXACTCHAMPION:
+  fe29192b34fa6608220e579f154eb0677fe521fcb02a25e6568abe466a5c97f0.
+ Privateuser0.94882 trướcđây, không phải kết quả mới. Chưa xuấtcandidate
+ test/production ở sànglọcnày. Gatepositive chỉ làcăn cứ xem xét tiếp.
+
+Kiểm thử thực tế local
+  Interpret-core0.7.8 cài no-deps vào outputs/42_ebm_digit_types/deps;
+  dependencycủa thuậttoán đã có thật, khôngmôphỏngEBM.
+  Freshprocess qua notebooks/run_smoke.py --timeout300 EXIT0/18.028s,
+  ModeSMOKE/2048train/512test thật từsmoke_inputs,CPU2threads,seed42,
+  2fold/24rounds/2bags/3interactions/bins32&16 chungcảarms;4EBMfitcalls thật.
+  Chỉ3backgroundmetapillars dùngfixturetổnghợp đểkiểm flow; khôngdùng
+  smokeAUC chọnmodel hoặcước lượngruntimeFULL.
+  Freshverify_delivery.py PASS109checks,0FULLfits. Các nhánh đã chạy:
+   - notebook/runtime/bootstrapSHA vàself-contained; CPUonly;
+   - constructorparams FULLcontrol khớp source ởfold0/9; candidatechỉtypediff;
+   - exactmatrix34columns/order/hash, chỉ10typechanges;
+   - actualresolvedtypes/binrepresentations/terms/bags/seed/numericschema;
+   - OOF2048IDs/labels/folds/perfoldAUC/reconstructtừnumericcache;
+   - CSV512uniqueID/sampleorder/schema/finite/[0,1]/referencebytehash;
+   - checkpointreplay/tamper/wrongtype/wrongcontext/deadline/localFULLblocked;
+   - gateincomplete/worstguards,18000accepted vàlocal285cap;
+   - diagnosticidentity/knownAUCdelta/Spearman/MAE/maxdiff/partial/constant/
+     versionmapping/scopeguards trênfixture nhỏ; môhình/gateAST khôngđổi.
+   - packagebootstrapmissing/wrongversion/defaultinstallTrue/disabled/local
+     skip đượcMOCKEDpip đểkiểmnhánh, không gọiKaggle hoặc cài lại khiverify.
+  FULL699960rows/20fitcalls/CPU4/80bags vàruntimeFULL chưa đượcchạy local.
+  ChẩnđoáncontrolFULLvscacheNB37 vẫn chờKaggle; smokeNOT_RUN khôngphảiPASS
+  chođộgầncontrolFULL. NếuđãchạyFULLbảntrước, cácchỉsốtínhtừOOF đãxuất,
+  khôngcầntrainlại chỉvìdiagnostic. Protocol mới khôngtựnhậncheckpoint cũ.
+  Reviewerđộc lập chỉđọc, khôngthấyblocker; xácnhậnparam/source/type/schema/
+  lineage/CPU/preflight/budget/legacyMwording. Rootlànotebookwriterduynhất.
+
+Bằng chứng
+  outputs/42_ebm_digit_types/{build_manifest.json,verification.json,
+    smoke.log,verification.log,runtime.py,runner.py,bootstrap.py,
+    build_notebook.py,verify_delivery.py}
+  outputs/smoke/42_MLDL_EBM_Digit_Nominal_Screen/
+  Các filegốc NB37,NB40,NB41 vàA/B khôngsửa.
+
+Lệnh local đã chạy
+  BundledPython3.12.16 theo load_workspace_dependencies.
+  PYTHONPATH gồmoutputs/42_ebm_digit_types/deps;
+  outputs/27_offset_local_risk/stable_deps;outputs/19_smoother_l2/local_deps.
+  python notebooks/run_smoke.py notebooks/42_MLDL_EBM_Digit_Nominal_Screen.ipynb --timeout300
+  python outputs/42_ebm_digit_types/verify_delivery.py
+ Chủdựán tựimport/gắninput/chạyFULL vàmangZIPvề; agentkhôngKaggleAPI/
+ CLI/browser/push/submit hoặcfitFULLlocal.

@@ -1,0 +1,94 @@
+NB39 — KẾT QUẢ HOLDOUT ĐÃ NHẬN VÀ AUDIT — 08/12/2026
+
+Kết luận
+  NB39 đã hoàn thành đúng: HOLDOUT_SCREEN_COMPLETE_RETAIN_REFERENCE.
+  Phép học một trọng số phối C68/M bằng BCE có regularization không qua
+  tiêu chí sàng lọc đã đăng ký. Giữ đúng CSV 50/50 của NB37.
+  Không có candidate mới; thiếu submission_holdout_learned_weight.csv là
+  hành vi đúng khi gate không đạt, không phải lỗi hoặc chạy dở.
+
+Gói nhận
+  outputs_kaggle/holdout_metrics.zip
+  16.150.589 bytes
+  SHA256 2bffaae30e9cc71017ed5f206bac54f422299c8fa5fd5af1c12d284fae205da9
+  Có 8 file: OOF, metric từng fold, 5 trọng số, summary, source proof,
+  export index và hai CSV đối chứng. Không có candidate/commit/weight cuối.
+  Owner chạy trên Kaggle CPU, elapsed 11,0483 giây; 0 base-model fits,
+  5 scalar fits. Không huấn luyện lại C68/M và không khởi chạy NB38.
+
+Thay đổi được kiểm tra
+  Đối chứng: alpha_M=0,5 cố định trong logit blend.
+  Candidate: alpha_M trong [0,1], meanBCE + 0,5*0,001*(alpha_M-0,5)^2.
+  Giữ nguyên hai recipe, feature, endpoint, epsilon, penalty và meta-folds.
+  Nguồn là hai complete jobs o0_i0_c68/o0_i0_m của NB38 đã audit:
+  fit 373.312 P IDs, predict 186.656 H IDs; cả hai loại H khỏi model fitting.
+  Trong H, SKF5 shuffle seed42; mỗi alpha học từ 4 fold, dự đoán fold còn lại.
+  Đây là OOF tầng phối trên H có điều kiện theo một cặp P-trained recipes,
+  không phải OOF toàn 699.960 dòng hoặc năm outer folds độc lập của NB38.
+
+Kết quả AUC trên đúng H/ID/folds
+  C68 riêng                   0,949973422326
+  M riêng                     0,949869638149
+  Cố định 50/50               0,950115658423
+  Trọng số học, scalar OOF    0,950079083826
+  Delta learned - 50/50      -0,000036574597  (-36,575 ppm)
+
+Fold  n       alpha_M       AUC 50/50       AUC learned     delta ppm
+0     37332   0,5095431903  0,948134166241   0,948130673674    -3,493
+1     37331   0,6865837092  0,950392459969   0,950329580319   -62,880
+2     37331   0,6584932753  0,950938131147   0,950884871471   -53,260
+3     37331   0,6554854173  0,946123508926   0,946183983582   +60,475
+4     37331   0,6910298514  0,954988236716   0,954860448961  -127,788
+
+Gate đã khóa trước khi chạy
+  Đủ 5 fold: PASS.
+  Pooled delta >= +20 ppm: thực tế -36,575 -> FAIL.
+  Macro delta >= +10 ppm: thực tế -37,389 -> FAIL.
+  Ít nhất 3/5 fold dương: thực tế 1/5 -> FAIL.
+  Worst fold >= -50 ppm: thực tế -127,788 -> FAIL.
+  Không đổi gate, penalty, folds hoặc thử chọn tỷ lệ khác để cứu kết quả.
+  Alpha học theo BCE không phải tỷ lệ tối đa hóa AUC; audit xác nhận nghiệm
+  của objective đã khai báo, nhưng các dự đoán held-out không cải thiện AUC.
+  Không suy ra mọi cách học trọng số đều thất bại từ một phép sàng lọc này.
+
+Audit
+  Script outputs/39_cached_holdout/audit_received_nb39.py
+  Chạy bằng Python runtime cùng dependency CPU đã có; 108 kiểm tra PASS,
+  6,641 giây. Không fit lại scalar hoặc model tại local.
+  - ZIP CRC, member trùng, export-index coverage và toàn bộ SHA đúng.
+  - Notebook là revision eb1bccbc...40f4e96; sealed protocol guard PASS.
+  - Bảy file nguồn khớp bản ZIP d703af6f...42f69e đã audit. Folder provenance
+    ghi đúng chỉ kiểm hash member, không giả nhận đã đo SHA ZIP trên Kaggle.
+  - ID/order/labels/NPZ schema/range đúng. Hai endpoint trong OOF bằng chính
+    xác query vectors nguồn; lineage P/H khớp official data.
+  - Tái dựng meta folds, fixed50 và toàn bộ learned predictions từ alpha
+    được cung cấp; recompute pooled/per-fold AUC và gate khớp summary.
+  - Kiểm gradient và objective tại từng trọng số được cung cấp, dùng đúng
+    4-fold fit mask; gradient gần 0. Đây là kiểm nghiệm, không tối ưu lại.
+  - Hai CSV submission có 299.984 ID duy nhất đúng sample order, hai cột
+    id,is_fraud, finite trong [0,1]. Cả hai bằng nguyên byte CSV 50/50 NB37.
+  Evidence outputs/39_cached_holdout/received_20261208/audit_result.json;
+  raw received files cùng thư mục; log audit_received_final.log.
+
+Quyết định và bước tiếp theo
+  Dừng hướng hiện tại: một trọng số chung học bằng BCE regularized, với
+  protocol/penalty đã khóa. Giữ 50/50 làm đối chứng và bản tốt nhất đã đo.
+  Không có căn cứ từ NB39 để khởi chạy thêm GPU NB38 chỉ cho cùng giả thuyết.
+  NB38 outer0 vẫn là phương án kiểm định bổ sung đã chuẩn bị, chưa có kết
+  quả outer0 mới trong gói này; nó không tự tiếp tục sau NB39.
+  Không tạo notebook tiếp theo hoặc CSV candidate mới từ kết quả fail.
+  Nếu chuyển sang cải tiến mô hình, cần giả thuyết thay đổi feature/recipe
+  có căn cứ riêng; không quét alpha/penalty/private theo kết quả vừa thấy.
+
+Các mốc được giữ đúng
+  submission.csv và submission_reference_50_50.csv cùng SHA256:
+  fe29192b34fa6608220e579f154eb0677fe521fcb02a25e6568abe466a5c97f0.
+  Private 50/50 người dùng báo trước đây = 0,94882; không phải điểm mới NB39.
+  Private C68 = 0,94868; 75/25 = 0,94880.
+  M_rebuilt riêng vẫn chưa có Private; không gán 0,94862 của CSV cũ.
+  Các AUC trong báo cáo này là kết quả H có nhãn, không phải Public/Private.
+  Không khẳng định candidate sẽ kém Private; kết luận là chưa đủ bằng chứng
+  để thay đối chứng. Giữ A/B lịch sử riêng. H33/NB35 không được lặp lại.
+
+  Agent chỉ đọc/audit artifact owner gửi; không Kaggle CLI/API/browser,
+  không push/submit và không chạy FULL hoặc fit toàn H tại local.

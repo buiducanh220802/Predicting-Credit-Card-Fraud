@@ -1,0 +1,105 @@
+NB44 — CHẠM CAP4GIỜ, PAPERMILLFAILED VÀ SỬA DRIVER — 10/12/2026
+
+CẬP NHẬT SAU NHẬN OUTPUT: gói thực tế results_44(v1).zip đã được kiểm
+trongreport68_NB44_Partial_Checkpoint_and_Resume_Decision_20261210.txt.
+590checks+3scopehashPASS;C68complete12,M25main+30helperssaved;37/63main
+commit,còn26mainouter0. Khuyếnnghịresume cùngouter0,cap4h. Nội dung
+“chưa nhậnartifact/chưa biếtunit” dưới đây là lịch sử trước lần audit68.
+
+BẰNG CHỨNG MỚI TỪ NGƯỜI DÙNG
+
+Người dùng gửi đoạn log cuối của lần FULL:14446,5s PapermillExecutionError,
+cellIn[5],_nb44_result=execute_validation(),BudgetStop:
+“Wall deadline stopped worker; committed native payloads retained;
+preserve results_nb44.zip and resume same fold”. Sau đó nbconvert xuất
+notebook/html. Đây là lần chạy thực đã chạm wall cap14400s doNB44 đặt.
+Đoạn log này không cung cấp worker progress/manifest/querycoverage.
+
+Workspace tại lúc kiểm tra chưa có outputNB44 mới trongoutputs_kaggle/
+hoặc runs/. Chưa biết worker đang ởC68hayM,unit nào,bao nhiêuunitcommit,
+hay mộtunit có lớn hơn4giờ. Không suy rằng tất cả4giờ đã mất hoặc tất cả
+đã giữ. Chưa có AUCouter mới để báo cáo.
+
+NGUYÊN NHÂN ĐÃ XÁC MINH TỪ CODE
+
+runtime.execute_validation bắtBudgetStop, tái dựng verifiedcoverage, ghi
+validation_summary/report và recoveryZIP rồi ném lạiBudgetStop ởcuối.
+Papermill allow_errors=False vì vậy đánhdấuFailed dù reason là cap chủ
+động. Đây là thiếu sót cách kết thúc phiên của notebook bàn giao trước.
+Không phải bằng chứng của lỗi thuật toán/OOM từ đoạn trace đã nhận.
+
+Cap4giờ vẫn được giữ; không tự tăng cap hoặc yêu cầu chạy lại từ đầu.
+Một C68nativeunit là trọnbundle của nhiềupillar, Mfullrefit cũng là một
+unit lớn. NativeStore chỉ commit sauunit xong. Unit bịkill giữa chừng
+chưa cómanifest sẽ phải chạy lại khiresume. Nếu luôn kẹt ở cùngunit thì
+resume đơn thuần có thể không tạo tiến độ; cần worker.log/manifest đểđo.
+
+THAY ĐỔI DUY NHẤT: DRIVER BIỂU DIỄN PHIÊN TẠM DỪNG
+
+Tái dùng notebook44/H54fixedvalidation,không tạo notebook45 hoặc model mới.
+Thêm session_driver.py được nhúng vào finalcell. Driver chỉ bắtBudgetStop
+nếu summary hiện tại đúngPARTIAL_BUDGET_STOP,errorNone,coverageknown,
+stage/fullouter chưacomplete,engine/fold/mode/context khớp và nội dung
+exception khớp reason đãghi. KiểmZIPindex/context,currentreport/summary/
+runcontext bytes+SHA và members được index có mặt. Chỉ sauđó kếtthúc
+cell bìnhthường và inSESSIONPAUSED/outervalidationincomplete cùngcounts.
+
+WorkerRuntimeError,coverageaudit lỗi,packet/report khôngghiđược hoặc
+missing/corrupt/stale report/recovery vẫnraise. BudgetStop trước khi có
+acceptedcontext,ví dụ dependencyinstallstop,không được giả làsavedpause.
+Driver không xácminh lại toàn bộ nativepayload trong lần báopause; việc
+kiểmcache đầyđủ của FULLnhậnđược vẫn cần gói output thực tế.
+
+KHÓA TƯƠNG THÍCH CACHE
+
+Notebook cũ SHA5ce98c58fd4723a4436f34e7c91730d9664e226ef3e7050a0ded1f2a294a729b
+Notebook sửa SHA1cab41602119627ea2a4d5abae9072f7b2d48307f16da58ecfeca00af3858bf1
+Engine cảhai4dae78c72ba830f2077fbfe05623d7aa71f82488c870ab9876b76c6dd74907a6
+runtimeSHA9c7ad3fa071db7b50fb293de1bd811d0158977cd17f006a2d88024fc160be8c2
+
+So trực tiếp embeddedcells trước/sau:RUNTIME_SOURCE/WORKER_SOURCE/
+ADAPTER_SOURCE/SOURCE_CELLS/SOURCE_CELL_HASHES/SOURCE_NOTEBOOK_HASHES và
+ENGINE_SHA bằng chính xác,cellcấuhình budget/model cũng giống. Không cần
+migrateengine hoặc đổicontext đểđọc cacheNB44 phiênđãchạy. Context/data/
+package/GPU/scope/payload checks cũ vẫnstrict. Source cũ vàbuild/manifest
+được giữ ởoutputs/44_fixed_champion_validation/before_graceful_budget_stop_20261210/.
+
+KIỂM THỬ ĐÃ CHẠY TRONG LƯỢT SỬA
+
+-4tests mới trướcdriver đềuRED(missingdriver),sauimplementationGREEN.
+-Finalsuite27testsPASS15,632s,0originallearnerfits. Bao gồm expectedpause
+ sau mộtfold đãcommit trảPARTIAL/1024covered khôngraise; actualworkererror
+ vẫnraise; missingpacket/forgedcurrentreport khôngbịnuốt lỗi.
+-Freshprocess thực thi toàncodecells của notebook thật với tinybudget
+ ởSMOKE,khôngfakeexecute_validation:exit0,inSESSIONPAUSED,summaryPARTIAL,
+ stagefalse/recoveryZIPcóthật. Đây chỉ fixtureCPU/ngắtngân sách vận hành.
+-Fresh run_smoke.py notebook44 --timeout300 EXIT0,runner4,326s,2048real
+ train/512realtest/CPU2threads/seed42/2folds,SYNTHETICfeatureonlyendpoints.
+-Freshverify_delivery.py90checksPASS1,910s:source/liveprotocol/26adapted
+ FULLcellscompile,CSVreadbackID/y/order/range/odds,ZIPCRC/memberSHA,
+ committedqueryreplay0units. Không originalGPULearner hoặcscalarfits.
+-budget_driver_compatibility.jsonPASS so nguyênbyte cácnumericalcontracts
+ vàconfig trước/sau. Mộtreviewer chỉđọc đã xácminh cơchếBudgetStop,
+ hướng sửa vàgiới hạn checkpoint; không dùng tăngcap đểche thiếu runtime.
+
+Evidence outputs/44_fixed_champion_validation/:
+  red_budget_driver_20261210.log
+  green_budget_driver_20261210.log
+  smoke_graceful_20261210.log
+  verification_graceful_20261210.log,verification.json
+  budget_driver_compatibility.json,build_manifest.json,session_driver.py
+
+FULLGPU vàLinuxkilldescendants chưa testlocal; lần FULLngườidùng gửi là
+logcap thật,không phải đủartifact đểPASScache hoặc hoànthànhvalidation.
+Không chạy FULLlocal/KaggleCLI/API/browser/push/submit. A/B vàchampionCSV
+giữ nguyên,không điểmprivate/public mới.
+
+BƯỚC TIẾP THEO CẦN DỮ LIỆU
+
+GiữOutput của phiênFailed. Đemresults_nb44.zip hoặc cảOutputfolder về
+outputs_kaggle/; nếu chỉcógói nhỏ thìnb44_metrics.zip giúpđọcsummary nhưng
+cầnworker.log/session_budget.json/native manifest đểauditunitdangdở.
+Không cần chạy lại chỉđể đổi nhãnFailed. Trước khi tiêu thêmGPU,đọc số
+unitstarted/committed/reused,currentjob,lastunit,timing vàquerycoverage.
+Chỉ khuyênresume khi biết committedcache hợp lệ và tiến độ có ích;
+không mặc định tăng4h hoặc mởtiếpouterfold khác từtrace cuối này.

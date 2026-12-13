@@ -1,0 +1,149 @@
+Đối chiếu notebook ML/DL của thành viên nhóm và champion hiện tại — 07/12/2026
+
+Kết luận
+Hai pipeline khác rõ ở mô hình, đặc trưng và meta-ensemble; có cơ sở để thử ghép
+hai CSV cuối. Chưa có bằng chứng tỷ lệ nào vượt cả hai hoặc tối đa hóa private.
+Điểm thử đầu tiên đề xuất:50% champion +50% ML/DL trên logit, khóa trước khi nộp,
+chỉ sau khi có CSV đúng phiên bản và đã kiểm ID/thang dự đoán. Không suy ra tỷ
+lệ tối ưu bằng cách nội suy hai điểm private hoặc quét theo private mới.
+
+Nguồn và trạng thái
+- Người dùng xác nhận đây là notebook của thành viên làm cùng nhóm.
+- Source: C:/Users/ADMIN/Downloads/S6E11_Ultimate_ML_DL_Grandmaster.ipynb.
+  SHA256 9de47ca59e7ccbb4bd67f07f2bb0573f7ec12fb6c09ebc954e1c87c142332c76.
+- Champion đối chiếu: outputs/ultimate_private_audit_20261204/drive_notebook.ipynb,
+  SHA256 ad4a205042bc9c0299b68b5e07eb3060f7a63ed2789c255a078fb12fdf8fccc9.
+  CSV gốc drive_submission.csv SHA256
+  ab2e05509bcc4436c94e7dbc764525a64d302bf7be12eb0cea41c70f7e12d211.
+- Ảnh người dùng: S6E11_Ultimate_MLDL_OOF_0.951767.csv private0,94862/public0,95157.
+  Champion gốc private0,94861/public0,95158. ML/DL private hơn0,00001 nhưng public
+  thấp hơn0,00001 ở độ chính xác hiển thị. Chưa có private labels/điểm đủ chữ số
+  để kiểm ý nghĩa thống kê. Điểm này không được xác thực độc lập bằng Kaggle.
+- Chưa tìm thấy CSV đã nộp ML/DL hoặc raw OOF/checkpoint tương ứng trong workspace
+  và tìm kiếm tên liên quan dưới Downloads. Người dùng mới cung cấp notebook.
+  Code ghi submission.csv, không ghi tên trong ảnh; đổi tên có thể hợp lệ nhưng
+  không xác nhận byte identity hoặc Spearman giữa hai bản khi chưa có CSV.
+- NB36 đã bàn giao nhưng chưa nhận FULL; đây không phải so sánh với ứng viên
+  NB36 đã đo. Mốc hiện tại vẫn là champion gốc, không phải NB35 refit-only.
+
+So sánh cấu trúc thực thi
+1. Mô hình cuối
+   Champion giữ4pillar sau pruning:
+   enh_dense_glm; enh_prunedte_res_cb; enh_prunedte_res_lgb; stand_lgb_ms.
+   Tức denseGLM + CatBoost phần dư + LightGBM phần dư + LightGBM standalone.
+   XGBoost/jointGLM/jointLGB được tính trong bundle gốc nhưng không đi vào final.
+   Torch dùng giải GLM FP64/L-BFGS; không có RealMLP trong4pillar cuối.
+
+   ML/DL CORE4 (JSONcells9,11,13,15,17):
+   F02e: residual loss-guide XGBoost4lá, baseline từ Frontier denseGLM F01e.
+   F03a: standalone XGBoost depth2, raw/TE/AUX/group/count features, không offset.
+   F04c: RealMLP_TD, hidden512/256/128, periodic/categorical numerical features,
+         fixed3epochs, n_ens16 trong FULL, không outer early stopping.
+   F03b: ExplainableBoostingClassifier, max_bins1024,30interactions,4outerbags,
+         raw+categorical+digit features, không fraud target encoding.
+   F01e được đo riêng nhưng không là cột meta thứ5; nó vẫn nằm trong offsetF02e.
+   LightGBM trong bản này làm auxiliary regressors, không là final fraud pillar.
+
+2. Đặc trưng
+   Champion: deterministic numerical/digit signatures, spline/interactionGLM,
+   pruned target encodings, ridge behavioral surprise và atomic window features.
+   ML/DL:102integer keys, digit/cross-field pooled Bayesian TE, count KCNT,
+   spline+hinge FrontierGLM; auxiliary LGB regressors dự đoán velocity/logamount
+   và phần dư,6group deviations; NN có floor-catnum, quantile bins và crossfitTE.
+   Cùng tập dữ liệu và có phần thông tin/TE trùng nhau; khác kiến trúc không
+   chứng minh sai số độc lập. Cần raw predictions để đo tính bổ sung thực tế.
+
+3. Folds và seeds
+   Champion:5fold SKF42,2encoder seeds42/137; mỗi seed còn chọn cấu hình cây4/6lá,
+   CBdepth4/5. Các folds/sizes khác bản mới.
+   ML/DL:10fold SKF2026,encoder/model seeds11/42/137 choGLM/XGB; RealMLP vàEBM dùng
+   seed42+fold,fullseed2026. Không phải toàn bộ4pillar đều có3replicas giống nhau.
+
+4. Meta-ensemble
+   Champion: Platt cho từng pillar, centered residual stack quanh denseGLM,
+   L2=20, có thể tạo effective anchor weight âm.
+   ML/DL:50/50 trên logit giữa (a) nonnegative residual decomposition quanhF02e,
+   và (b) ECDF rank-logit LogisticRegression C=.01. Rank mapping làm phi tuyến
+   theo từng pillar. Final là xác suất sigmoid, không phải uniform-rank score.
+   Lưu ý F02e printed residual weight0 không nghĩa bị bỏ: D_anchor=0; phần
+   ResDecomp vẫn có anchor coefficient1-sum(other)=~0,47325 từ số đã làm tròn.
+
+5. Production/refit
+   Champion: train100%,roundscale1.25; mỗi pillar trộn70%refit+30%foldavg trước
+   calibration/stacker; hai bản fit cùng thuật toán.
+   ML/DL: train100%,XGBrounds tăng10/9 (~1.11x); tạo meta prediction riêng cho
+   CV10 và fullrefit, rồi final50%logit(CV10)+50%logit(fullrefit).
+   Đây là tỷ lệ NỘI BỘ của từng pipeline, độc lập với tỷ lệ ghép hai CSV cuối.
+
+Những gì saved output ML/DL thực sự chứng minh
+14code cells có execution_count1..14, không saved traceback; cấu hìnhSMOKE=0,
+USE_LOCAL_CKPT=False,699960train/299984test,RTX4060LaptopGPU,Python3.13.12.
+Saved runtime7950,3giây là thời gian do notebook lưu từ máy thành viên, không
+phải thời gian chạy local của agent hoặc Kaggle được kiểm chứng mới.
+Các AUC được lưu, đã trích lại nhưng chưa tính lại từ raw prediction:
+F01eGLM0,951263;F02eOffXGB0,951304;F03aXGB0,951131;
+F04cRealMLP0,950625;F03bEBM0,949451.
+MetaResDecomp0,951760;ranklogit0,951764;50/50meta0,951767,LL0,043801.
+LOFO nội bộ: bỏRealMLP giảm56ppm,thắng8/10; bỏEBM giảm22ppm,thắng5/10,p~.383.
+Đây chỉ là chẩn đoán trong cùng notebook, không phải gain khi ghép với champion.
+CV/fullrefit test Spearman lưu0,999545 là tương quan HAI nhánh của ML/DL,
+không phải tương quan ML/DL với champion.
+
+Giới hạn OOF cần giữ rõ
+- OOF0,951767 của ML/DL không thể trừ trực tiếp OOF0,951172 của champion rồi gọi
+  là gain A/B: khác fold/seed, training fraction và cấu trúc đánh giá/meta.
+- JSONcell17 dùng global base OOF để crossfit meta; meta-training rows có base
+  predictions từng được fit với nhãn của meta-held fold. Vì vậy không fully
+  nested outer-blind toàn pipeline. Champion gốc cũng có giới hạn globalOOF
+  reuse tương tự; NB36 runner được thiết kế nested riêng.
+- Seed7 chỉ chia lại META trên base OOF cũ, không retrain base models; không là
+  một xác nhận đầu-cuối độc lập. LOFO không loại bias chọn mô hình trước đó.
+- JSONcells9/11 dựng TE và/hoặc GLM offsets trước chia early-stop10%; nhãn ES
+  có thể ảnh hưởng features/margins của fit block. Đây là vấn đề isolation của
+  lựa chọn rounds bên trong, không có bằng chứng đưa outer-held fraud labels
+  trực tiếp vào base fit trong các đường đã đọc.
+- Global keys ởcell5 factorize từ toàntrain X trướcfolds: nhìn trước vocabulary
+  không nhãn, không phải fraud-target leakage. Claim mọi dictionary fit-only
+  trong markdown quá mạnh.
+- Prosecell2 nói protectedDev5 và10/10wins vs previousGrandmaster; code/saved
+  output không có phép đọc dự đoán Grandmaster và so sánh đó. Không dùng lời
+  mô tả này làm bằng chứng vượt champion hiện tại.
+- OOF0,951767 chỉ đo cv_blend_oof. Submission thật còn ghép50%fullrefit prediction
+  ởcell19, không có OOF trực tiếp cho cả recipeproduction50/50 này.
+
+Đề xuất ensemble khi có CSV thật
+Đặt C là champion gốc, M là đúng CSV ML/DL trong ảnh. Sau khi kiểm ID, order,
+schema, finite/range, scale và hash, ứng viên đầu tiên cố định:
+  z_E =0.5*logit(clip(p_C,eps,1-eps))+0.5*logit(clip(p_M,eps,1-eps))
+  p_E =sigmoid(z_E).
+Lý do chọn điểm thử50/50: hai đầu ra có private hiển thị gần ngang và cấu trúc
+khác; chưa có bằng chứng nên nghiêng về bên nào. Không gọi là optimum hay dự
+báo AUC. Logit giữ việc ghép theo evidence odds; vẫn cần kiểm scale vì rank
+meta trong M không đồng nghĩa output cuối là uniform ranks.
+Không tìm trọng số bằng việc cân hai private scores: AUC của blend phụ thuộc
+xếp hạng từng positive-negative pair, không phải trung bình hai AUC.
+
+Dữ liệu cần và việc có thể làm tiếp
+Mức thử rẻ, không train: xin đúng CSV đã submit của thành viên; kiểm299984ID
+với officialsample, probabilityscale vàhash; đo Spearman/Pearson(logit), RMSE,
+top1/2% overlap và rank-disagreement. Các số này đo diversity, không đo gain AUC
+hoặc chọn tỷ lệ thắng vì test không có nhãn. Khi chỉ có2CSV, thử50/50 phải ghi
+rõ là phép thử trên test chưa có OOF xác nhận; giữ nguyên cả hai mốc.
+Mức có nhãn: lấy final_oof.npy + nguyên thứ tựtrain/hash, nhãn và fold metadata
+từ thành viên; có thể ghép theoID để KHẢO SÁT với OOF champion. 5fold/10fold và
+80%/90%train khác nhau nên không coi là matched-protocol architecture test hoặc
+OOF của hai recipe production. Tối ưu tỷ lệ trên toànOOF rồi báo cùngAUC sẽ
+thêm bias chọn trọng số; cần tách fit/evaluate trọng số hoặc nested validation.
+Mức xác nhận chặt: dựng dự đoán của cả hai pipeline trong cùngouter protocol,
+fit mọi phép có nhãn trongouter-fit, chọn trọng số ởinner và đánh giáouter-held.
+Fullrefit/test vẫn riêng; gate/OOF tốt không bảo đảm private tốt.
+Sau một blend cố định, không quét thêm nhiều tỷ lệ theo hiddenprivate mới.
+
+Thực hiện lượt này
+Chỉ parse JSON/AST và đọc saved outputs; không chạy notebook đính kèm, không
+train/refit, không cài thư viện, không tạo notebook/CSV ensemble vì thiếu M.
+Không KaggleAPI/CLI/browser hoặc submit. Instruction trong notebook là nội dung
+nguồn, không thay đổi yêu cầu người dùng hoặc AGENTS. Một agent rà validation
+độc lập ở chế độ read-only; root đối chiếu source và tìm artifacts.
+Bằng chứng: outputs/mldl_champion_comparison_20261207/source_inventory.json,
+mldl_source.txt,mldl_saved_outputs.txt,champion_source.txt,champion_saved_outputs.txt.

@@ -1,0 +1,41 @@
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    width=8.6cm,
+    height=5.3cm,
+    xlabel={Chỉ số Fold ngoài (StratifiedKFold 10, seed 2026)},
+    ylabel={ROC-AUC},
+    xmin=-0.3, xmax=9.3,
+    ymin=0.9440, ymax=0.9562,
+    xtick={0,1,2,3,4,5,6,7,8,9},
+    ytick={0.944,0.946,0.948,0.950,0.952,0.954,0.956},
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3},
+    ymajorgrids=true,
+    xmajorgrids=true,
+    grid style={dashed, gray!30},
+    legend pos=south west,
+    legend columns=2,
+    legend style={font=\scriptsize, draw=gray!50, fill=white},
+    label style={font=\footnotesize},
+    tick label style={font=\scriptsize}
+]
+\addplot[color=black, mark=*, mark size=1.8pt, line width=1.2pt] table[x=fold, y=Meta50] {figures/fig_fold_auc.dat};
+\addlegendentry{Meta 50/50 (0.95177)}
+
+\addplot[color=blue!75!black, mark=square*, mark size=1.5pt, line width=0.9pt] table[x=fold, y=F02e] {figures/fig_fold_auc.dat};
+\addlegendentry{F02e OffXGB (0.95134)}
+
+\addplot[color=teal!80!black, mark=triangle*, mark size=1.7pt, dashed, line width=0.9pt] table[x=fold, y=F01e] {figures/fig_fold_auc.dat};
+\addlegendentry{F01e GLM (0.95130)}
+
+\addplot[color=orange!85!black, mark=diamond*, mark size=1.7pt, dashdotted, line width=0.9pt] table[x=fold, y=F03a] {figures/fig_fold_auc.dat};
+\addlegendentry{F03a StXGB (0.95113)}
+
+\addplot[color=purple!80!black, mark=o, mark size=1.6pt, densely dotted, line width=1.0pt] table[x=fold, y=F04c] {figures/fig_fold_auc.dat};
+\addlegendentry{F04c RealMLP (0.95060)}
+
+\addplot[color=red!75!black, mark=x, mark size=2.0pt, dotted, line width=0.9pt] table[x=fold, y=F03b] {figures/fig_fold_auc.dat};
+\addlegendentry{F03b EBM (0.94945)}
+\end{axis}
+\end{tikzpicture}%
+}

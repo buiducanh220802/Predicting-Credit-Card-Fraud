@@ -1,0 +1,111 @@
+ĐỀ XUẤT NB43 — H53_F03A_CLEAN_INDICATOR — 09/12/2026
+
+Chọn một phép thử: chỉ thêm một cột is_clean vào F03a (XGBoost depth2)
+của M. Chưa tạo notebook, chưa huấn luyện candidate hoặc có điểm cải tiến.
+Giữ champion NB37 blend logit50/50; Private0.94882 là điểm người dùng báo.
+
+BẰNG CHỨNG ĐÃ ĐỌC VÀ TÍNH
+
+Sau NB40/41/42 fail gate, chỉ phân tích artifact OOF đã xuất. Chẩn đoán
+đăng ký ở reports/59_Current_M_OOF_Diagnosis_Protocol_20261209.txt trước
+khi chạy script outputs/43_oof_diagnosis/diagnose.py. Dùng 699960 dòng,
+11689 positives, đúng ID/nhãn/fold của NB37; không fit hoặc tối ưu mô hình.
+
+Với mỗi positive, lỗi là phần negative CÙNG FOLD xếp cao hơn nó, ties1/2.
+Tỷ trọng lỗi nhóm là tổng lỗi này trong nhóm chia tổng lỗi của positives.
+Đây là đóng góp vào lỗi AUC trong fold, không phải tỷ lệ phân loại sai ở
+một threshold, pooled cross-fold AUC hoặc kết quả của champion C68+M.
+
+Nhóm cả sáu cờ bằng0 có 549155 dòng, 3870 positives: 33.1081% tổng positives
+nhưng 67.0952% phần lỗi xếp hạng của M. Tỷ trọng lỗi từng fold nằm trong
+61.9414–73.5427%, cả10fold đều cao. Có521/643 positives mà cả4pillar đều
+xếp dưới percentile80 của negative cùngfold nằm ở nhóm này. Các ngưỡng
+chẩn đoán không phải gate chọn mô hình; không suy ra lỗi không thể học.
+
+Một giả thuyết khác đã được kiểm cache nhưng không chọn: bỏ minimum50
+rounds của F02e. Năm unit chạm sàn50 vẫn thắng GLM tương ứng trung bình
+37.848ppm, median41.655ppm,3/5 dương. Đây không phải ablation bỏ floor;
+chỉ là chưa có bằng chứng đủ để ưu tiên giả thuyết đó.
+
+CƠ CHẾ VÀ ĐÚNG MỘT THAY ĐỔI
+
+Sáu cờ:
+  is_foreign_transaction, is_new_merchant, used_vpn,
+  ip_country_mismatch, billing_shipping_mismatch,
+  is_ai_generated_scam_attempt.
+
+Đã kiểm dữ liệu thật: mọi giá trị sáu cờ thuộc{0,1}. Feature đề xuất:
+  is_clean = np.all(raw_flags == 0, axis=1).astype(np.float32)
+
+M/NB37 F03a dùng max_depth2, sáu cờ riêng lẻ và các raw/CAT/TE/AUX/KCNT
+khác. Không thấy all-zero conjunction trong14cell nguồn, kể cả key builder.
+Thêm feature này giúp một split nhận diện đồng thời cả sáu cờ bằng0;
+split còn lại có thể học một ngưỡng riêng trong nhóm. Đây là biểu diễn
+tường minh của thông tin đã có, không phải thêm dữ liệu mới hoặc sửa bug.
+Tập hợp cây/TE hiện tại có thể đã nắm được phần lớn quan hệ này.
+
+Append đúng một cột vào ma trận F03a sau khi dựng các feature gốc. Không
+đưa cột vào key builder/TE; giữ transforms phụ thuộc nhãn trong fold.
+Control và candidate cùng toàn bộ dữ liệu, ID/fold/seeds/params/ES/refit
+policy. Giữ GLM/F02e/RealMLP/EBM/background và công thức meta như NB37.
+
+Lịch sử có bool6 ở OrdCat/IntGLM cũ trên GM, flag_count ở Spline cũ;
+chưa tìm thấy ablation CHỈ is_clean trong F03a của M hiện tại. Không gọi
+đây là ý tưởng feature hoàn toàn mới. Reviewer độc lập đã rà source và
+lịch sử, đồng ý có căn cứ cho một screen giới hạn.
+
+PHÉP THỬ CÓ THỂ BÁC BỎ GIẢ THUYẾT
+
+Nếu triển khai NB43: train mới hai arm trong cùng môi trường,10fold gốc,
+seeds11/42/137; không dùng cached F03a làm comparator duy nhất. So control
+mới với cache F03a để chẩn đoán tái lập (AUC/Spearman/MAE/maxdiff), không
+đưa độ khớp này vào gate hiệu quả.
+
+Primary: global F03a paired OOF ROC-AUC, từng fold và pooled. Secondary:
+M metaCV với ba pillar nền cố định; đây là legacy global-base-OOF metaCV,
+chưa fully nested, không matched champion OOF. Ghi thêm nhóm clean/flagged
+và lỗi các cặp positive-negative qua hai nhóm, tránh đọc riêng clean AUC.
+
+Giữ nguyên screen gate trước đây, không điều chỉnh theo kết quả:
+  đủ10fold; pooled delta>=15ppm; macro>=10ppm; ít nhất6fold thắng;
+  worst fold>=-100ppm; secondary M delta>=0.
+Nếu fail: dừng cấu hình này. Nếu pass: chỉ đủ căn cứ xác nhận thêm, chưa
+production hoặc tuyên bố thắng champion/Private. Thêm một cột cũng đổi
+đường feature sampling colsample_bytree=.85; cần seed mới dùng chung hai
+arm với fold/số seed khóa trước để đánh giá nhiễu, không coi là holdout mới.
+
+CHI PHÍ VÀ GIỚI HẠN
+
+10fold×3seed×2arm×(ES+refit)=120 XGB fit calls; không train lại GLM/NN/EBM.
+F03a cũ trung bình khoảng2430rounds, nên không suy runtime từ NB40 residual
+XGB khoảng348rounds hoặc từ smoke. Benchmark một fold mới đủ hai arm,
+dự báo phần còn lại và dừng theo budget18000s nếu khó hoàn thành. Partial
+không được chọn winner. Chưa có runtime FULL của phép thử đề xuất này.
+
+Lỗi tập trung không chứng minh headroom: nhóm này có thể vốn khó hoặc
+thiếu tín hiệu. Các nhóm được khảo sát trên OOF hiện tại; đây là nghiên cứu
+khám phá, không tập xác nhận chưa từng nhìn. Không dự báo mức tăng AUC.
+
+KIỂM CHỨNG LOCAL VÀ BẰNG CHỨNG
+
+Fresh process chẩn đoán hoàn tất6.901s, CPU2threads,0fits/0optimizations.
+Đã xác minh whole ZIP SHA của NB37/NB40, member SHA của các pillar/GLM,
+ID/y/fold, finite/range, binary flags, partition nhóm và đẳng thức giữa
+lỗi rank mỗi fold với1-AUC. Không train FULL local hoặc thao tác Kaggle.
+
+Lệnh chạy: dùng bundled Python với PYTHONPATH trỏ stable_deps/local_deps
+của workspace, OMP/OPENBLAS/MKL_NUM_THREADS=2, chạy
+  outputs/43_oof_diagnosis/diagnose.py
+
+Output thật:
+  outputs/43_oof_diagnosis/diagnosis_summary.json
+  outputs/43_oof_diagnosis/predeclared_group_summary.csv
+  outputs/43_oof_diagnosis/positive_rank_placements.csv
+  outputs/43_oof_diagnosis/floor50_readonly_check.csv
+  outputs/43_oof_diagnosis/diagnose.log
+
+Tham khảo tham số độ sâu cây:
+https://xgboost.readthedocs.io/en/stable/parameter.html
+
+Trạng thái cuối: đề xuất H53, chưa tạo NB43. Chủ dự án chưa có kết quả
+candidate mới; không thay notebook, submission hoặc A/B/champion gốc.

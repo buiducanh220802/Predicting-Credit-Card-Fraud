@@ -1,0 +1,76 @@
+% Portable Unicode setup. Compile with XeLaTeX or LuaLaTeX, not pdfLaTeX.
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{S6E11}{Please choose XeLaTeX in the compiler settings}{This project uses Unicode Vietnamese.}
+\fi
+\usepackage{fontspec}
+\IfFontExistsTF{TeX Gyre Heros}{
+  \setmainfont{TeX Gyre Heros}
+  \setsansfont{TeX Gyre Heros}
+}{\IfFontExistsTF{Arial}{
+  \setmainfont{Arial}
+  \setsansfont{Arial}
+}{
+  \setmainfont{Latin Modern Sans}
+  \setsansfont{Latin Modern Sans}
+}}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
+\definecolor{Navy}{HTML}{142C46}
+\definecolor{Teal}{HTML}{07818C}
+\definecolor{Slate}{HTML}{64778A}
+\definecolor{Pale}{HTML}{ECF4F5}
+\definecolor{Line}{HTML}{D9E3EA}
+\definecolor{Amber}{HTML}{9A601B}
+\definecolor{LightAmber}{HTML}{FBF3E7}
+\definecolor{Paper}{HTML}{FFFFFF}
+\setbeamercolor{normal text}{fg=Navy,bg=Paper}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{frametitle}{fg=Navy,bg=Paper}
+\setbeamercolor{block title}{fg=Navy,bg=Pale}
+\setbeamercolor{block body}{fg=Navy,bg=Pale}
+\setbeamercolor{alerted text}{fg=Amber}
+\setbeamerfont{normal text}{size=\fontsize{10.5}{13}\selectfont}
+\setbeamerfont{frametitle}{size=\fontsize{19}{23}\selectfont,series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{Teal}\raisebox{0.15ex}{\rule{0.7ex}{0.7ex}}}
+\setbeamertemplate{itemize subitem}{\color{Slate}\raisebox{0.15ex}{\rule{0.5ex}{0.5ex}}}
+\setbeamertemplate{frametitle}{\vspace{3mm}\insertframetitle\par\vspace{1.5mm}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.88\paperwidth,ht=4mm,dp=2mm,leftskip=8mm]{normal text}
+      \fontsize{6.5}{8}\selectfont\color{Slate}Kaggle S6E11\quad V1 / V3 / V5.1
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.12\paperwidth,ht=4mm,dp=2mm,rightskip=8mm plus 1fil]{normal text}
+      \hfill\fontsize{7}{8}\selectfont\color{Slate}\insertframenumber
+    \end{beamercolorbox}%
+  }}
+\setbeamertemplate{note page}{\insertnote}
+\setbeameroption{hide notes}
+% To include a note page after every slide, uncomment the next line:
+% \setbeameroption{show notes}
+\newcommand{\subtitleline}[1]{{\small\color{Slate}#1}\par\vspace{3mm}}
+\newcommand{\source}[1]{\vfill\par{\fontsize{6.5}{8}\selectfont\color{Slate}Nguồn: #1\par}}
+\newcommand{\keyline}[1]{\par\vspace{2mm}{\color{Teal}\bfseries #1}\par}
+\newcommand{\fact}[1]{{\color{Teal}\bfseries #1}}
+\newcommand{\speak}[2]{\note{\textbf{Gợi ý lời nói}\par #1\par\bigskip\textbf{Nguồn}\par #2}}
+\newcommand{\paneltitle}[1]{{\bfseries #1}\par\vspace{2mm}}
+\tikzset{
+  box/.style={draw=Line,fill=Pale,text=Navy,align=center,inner sep=6pt,font=\small},
+  plainbox/.style={draw=Line,fill=white,text=Navy,align=center,inner sep=6pt,font=\small},
+  flow/.style={-{Stealth[length=2mm]},draw=Slate,line width=.7pt},
+  tinylabel/.style={font=\scriptsize,text=Slate,align=center}
+}
+\pgfplotsset{
+  every axis/.append style={
+    font=\scriptsize,axis line style={draw=Line},tick style={draw=Line},
+    tick label style={font=\scriptsize},label style={font=\small},
+    grid style={draw=Line},title style={font=\small\bfseries},
+    legend style={draw=none,fill=none,font=\scriptsize},
+    /pgf/number format/use comma
+  }
+}

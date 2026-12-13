@@ -1,0 +1,71 @@
+HƯỚNG XỬ LÝ ĐỀ XUẤT SAU NB38 PARTIAL — 08/12/2026
+
+Trạng thái: ĐỀ XUẤT, CHƯA ĐƯỢC DUYỆT TRIỂN KHAI.
+Người dùng yêu cầu hướng xử lý mới. Lượt này không sửa notebook, không train,
+không tính metric mới trên H, không đổi trạng thái PARTIAL của kết quả NB38.
+
+Khuyến nghị
+  Không tiếp tục lịch GPU 1260units theo mặc định. Giữ NB38 và kết quả gốc để
+  truy nguồn. Tận dụng cặp complete-recipe query vectors đã hoàn tất trên cùng
+  186656train-held IDs từ result38, làm một phép sàng lọc trọng số bằng CPU,
+  hoàn tất từ đầu đến kết luận trong một notebook độc lập khi được duyệt.
+  Không cần train lại C68/M hoặc hoàn thành job o0_i1_c68 đang dở cho bước này.
+
+Vì sao cặp hiện có dùng được
+  P=373312fit IDs,H=186656query IDs. Cả hai COMPLETE recipes C68/M đã fit
+  chỉ trong P; H labels không có trong childinputs/base/calibration/meta fit.
+  Audit138checks đã xác minh scope IDs,query receipt SHA/range và code/context.
+  Do đó có thể học/đánh giá tầng phối trên H mà không phải refit base models.
+  Chọn đúng cặp đầu tiên đã hoàn tất vì có sẵn, không chọn scope theo AUC.
+  Chưa tính AUC trên H hoặc xem alpha để lựa chọn protocol này.
+
+Đúng một yếu tố thí nghiệm giữ nguyên
+  Alpha là M weight, p=sigmoid((1-alpha)logit(C68)+alpha logit(M)),alpha[0,1].
+  Fit meanBCE+0.5*0.001*(alpha-0.5)^2. Giữ penalty,epsilon1e-12,model recipes,
+  feature/seed/internalCV-refit và fixed50/50 control. Không grid hoặc Private.
+  Đọc cache/đo validation là bước thu bằng chứng; learned weight policy là
+  thay đổi ensemble. Không gọi đây là thêm learner hay cải tiến kiến trúc.
+
+Protocol rẻ hơn được đề xuất
+  Khóa SKF5shuffle seed42 chỉ trên H theo canonicalquery IDorder.
+  Mỗi lần fit alpha bằng4foldH, dự đoán foldH còn lại; fixed50/50 dùng cùngIDs.
+  C68/M đã loại toàn bộ H khỏi fit nên metaheld labels không quay vào base fit.
+  Xuất186656rows OOF của TẦNG PHỐI có id/y/meta_fold/p_c68/p_m/fixed/learned,
+  pooled/perfoldAUC,LL và5alpha. Không gọi đây là699960row/fullnestedOOF.
+  Năm metafilms chia H không thay thế5outerfolds retrain wholepipeline của NB38.
+  ObjectiveBCE chỉ dùngfit; metric quyết định vẫn ROC-AUC so pairedfixed50/50.
+
+Screening gate mới, ghi trước khi chạy
+  Có thể giữ các ngưỡng số cũ làm sàng lọc: pooled>=20ppm,macro>=10ppm,
+  >=3/5metafoldspositive,worst>=-50ppm; đủ5metafolds. Chúng thuộc protocolH
+  mới, KHÔNG phải vượt gate nested gốc. Không giảm ngưỡng sau khi thấy metric.
+  Passing không xác lập ý nghĩa thống kê hoặc bảo đảm Private tăng.
+  Nếu trượt: kết luậnscreeningcomplete/rejected và giữ reference50/50.
+  Nếu qua: fitalpha cuối trênallH, áp lên đúng fulltestCSV C68/M đã nhận,
+  xuất candidate có filename/alpha/SHA riêng. Chủ dự án tựsubmit và báo điểm.
+  Defaultsubmission và namedreference giữ nguyên byte0.94882 đã đo.
+
+Inputs/chi phí/đầu ra dự kiến
+  CPU,không accelerator; numpy/pandas/sklearn vàstdlib,không ML/DL packages.
+  Gắn result38ZIP đãaudit d703af6f...42f69e,officialtrain/sample,
+  exact3NB37CSV reference/C68/M. Đọc numeric cache allow_pickleFalse và hashes;
+  không load model/pickle hoặc thực thi code từ ZIP.
+  Không fit baselearner, chỉ5scalarCV+1scalarproduction; chưa đo runtime của
+  notebook mới vì chưa tạo. Local chỉsmoke<=4096train/512test theoAGENTS.
+  Luôn kết thúc bằng screening_complete_candidate/screening_complete_rejected
+  hoặc ERROR rõ ràng; không có vòng trainingbudgetPARTIAL trong workflow này.
+
+Giới hạn bắt buộc công bố
+  P chỉ53.33%train,H26.67%; remaining139992outerheld không dùng ở screen này.
+  Alpha tốt cho P-trained endpoints có thể không chuyển sang full-data testCSV.
+  H/labels đã dùng trong lịch sử dự án, không làholdout mới hoàn toàn.
+  Mức bằng chứng là pairedholdout cho combiner conditional on fixed P-recipes.
+  Không thay thế fullnestedarchitecture comparison,không xác nhận vượt A/B,
+  không đồng nhất OOF/Public tăng với Private tăng. M_rebuilt riêngprivateunknown.
+  Giữ đúng exact50/50reference0.94882 SHAfe29192b...97f0.
+
+Read-only review
+  Reviewer kiểm logic label isolation và giới hạn, không sửa code/tínhAUC/train.
+  Đánh giá: sound conditional on auditedscope; nhấn mạnh5metafolds không phải
+  5independentouterfits, khả năngweighttransfer và selectionbias dohistoricalH.
+  User chưa yêu cầu tạo notebook mới trong lượt đề xuất này.

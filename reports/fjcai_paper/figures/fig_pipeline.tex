@@ -1,0 +1,51 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.38cm and 0.5cm,
+    box/.style={rectangle, draw=black!80, rounded corners=3pt, align=center, font=\footnotesize, inner sep=4.5pt, fill=white, line width=0.6pt},
+    hdr/.style={box, fill=gray!14, font=\footnotesize\bfseries},
+    c68box/.style={box, fill=blue!6, draw=blue!55!black},
+    mbox/.style={box, fill=teal!7, draw=teal!60!black},
+    blendbox/.style={box, fill=orange!12, draw=orange!70!black, line width=0.8pt},
+    arr/.style={-{Stealth[length=2.2mm, width=1.5mm]}, line width=0.65pt, draw=black!80}
+]
+\node[hdr, text width=15.0cm] (data) {Dữ liệu S6E11: \texttt{train.csv} (699,960 dòng, 1.6700\% gian lận) / \texttt{test.csv} (299,984 dòng) / 24 đặc trưng gốc};
+\coordinate (split) at ($(data.south)+(0,-0.32cm)$);
+
+% Left branch: C68 (text width=6.4cm, right edge at -0.45cm from center)
+\node[c68box, anchor=north east, text width=6.4cm] (c68_fe) at ($(split)+(-0.45cm,-0.22cm)$) {\textbf{Nhánh A: C68 (5-fold SKF seed=42, seeds 42/137)}\\Chữ số thập phân, Ridge Surprise, 15 Group-Z,\\Atomic Window, Block-Sub EB TE (5\&8), Dual Spline};
+\node[c68box, below=0.38cm of c68_fe, text width=6.4cm] (c68_pil) {\textbf{8 Trụ cột (5 họ):} 2 GLM FP64 (\texttt{enh\_dense}, \texttt{8blk})\\+ 3 Residual GBDT (CB, LGB, Zero-TE XGB)\\+ 2 Standalone GBDT (LGB, CB) + \texttt{ResTabM16}};
+\node[c68box, below=0.38cm of c68_pil, text width=6.4cm] (c68_hyb) {Từng trụ cột: 70\% Full-Refit ($1.25\times$) + 30\% Fold-Avg (logit)\\Platt ($C=10$) + Centered Residual Stacker ($\lambda=15$)};
+\node[c68box, below=0.38cm of c68_hyb, text width=6.4cm] (c68_out) {OOF: 0.951198 $\rightarrow p_{\mathrm{C68}}$\\Private LB: 0.94868 / Public LB: 0.95163};
+
+% Right branch: M_rebuilt (text width=8.2cm, left edge at +0.45cm from center)
+\node[mbox, anchor=north west, text width=8.2cm] (m_fe) at ($(split)+(0.45cm,-0.22cm)$) {\textbf{Nhánh B: M\_rebuilt (10-fold SKF seed=2026, seeds 11/42/137)}\\102 integer keys, M-est TE + \texttt{gen\_encode} + \texttt{KCNT},\\Aux LGB (\texttt{vel}, \texttt{log\_amt}) + 6 Group-Z, \texttt{catnum}/KBins};
+
+% Split inside M_rebuilt: F01e ONLY offsets F02e; F03a/F04c/F03b connect directly from m_fe
+\node[mbox, below=0.38cm of m_fe.south west, anchor=north west, text width=3.45cm] (m_f01) {\texttt{F01e} Dense GLM\\(OOF: 0.951297)\\chỉ cấp offset cho F02e};
+\node[mbox, below=0.32cm of m_f01, text width=3.45cm] (m_f02) {\textbf{F02e OffXGB}\\(OOF: 0.951340, có offset)};
+\node[mbox, below=0.38cm of m_fe.south east, anchor=north east, text width=4.05cm] (m_other) {\textbf{3 trụ cột độc lập offset (CORE4):}\\\texttt{F03a} StXGB (0.951131)\\\texttt{F04c} RealMLP\_TD (0.950597)\\\texttt{F03b} Zero-TE EBM (0.949451)};
+
+\node[fit=(m_f02)(m_other), inner sep=0pt] (m_core_bot) {};
+\node[mbox, anchor=north, text width=8.2cm] (m_meta) at ($(m_fe.south |- m_core_bot.south)+(0,-0.38cm)$) {Meta 50/50 trên CORE4: \texttt{ResDecomp} (0.951767) + \texttt{ECDF rlogit} (0.951769)\\Legacy metaCV OOF (chỉ M): 0.951774 | Prod: 50\% CV10 + 50\% Refit ($1.11\times$) $\rightarrow p_{M}$};
+
+% Dynamic bounding box for both branches to guarantee zero overlap with blendbox
+\node[fit=(c68_out)(m_meta), inner sep=0pt] (branches_bot) {};
+
+% Outer blend
+\node[blendbox, anchor=north, text width=15.0cm] (blend) at ($(data.south |- branches_bot.south)+(0,-0.55cm)$) {\textbf{Phối hợp Logit ngoài cùng (NB37, clip $\varepsilon = 10^{-12}$, chưa có whole-pipeline outer OOF):} $p_{\mathrm{blend}} = \sigma\big(0.5\,\mathrm{logit}(p_{\mathrm{C68}}) + 0.5\,\mathrm{logit}(p_{M})\big)$\\\texttt{submission\_c68\_50\_m50.csv}: Mốc 08/12 Priv = \textbf{0.94882} (+140 ppm), Pub API = 0.95178 | 11/12*: Priv = \textbf{0.94893} (+250 ppm), Pub = \textbf{0.95240}};
+
+% Arrows
+\draw[arr] (data.south) -- (split) -| (c68_fe.north);
+\draw[arr] (data.south) -- (split) -| (m_fe.north);
+\draw[arr] (c68_fe) -- (c68_pil);
+\draw[arr] (c68_pil) -- (c68_hyb);
+\draw[arr] (c68_hyb) -- (c68_out);
+\draw[arr] (m_fe.south -| m_f01.north) -- (m_f01.north);
+\draw[arr] (m_f01) -- (m_f02);
+\draw[arr] (m_fe.south -| m_other.north) -- (m_other.north);
+\draw[arr] (m_f02.south) -- (m_f02.south |- m_meta.north);
+\draw[arr] (m_other.south) -- (m_other.south |- m_meta.north);
+\draw[arr] (c68_out.south) |- ([yshift=0.25cm]blend.north) -- (blend.north);
+\draw[arr] (m_meta.south) |- ([yshift=0.25cm]blend.north) -- (blend.north);
+\end{tikzpicture}%
+}

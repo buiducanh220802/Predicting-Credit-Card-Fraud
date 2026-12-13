@@ -1,0 +1,74 @@
+NB38 — OUTER FOLD 0 FIRST — APPROVED 08/12/2026
+
+User selected testing first OUTER fold before further work. This supersedes
+the proposed CPU-only cached-holdout screen (R44), which is NOT implemented.
+No actual outer0 AUC has been read; this plan is registered before new metrics.
+
+USER STEERING AFTER IMPLEMENTATION STARTED
+  User now requests cached-holdout weight screening as primary, with outer0
+  only as additional validation. One notebook,defaultSTAGE=HOLDOUT_SCREEN,
+  optionalSTAGE=OUTER0 retained as specified below. R44screen now authorized.
+  Fullbase training NEVER starts automatically from screen stage. Metrics/gate
+  of screen must not be labeled as the original nested promotion test.
+
+Scope and frozen hypothesis
+  Same H42: one learned logit weight alpha_M in[0,1], meanBCE+
+  0.5*.001*(alpha-.5)^2 vs fixed50/50. Preserve all source models/features,
+  internalCV/refit/rounds/seeds, clippingepsilon1e-12, original data/ID ordering.
+  Canonical5outerSKF42 is unchanged. Run only canonicalouter0 (not a new
+  single-foldsplit); fit559968, held139992. Within outer-fit keep all3
+  innerfolds SKF(20261208+outer), complete C68/M recipes fit inside each.
+  User wants this nested outer test, not the5cheap scalarfold alternative.
+
+Execution
+  Modify exactly one existing notebook38. Default STAGE='OUTER0'; never start
+  outer1..4 during this stage, even if result passes. Root sole writer.
+  Read latest results_nb38 (1).zip: 2committedqueryjobs+9nativebundles.
+  Complete remaining3C68bundles, M_inner1(51),C68_inner2(12),M_inner2(51),
+  C68_outerfit(12),M_outerfit(51):180newunits in fixed schedule.
+  Total outer0schedule252units/8recipejobs;72units already represented.
+  Set default MAX_NEW_UNITS=None,MAX_RUN_HOURS=None: no artificial60unit/8h
+  truncation. Optionalpositive limits still allow explicit userbudget; Kaggle
+  hard interruptions remain possible, runtime not promised. Checkpoint each
+  native save, refresh rootstage/progress packets after each completedjob.
+  FULL ONLY KAGGLE; local smoke2048train/512test/CPU2/seed42/twofolds<=300s,
+  firstouter only; syntheticfeature-onlyendpointjobs,zeroGPUlearnerfit.
+
+Decision before seeing result
+  stage_gate requires completeouter0coverage and finite pairedAUC, deltaAUC
+  learned minusfixed >=0.000020. It only recommends whether to spend on
+  remainingouterfolds. Freeze threshold; do not rescue after score.
+  Full original5foldpromotiongate unchanged/incomplete atonefold. No candidate
+  submission or final productionalpha generated after only outer0.
+  Export OUTER0_COMPLETE,stage_complete=true,experiment_complete=false,
+  continue_recommended=true/false,outer0_summary.json,fold_metrics and
+  covered139992-row OOF subset (fullIDtable with coverage flag retained).
+  Passing does not prove higherPrivate,fullnestedgatepass or fold stability.
+  All historical labels/folds reused; not a newly pristineholdout.
+
+Status semantics
+  Normal success only when requestedstage complete. If explicitbudget stops
+  early: save PARTIAL metrics+latest recovery FIRST, then raise a clear
+  incomplete-stage exception so it is not reported as successful completion.
+  ERROR remains distinct. Defaultsubmission exact0.94882 reference; inputM
+  private remainsunknown. Afterouter0 owner returnsmetrics and decides next.
+
+Compatibility
+  Approve prior0941282a...60ba05 and originalcd125b4d...604571 caches only.
+  Dataset/environment/protocol/endpoints/scopes remain exact. Migrate only
+  contextmetadata through strictSHA/schema read-only import; no oldcode.
+  Builder proves adaptedtrainingcells unchanged and worker_main unchanged;
+  only NativeStore.guard operationaloptionalbudget semantics may differ.
+  STAGE/budgets excluded from learnercacheidentity because they change only
+  which preexisting jobs execute, not their inputs/configuration.
+
+Verification tasks
+  1. RED tests first:outer0schedule/stagegate,>60optionalbudget,None timecap,
+     PARTIAL exception while complete0returns, compatibility094context.
+  2. Implement stage/status/progress/budget and cachemigration.
+  3. FreshCPU smoke from emptyoutputs; verify only6syntheticjobs,1024outer0
+     coveredtrainrows/2048total,onefoldmetric,no candidate,2referenceCSV.
+  4. Read authenticreceivedZIP into test destination using newcontext,verify
+     twoquerycommits+9nativecachehits withzero newfits/budget increments.
+  5. Regression suite/sourceAST/pinnedCSV/ZIP checks. Record actual runtime,
+     notebookSHA and package/accelerator/inputs/outputs. No Kaggle actions.

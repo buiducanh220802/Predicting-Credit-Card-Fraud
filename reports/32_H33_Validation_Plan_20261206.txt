@@ -1,0 +1,36 @@
+H33 confirmation plan — 2026-12-06
+
+Hypothesis: treating the five original category columns natively in the residual
+CatBoost pillar improves ranking beyond the small development signal on outer0/1.
+Exactly one model change relative to control: native CatBoost categories.
+All four pillars, native categorical settings, rounds, seeds42/137, canonical
+outer splits, five meta folds and 70/30 hybrid remain the registered H30 protocol.
+
+Development evidence: outer0/1 pooled delta +0.000006615, both folds positive.
+Confirmation set: outer2/3/4, separately reported before any five-fold aggregation.
+All historical labels have been used in development before; no untouched holdout
+or hidden Private labels are claimed. No public leaderboard score will be read,
+used to tune parameters, or substituted for matched OOF.
+
+Preserve original five-fold gate: pooled delta>=20ppm, mean-fold delta>=10ppm,
+at least3/5 positive folds, worst-fold delta>=-50ppm.
+Additional confirmation requirements: remaining3 pooled and mean delta>0,
+at least2/3 wins, no remaining fold below-50ppm. These are stricter checks
+set now, before seeing remaining3 results. Failure blocks promotion.
+Report conditional paired AUC uncertainty and predefined feature segments as
+diagnostics; no segment-based model selection. Neither OOF nor these gates
+guarantee Private improvement. A/B/C have no matched OOF here.
+
+Implementation: embed six original H30 definition cells in a separate namespace
+to retain runtime identity. Add a selective control/H33 runner externally.
+Reuse compatible original caches; skip all hierarchy/atomic/quantile arms.
+Import original two-fold audit predictions. Save each scope and completed fold.
+Default maximum12 NEW scope/seed groups per run (one fresh outer fold), plus
+an elapsed-time checkpoint guard before starting the next group. Reattach latest
+output to continue with the same notebook; no production refit or submission.
+
+Input: official competition train/test/sample CSVs, original h30_result output,
+NB31 h31_audit output; later the latest H33 validation output for resume.
+Accelerator: original T4 x2, same original Python/container/packages/threads.
+CPU local: <=2048train/512test,2folds,seed42,reduced rounds,<=300seconds.
+Handoff: exactly one independent notebook, with visible configuration and outputs.

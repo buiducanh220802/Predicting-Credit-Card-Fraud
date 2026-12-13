@@ -1,0 +1,97 @@
+NB36 — thêm bản lặp, giữ cân bằng cấu hình champion — 07/12/2026
+
+Notebook duy nhất: notebooks/36_Champion_Balanced_Replicas.ipynb.
+Chỉ sửa các đường dẫn/ngân sách trong cell2; giữ các cell mã còn lại nguyên vẹn.
+
+Đúng một thay đổi
+Control: seeds42/137. Candidate:42/137/73/181, thêm một replica cho mỗi cấu hình.
+Tỷ trọng hai cấu hình vẫn50/50; full-refit/fold-average vẫn70/30. Bốn pillar,
+features, hình học cây, số vòng và quy tắc fit calibration/stacker giữ nguyên.
+Seed42/73 chọn cấu hình nhỏ;137/181 chọn cấu hình lớn, kể cả seed+fold và+900.
+Không tìm seed/trọng số bằng public hoặc private. Không có H33.
+
+Gắn input Kaggle
+1. Dữ liệu cuộc thi: train.csv, test.csv, sample_submission.csv.
+2. CSV Ultimate champion gốc (private0,94861), SHA256
+   ab2e05509bcc4436c94e7dbc764525a64d302bf7be12eb0cea41c70f7e12d211.
+   Tên submission.csv hoặc ultimate_submission.csv tự nhận theo SHA.
+   Nếu tên khác, điền CHAMPION_PATH bằng đường dẫn trong mục Input.
+3. Khuyến nghị thêm output NB35 đã gửi, dạng thư mục full_refit_probe hoặc
+   result_NB35.zip. Có thể điền H35_SOURCE_PATH nếu tự nhận bị trùng.
+   Đây là input tùy chọn để tiết kiệm fit; không cần H30/H33 hoặc notebook nguồn.
+
+Accelerator: GPU T4x2; source dùng một GPU. MODE=AUTO.
+Dependencies phải có sẵn: numpy, pandas, scipy, scikit-learn, lightgbm, catboost,
+xgboost, torch và threadpoolctl. Không có pip install/download/network trong NB.
+Mọi logic Kaggle đã nhúng, không cần mã phụ trong outputs/ local.
+
+Chạy và tiếp tục
+- Giữ MAX_NEW_BUNDLES=12, MAX_RUN_HOURS=8.0 trong cell2. Đây là guard trước khi
+  bắt đầu bundle tiếp theo, không ngắt một fit đang chạy. FULL runtime chưa đo;
+  nested validation có thể cần nhiều phiên Kaggle, không kỳ vọng xong một lượt.
+- Có120 nhóm dự đoán validation và4full-refit production trước khi tái dùng.
+  Các production-CV fit dùng lại outer-refit có cùng dữ liệu/query/seed/scale.
+  NB35 có thể cung cấp10outer-refit đối chứng và2full-refit, không cung cấp
+  inner meta OOF. Mỗi cache được kiểm byte SHA, môi trường và ID/y/X/query.
+- Nếu môi trường hiện tại khác NB35, notebook thông báo bỏ tái dùng NB35 và
+  huấn luyện lại cả hai nhánh cùng môi trường. Không trộn hai môi trường.
+- Khi PARTIAL: lưu toàn bộ Output hoặc results_nb36.zip mới nhất. Gắn đúng một
+  output NB36 mới nhất vào lần chạy sau; nếu trùng nguồn, điền H36_RESUME_PATH.
+  Giữ dữ liệu/champion/NB35 và môi trường như cũ, chạy lại cùng notebook.
+- Notebook kiểm engine, mã/hyperparameter đang chạy, môi trường và fingerprint
+  dữ liệu trước resume. Không sửa source để bỏ kiểm tra. Mỗi nhóm hoàn thành
+  được lưu ngay; thao tác restore dùng file tạm rồi atomic replace.
+- Lần đầu có thể PARTIAL trước khi xong outer fold0:20inner-meta bundles phải
+  hoàn thành trước outer-refit. Khi đó chưa có OOF hoàn chỉnh cho fold nào;
+  không suy ra chất lượng từ số nhóm đã chạy. Các nhóm đã xong vẫn được lưu.
+
+Gate nghiên cứu đã khóa
+Paired outer5SKF42, meta5SKF42 trong outer-fit. Mọi model/TE/calibration/stacker
+dùng dự đoán outer-held đều không học nhãn của outer-held. Hai arm dùng chung
+42/137 và cùng ID/fold; meta seed=base+meta_fold, scale.8; outer seed=base+outer,
+scale1; production base+900, scale1.25.
+Chỉ đạt khi đủ5fold: pooled ΔAUC>=0,000020; macro>=0,000010; ít nhất3/5fold dương;
+worst-fold>=-0,000050. Gate fail: giữ champion, không tạo production candidate.
+Gate pass: fit production và tạo CSV thử nghiệm nếu RUN_PRODUCTION_IF_GATE_PASSES=True.
+Gate không bảo đảm private tăng. Nhãn/folds đã từng được nghiên cứu, không phải
+holdout mới tinh. A/B và OOF10fold lịch sử vẫn tách biệt.
+
+Output /kaggle/working/nb36_replicas/
+- nb36_metrics.zip: đem về để phân tích sau mỗi lượt, kèm log nếu có lỗi.
+- results_nb36.zip: giữ để resume, có thể lớn; không thay bằng metrics ZIP.
+- run_summary.json: trạng thái, số nhóm mới/hit/import, coverage, điểm và gate.
+- outer_oof.csv, fold_metrics.csv, comparison.csv: kết quả đánh giá thực tế.
+- outer{k}_evidence.npz / weights.json: bằng chứng meta OOF và holdout từng fold.
+- submission_candidate_replica4.csv: chỉ có sau FULL gate pass và production xong.
+- submission_control_replica2.csv: đối chứng cùng lần chạy để so với champion.
+- production_export_commit.json: SHA các CSV/components đã qua kiểm tra và commit.
+- submission_original_champion.csv và submission.csv: champion gốc nguyên byte.
+
+Chỉ submit thủ công file ứng viên được nêu rõ sau khi đọc kết quả. Không submit
+submission.csv mặc định để thử H36 vì file đó vẫn là champion. Không có thao tác
+upload/submit tự động. Nếu ứng viên có điểm, báo đúng tên CSV + public/private.
+
+Kiểm tra local thực sự đã chạy
+- Fresh process notebooks/run_smoke.py notebooks/36_Champion_Balanced_Replicas.ipynb
+  --timeout300: EXIT0,15,810giây; CPU2threads,2048train/512test,2outer/meta/inner,
+  một base42,4boostrounds/GLM16iter;7bundle thật. Tất cả input train/test chỉ
+  từ smoke_inputs. Không chạy reference nguyên bản hoặc FULL local.
+-20no-fit behavioral checks PASS, gồm gộp4key/schedule/gate giả lập, nested bank
+  tái tạo từ cache thật, disjointness/ID/nhãn, original-source prediction parity,
+  native folder/prefixed ZIP restore, byte-pinned NB35 reader và bad/tampered
+  rejection, source/hyperparameter mutation rejection, output lifecycle/commit.
+-Bốn CSV512ID đọc lại đúng sample/schema/finite/[0,1], OOF2048dòng đầy đủ;
+  CRC recovery/metrics ZIP và production commit SHA PASS. Champion giữ nguyên byte.
+-Định nghĩa bootstrap/features/models/stacker cells4/6/8/10 byte-identical NB35.
+-Smoke chỉ fit base42: control/candidate alias nên không đo lợi ích4seed.
+  Fixture4key/gate là tổng hợp. Restore nhánh FULL-only dùng metadata mô phỏng
+  và prediction CPU thật; adapter đọc cache NB35 FULL thật nhưng không fit hoặc
+  chạy inference. Chưa chạy FULL GPU/end-to-end Kaggle/current GPU import/private.
+-Reviewer độc lập chỉ đọc tìm3điểm Important (stale export, live parameter guard,
+  mandatory native checksum); đã viết test RED, sửa một lượt và toàn bộ suite GREEN.
+  Điểm restore-copy interruption được nâng mức cần sửa và đã dùng atomic replace.
+  Ghi chú Minor còn lại: phần mô tả tiếng Anh trong notebook chưa chỉnh khoảng
+  trắng hết; dùng hướng dẫn tiếng Việt này. Không ảnh hưởng mã thực thi.
+
+Bằng chứng: outputs/36_replica_bagging/verification.json, smoke_final.log,
+green_final.log, review_red.log, progress.txt. SHA notebook cuối trong verification.

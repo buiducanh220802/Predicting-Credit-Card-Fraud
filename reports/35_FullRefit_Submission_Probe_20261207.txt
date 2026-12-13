@@ -1,0 +1,49 @@
+Champion100%refit prediction probe — 2026-12-07
+
+Notebook: notebooks/35_Champion_FullRefit_Only.ipynb
+SHA256: 04065486fa766cb4358e6c6210a969f38ae118255fc2dd4262c0a64d99bf13d6
+
+Champion already fits productionmodels on100%train. This changes only final
+predictionmixture70/30->100/0, with the same fitted model/calibration/stacker.
+Original champion4selectedpillars are frozen, model/featurefunctions retained;
+source's unused3pillars also fit but are discarded. CVseed=encoderseed+fold,
+productionseed=encoderseed+900, original averagingorder and refitscale1.25.
+
+Evidence before this candidate: retrospectivecachedcontrolouter2/3 showed
+refitonly deltaAUC-0.00003820 and-0.00001163, pooled-0.00002177.
+This doesnot favor the candidate and doesnot prove its Private score. The probe
+is prepared following user's interest in actual submission testing, with no
+validation/private improvement claim. It doesnot revive failedH33.
+
+Kaggle: GPU T4x2, oneGPU used. AttachofficialcompetitionCSV andoriginalUltimate
+championsubmissionCSV(SHAab2e0550...). No H30/H33 input or model files needed.
+Source embedded; no runtime network/download/install. RawbaseOOF exported now.
+Original-stylemetaCV usesglobalbaseOOF and isnotfullynested; label it accordingly.
+
+Output full_refit_probe/:
+- submission_full_refit_only.csv: actual experimental100/0candidate.
+- submission_hybrid70_rerun.csv: same-model70/30comparator.
+- submission_original_champion.csv andsubmission.csv: unchangedoriginalbytes.
+- submission_probe_files.zip: namedCSVfiles+summary; returnsummaryandactualscores.
+- results_full_refit_probe.zip: keepforresumeifPARTIAL/interrupted.
+
+FULLruntimeunmeasured; checkpoint12bundles fromscratch(10CV+2refit),8hour
+guardbeforeanewbundle. Anindividualfitcanrunpastguardtime. IfPARTIAL attach
+latestH35Output andrerunthesamenotebook, sameenvironment andinputs.
+Compare rerun70/30score tooriginal0.94861 too: hardware/package/GPU differences
+maychangereproduction. CandidatePrivate mustbemeasuredbyowneronKaggle;
+noaccount/API/CLI/browser/submitautomation was used.
+
+Verification actuallyrun: freshCPU smoke8.785s,2048train512test,2fold,
+seed42,threads2,4boostrounds/reducedGLMiterations,3actualoriginalbundlefits.
+FourCSV512IDs eachcheckedfinite/range/schema/order; defaultoriginalbytesexact.
+RawOOF2048rows matches heldoutcachedqueries; fit/querydisjointness/labelschecked.
+Same-stacklogit70/30identity verified; actual candidate differsfromcomparator.
+9no-fitregressionsPASS: sourcehelpers/stacker parity, originalFULLrounds/seeds,
+CSV contracts, realOOF/cache mapping, validroot/prefixedZIPrestore andbadkey/env
+rejection. ZIPCRC PASS. Source review completed; importantseedissuefixed.
+
+InitialsmokeRED localpandas3.0.1/XGB3.1.2 classdetection; installingpandas2.3.3
+andpytz2025.2 onlyinsideoutputs/35_full_refit_only/deps fixedtheenvironment.
+SubsequentsmokeGREEN; noalgorithmfallback/proxypredictions. FULLpreflightchecks
+categoricalDMatrixcompatibilitybeforeanyexpensivemodelfits. NoFULLGPUtestdone.

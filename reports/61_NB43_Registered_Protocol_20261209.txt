@@ -1,0 +1,44 @@
+NB43 — H53_F03A_CLEAN_INDICATOR — ĐĂNG KÝ TRƯỚC HUẤN LUYỆN
+09/12/2026. Người dùng đã yêu cầu tạo NB43; root triển khai, reviewer chỉ đọc.
+
+Giả thuyết: biểu diễn tường minh all-zero conjunction của sáu boolean giúp
+F03a depth2 học ngưỡng riêng cho nhóm này, cải thiện global OOF AUC.
+Đúng một thay đổi: append float32 np.all(raw_flags==0,axis=1) sau toàn bộ
+raw/CAT/TE/AUX/KCNT của F03a. Không thêm vào TE/keybuilder hoặc pillar khác.
+Đối chứng train mới cùng môi trường; cache gốc chỉ dùng chẩn đoán tái lập.
+
+FULL:10fold SKF shuffle2026, encoder/model seeds11/42/137; ES5000/patience150,
+refit max(round((best_iteration+1)*10/9),200), cùng params gốc depth2 và feature
+order. Gộp clipped logits ba seed rồi expit như source. Target transforms
+fit bên trong outer fold; manual5 inner TE giữ nguyên. ES tái dùng quy trình
+gốc, TE của các training rows khác có thể dùng nhãn ES; không gọi ES độc lập.
+Outer held labels không tham gia fitting TE/ES/refit của pillar.
+
+Primary: paired F03a pooled/perfold OOF AUC. Gate cố định: đủ10fold, pooled
+delta>=15ppm, macro>=10ppm, ít nhất6wins, worst>=-100ppm, secondary M delta>=0.
+Secondary dùng M legacy global-base-OOF metaCV, không fully nested/championOOF.
+Ghi conditional clean/flagged và cross-regime positive-negative pair errors;
+không chọn candidate theo conditional AUC. Controlrepro AUC/Spearman/MAE/maxdiff
+chỉ diagnostic. Screenpositive chỉ lý do xác nhận pairedseed mới, chưa promote.
+
+Input competition + results_nb37.zip đầy đủ đã pin SHA hoặc rootfolder giải nén
+có run_summary.json/training/notebook_run. Giữ các pillars background gốc, không
+NB40/41/42 đã fail. Output submission chỉ exactchampion50/50 fe29192b...97f0;
+không candidate test/fullrefit hoặc thay A/B. Chủ dự án tự KaggleFULL/submit.
+
+GPU T4,CPU4threads; XGBoost cùng env haiarm; hiện version ghi rõ, so source.
+120XGBfitcalls=10fold×3seed×2arm×(ES+refit),0GLM/NN/EBM fits. Benchmark một
+fold hoàn toàn mới; 1.5×fold chậm nhất×remainingfolds so budget18000s tính cả
+preflight. Guard trước fit; không ngắt fit đang chạy; partial không decision.
+Checkpoint numeric từngseed/arm, context/hash/matrix/ID/fold/seeds/params locked.
+
+Local SMOKE: chỉ smoke_inputs,2048train/512test,CPU2,seed42,2outerfolds và
+2manualinnerTEfolds,ES24/patience5,refit tối đa24. Thực sự chạy XGB/TE/KCNT/
+is_clean; AUX10 zeros và3backgroundpillars là fixtures tổng hợp ghi rõ.
+Tối đa285s bên trong notebook, process300s. Không dùng smokeAUC chọnmodel.
+Chưa có training kết quả lúc đăng ký; sẽ chạy freshprocess và đọc lại output.
+
+Bác bỏ: fail gate với đủ pairedOOF hoặc không ổn định newpairedseed nếu
+screenpositive. Coststop/technicalerror chỉ NO_DECISION, không gán AUCâm.
+Evidence cần: OOF ID/y/fold,metric per fold/pooled,feature prefix+is_clean,
+params/rounds,checkpoint receipts,controlrepro,versions,runtime và originalSHA.

@@ -1,0 +1,92 @@
+NB39 — PHƯƠNG ÁN CHÍNH: SÀNG LỌC TRỌNG SỐ BẰNG HOLDOUT ĐÃ CÓ — 08/12/2026
+
+Notebook: notebooks/39_Cached_Holdout_Weight_Screen.ipynb
+SHA256 eb1bccbca32dc5ddbaa2683f29c738f0a40d4a2befd69813d66b678fa40f4e96
+Engine d382224e338e66b308b904e9564e1b73475d5e55cea0e86b6d72951c2103c4dc
+Tách biệt NB38 kiểmđịnhouter0 bổ sung; khôngtựgọiNB38 hoặc trainGPU.
+
+Chạy
+  Accelerator None/CPU. Dependencies numpy,pandas,scikit-learn; không cần
+  PyTorch/XGB/RealMLP/EBM/Internet/token/KaggleAPI. Mọi logic nhúng trongnotebook.
+  Gắn:
+  1 Officialtrain.csv/test.csv/sample_submission.csv.
+  2 Dataset result_nb38 đã giải nén như ảnh người dùng gửi: run_context.json,
+    jobs/o0_i0_c68 và jobs/o0_i0_m. Mỗi job cần context.json,
+    query_commit.json, query.npz đúng bytes đã audit. Không cần nén lại,
+    không bắt buộc ZIP gốc hoặc recovery_index.json.
+    Cũng nhận ZIP gốc results_nb38 (1).zip,153770330 bytes,
+    SHA d703af6fae9b64d4e51503a15717e8d0a1c07da91c887aac2752a5940442f69e.
+  3 BaCSVNB37 đúngbyte:
+    reference submission_c68_50_m50.csv —fe29192b...97f0
+    C68 submission_c68_original.csv —8dc97054...e60bb
+    M submission_mldl_rebuilt.csv —dfc7168c...a0bf75
+  GiữMODE=AUTO,pathblanktìmtheoSHA. Nếu nhiềuofficialfolderđược dò,điền
+  COMPETITION_PATH official. RESULT38_PATH nhận thư mục đã giải nén,
+  thư mục cha chứa output, hoặc ZIP gốc.
+  Ví dụ RESULT38_PATH="/kaggle/input/datasets/ochoccode/result-nb38".
+  Bản mới đọc trực tiếp thư mục này, kiểm size+SHA của bảy file cần dùng.
+  Thiếu hoặc sai file nào sẽ báo tên cụ thể; ảnh chỉ chứng minh cấu trúc,
+  chưa xác nhận được bytes trên Kaggle. Các path CSV cũng nhận folder.
+  Path đã chỉ định là giới hạn tìm kiếm; không tự chuyển sang dataset khác.
+  RunAllmộtlượt. Không có60unitbudget hoặctrainingloopPARTIAL.
+
+Nó làm gì
+  Đọcđúng2queryvectorđãcommit từC68/M trongresult38. Cảhaiđãfit trên373312P,
+  predict186656H màHlabels không vào bấtkỳfit/model/calibration/meta nào.
+  Kiểm bảy file nguồn theo SHA khóa từ ZIP đã audit, rồi kiểm
+  context/IDlineage/receiptSHA/NPZschema/shape/range,
+  allow_pickleFalse; khôngchạycode từZIP,không loadmodel hoặcfit lạiC68/M.
+  ChiaH5SKFshuffle seed42. Fitmộtalpha_M bằng4folds,predictfoldcònlại.
+  Mọi scalarfit giữ BCE+0.5*.001*(alpha-.5)^2,bounds[0,1],logiteps1e-12.
+  So fixed50/50 trênsameIDs/folds. Không grid/Public/Private tuning.
+  Screen gate đãkhóa:pooleddelta>=20ppm,meanfolddelta>=10ppm,
+  >=3/5foldsdương,worst>=-50ppm. Gate này khôngphải fullnestedgateNB38.
+
+Kết thúc
+  HOLDOUT_SCREEN_COMPLETE_CANDIDATE:
+    Qua screen;fit finalalpha trênallH,áp lênexactfulltestC68/MCSV.
+    Có submission_holdout_learned_weight.csv,
+    screen_weight.json,screen_candidate_commit.json ghi alpha/SHA/scope.
+    Candidate thăm dò,Privatechưabiết;outer0bổsung vẫn làlựachọnriêng.
+  HOLDOUT_SCREEN_COMPLETE_RETAIN_REFERENCE:
+    Sànglọcđãxongnhưngkhôngqua gate. Khôngcócandidate;giữ50/50.
+    Đây làhoànthànhrồi,khôngphảiPARTIAL hoặcfilebịthiếu.
+  ERROR: lỗiinput/hash/ID/numeric,khôngcócandidateđãcommit.
+  submission.csv vàsubmission_reference_50_50.csv luônexactreferenceprivate
+  người dùngbáo0.94882;M_rebuilt riêngprivateUNKNOWN,khônggán0.94862cũ.
+
+Đem về
+  /kaggle/working/nb39_holdout_screen/holdout_metrics.zip
+  Tronggói córun_summary,holdout_oof,foldmetrics,5weights,sourceproof và
+  candidate/commit/weightnếuqua gate. Usertựchọnfile,submit,báođúngfilename+SHA.
+  KhôngdùngCSVjobs trongresult38 đểnộp.
+
+Giới hạn
+  OOFchỉcủatầngphối trongH186656,conditionalonfrozenP-trainedrecipes.
+  Khôngphảifull699960-rowOOF hoặc5independentouterfits.
+  P53.33%train nênalpha cóthểkhôngchuyển sangfulldata production.
+  Hhistoricallyreused,khôngholdoutmớituyệtđối. KhôngsuyPrivate từOOF/Public;
+  không xác nhậnvượtA/Bhistoricalkhácprotocol. Defaultreference0.94882giữnguyên.
+
+Local verification
+  19/19 behavioral tests PASS, 3.879s: thư mục giải nén không ZIP/index,
+  thư mục lồng, tự dò, thiếu receipt, sửa cùng size nhưng sai hash,
+  không đổi dataset khi path sai, manifest bị sửa bị guard chặn;
+  các kiểm heldlabelisolation,scopeIDs/range,unapprovedZIP,
+  rollbackreceipt/stalecandidate,IPythoncompile,FULLlocalblock vẫn PASS.
+  Freshprocesssmoke EXIT0,5.918s;CPU2threads,seed42,2048train/512test,
+  1024fitfixture/1024heldfixture,2folds,feature-onlysyntheticendpoints.
+  3real scalarfits,zerooriginallearnerfits,3CSVreadbacks/ID/range/order,
+  foldmetricrecompute/ZIPCRC/indexSHA/independentodds error5.551115123125783e-17.
+  Authenticquerypair186656rows vàlineage373312fitIDs đã đọc PASS.
+  Tái tạo dataset giải nén chỉ có bảy file, không ZIP/index/cache/model;
+  đọc trực tiếp và tự dò đều PASS. ID và cả hai vector bằng chính xác
+  bản đọc từ ZIP gốc. Tổng kiểm cặp thật ZIP+folder 5.040s,
+  khôngfitfullholdoutscalar hoặccomputeAUCđểchọnmodelởlocal.
+  Agent không chạy FULL hoặc fit toàn H tại local; synthetic AUC/gate
+  không dùng chọn model. Owner đã chạy Kaggle và gửi kết quả sau bàn giao:
+  xem reports/47_NB39_Holdout_Results_20261208.txt, status COMPLETE_RETAIN_REFERENCE.
+  Rootselfreview/tests;khôngclaimindependentreviewmới.
+  Evidence outputs/39_cached_holdout/verification.json,
+  real_pair_readonly_proof.json,real_extracted_readonly_proof.json,
+  green_final.log,smoke_final.log,verify_final.log.

@@ -1,0 +1,40 @@
+NB38 — DỪNG DO CHI PHÍ KHÔNG TƯƠNG XỨNG — 09/12/2026
+
+Thông tin mới
+  Người dùng báo NB38 bị hủy sau 12 giờ, gây lãng phí GPU và không đem lại
+  kết quả có ích cho quyết định cải tiến. Ghi nhận đây là thất bại về hiệu
+  quả thiết kế và khả năng hoàn thành, không phải một kết quả ROC-AUC âm.
+  Chưa có log/artifact mới của lần bị hủy trong workspace để xác định
+  job dừng, số đơn vị đã xong hoặc nguyên nhân kỹ thuật của việc bị hủy.
+  Không tự quy việc này cho một giới hạn Kaggle cụ thể khi chưa có log.
+
+Đánh giá thiết kế
+  Giả thuyết chỉ thay một trọng số logit giữa hai recipe đã có, nhưng NB38
+  xây dựng nested validation bằng cách fit lại toàn bộ C68/M nhiều lần.
+  Bản đầu có 40 complete recipe jobs/1260 native units. Bản outer0 giảm
+  còn 8 jobs/252 units; từ checkpoint đã audit vẫn cần thêm 180 units.
+  Chạy đúng một outer fold vẫn là khối lượng lớn vì mỗi job là cả recipe,
+  không phải một estimator đơn lẻ hoặc phép ghép hai CSV.
+  Agent đã không đánh giá đủ runtime FULL và khả năng hoàn thành trong
+  một phiên trước khi bàn giao. Bỏ budget60units/8h làm notebook chạy
+  lâu hơn, nhưng không giảm số lần fit cần thiết. Smoke/kiểm tra cache
+  chỉ xác nhận vận hành và provenance, không chứng minh hiệu quả chi phí.
+
+Quyết định hiện tại
+  Đóng hướng NB38/NB39 học một trọng số chung bằng BCE regularized.
+  Dừng đề xuất resume hoặc chạy lại NB38 cho giả thuyết này, kể cả outer0.
+  Không tăng giới hạn thời gian hoặc tạo notebook nối tiếp để cứu lịch cũ.
+  Giữ nguyên notebook/cache gốc để truy vết, đánh dấu hướng dẫn cũ đã dừng.
+  NB39 đã cung cấp phép sàng lọc CPU 11 giây: learnedAUC0.950079083826,
+  fixed50AUC0.950115658423, delta-36.575ppm, thắng1/5fold, không qua gate.
+  Đây là căn cứ dừng theo chi phí/kết quả sàng lọc; không giả nhận NB38
+  đã hoàn thành hoặc dùng kết quả NB39 thay full nested OOF của NB38.
+  Giữ exact50/50 fe29192b...97f0, Private người dùng báo0.94882.
+  Không có candidate/Private mới. M_rebuilt riêng vẫn chưa có Private.
+
+Bước sau
+  Sàng lọc từ artifact sẵn có trước. Một đề xuất GPU mới cần có thay đổi
+  mô hình cụ thể, số fit cần chạy, đầu ra giúp ra quyết định và cách đo
+  thời gian trước khi tiêu tốn một phiên dài. Không hứa thời gian FULL
+  dựa trên smoke tổng hợp. Chưa tạo notebook mới trong lượt này.
+  Không yêu cầu người dùng chạy thêm để hoàn tất hướng vừa dừng.

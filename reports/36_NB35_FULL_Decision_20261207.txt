@@ -1,0 +1,119 @@
+NB35 FULL — kết quả thực tế và hướng nghiên cứu kế tiếp — 07/12/2026
+
+Quyết định
+Giữ Ultimate champion gốc. NB35 100/0 không đạt mục tiêu vượt private 0,94861.
+70/30 chạy lại hòa champion ở 5 chữ số hiển thị, chưa có bằng chứng vượt champion.
+H33 tiếp tục bị loại; không nới gate hoặc chạy lại để cứu giả thuyết đó.
+
+Điểm do người dùng cung cấp và xác nhận đúng tên CSV trong chat
+CSV                                      Private   Public    Δprivate vs gốc
+submission_original_champion.csv         0,94861   0,95158      0,00000
+submission_hybrid70_rerun.csv             0,94861   0,95159      0,00000
+submission_full_refit_only.csv            0,94858   0,95167     -0,00003
+
+So 100/0 với 70/30 cùng lần fit: public +0,00008 nhưng private -0,00003.
+So 100/0 với champion gốc: public +0,00009 nhưng private -0,00003.
+Chỉ có điểm làm tròn 5 chữ số, không có private labels: không tính p-value/CI,
+không gọi chênh lệch này có ý nghĩa thống kê hoặc kết luận 70/30 tối ưu mọi nơi.
+Đây là kết quả bất lợi của ứng viên cụ thể, không phải bảo đảm cho lượt sau.
+
+Nguồn và kiểm tra độc lập thực sự chạy
+- outputs_kaggle/result_NB35.zip, 597.298.142 bytes.
+  SHA256 ffecd5298a08c602e68868920fd8fb5c1dd8088d555e9fa3ac6e0f64a251dd50.
+- FULL_COMPLETE_EXPERIMENTAL; 8.319,226 giây (2 giờ 18 phút 39 giây), 12 bundle mới,
+  0 cache hit; 5-fold, hai encoder seeds 42/137, Tesla T4.
+- 699.960 train, 11.689 fraud, 299.984 test. Dùng data/train.csv chỉ đọc id/nhãn
+  và data/sample_submission.csv để đối chiếu; không fit mô hình local.
+- CRC ZIP ngoài và hai ZIP bên trong PASS; 23 member của recovery khớp byte-hash
+  với bản ngoài; delivery CSV/summary cũng khớp. Không thực thi code từ ZIP.
+- 12 cache: đúng 10 CV + 2 production; hash tên/metadata, experiment, môi trường,
+  seed/fold/scale, fit/query IDs, nhãn, thứ tự, disjointness đều PASS.
+- Canonical fold SHA256 6d73421634b25cd6339c40a558dc5bed537b4be30f761fcbe5334de9bc0b95fb.
+- Tái tạo raw base OOF, fold-average và full-refit từ cache: sai số tối đa
+  7,1054e-15. Quan hệ logit hybrid=.7*full+.3*foldavg khớp đến 7,1054e-15.
+- Bốn CSV đầy đủ/duy nhất ID, đúng thứ tự official sample, đúng hai cột
+  id,is_fraud; dự đoán hữu hạn trong [0,1]. Sai số CSV với sigmoid(saved logit)
+  tối đa 2,2205e-16 khi dùng round-trip parser. Tolerance số học 1e-15.
+- submission.csv và submission_original_champion.csv giữ nguyên byte gốc.
+  SHA256 ab2e05509bcc4436c94e7dbc764525a64d302bf7be12eb0cea41c70f7e12d211.
+- 70/30 rerun SHA256 9e115d40bb9c3fa993987143f49d7732d3d2e2c450aa3b1849add7369d22c814.
+- 100/0 SHA256 984f186c665de23b0e5217b4fea9957dac4991dcac88cc4248cf6a88859f6e3d.
+- Hai SHA Grandmaster A/V5.1 vẫn đúng AGENTS; không ghép thêm hoặc đổi A/B.
+- Không tái tính raw feature X hashes từ full features. Chỉ kiểm tính nhất quán
+  hợp đồng X giữa hai seed của cùng scope, ngoài các kiểm tra ID/nhãn độc lập.
+
+OOF và giới hạn
+Legacy global-base-OOF metaCV gộp tính lại 0,9511614835; từng fold:
+0: 0,9503186846; 1: 0,9516895288; 2: 0,9561083110;
+3: 0,9518978436; 4: 0,9462218957. Mỗi fold 139.992 dòng.
+Đây không fully nested, không phải OOF riêng của phép phối production 100/0,
+và không so paired với OOF 0,951172 ghi ở champion cũ.
+Hồi cứu paired outer2/3 đã lưu: 100/0 giảm AUC gộp 0,0000217720 so 70/30.
+Kết quả đó cùng hướng với private mới nhưng là các folds đã được xem trước.
+Không dùng private mới để đổi trọng số/ngưỡng rồi gọi là kiểm chứng độc lập.
+
+Tái lập champion
+70/30 mới có Spearman 0,9999862793 và logit RMSE 0,0112216241 so CSV gốc.
+Vì vậy hòa điểm hiển thị không có nghĩa hai vector dự đoán giống nhau.
+Giữ bản gốc làm mốc; không thay bằng bản rerun chỉ vì public hơn 0,00001.
+
+H36 — đề xuất, CHƯA triển khai hoặc huấn luyện
+Tên giả thuyết: thêm bản lặp trong từng cấu hình champion để giảm biến động
+ước lượng, đồng thời giữ đúng tỷ trọng hai cấu hình và 70/30 refit/fold-average.
+
+Đúng một yếu tố: số bản lặp mỗi cấu hình từ 1 lên 2 (tổng encoder seeds 2 -> 4).
+Giữ bốn pillar, features, folds, số vòng, regularization, thuật toán calibration/
+stacker, tỷ trọng cấu hình 50/50 và production 70/30. Các hệ số được fit theo
+cùng quy trình trong từng outer-fit; không dùng private để chọn seed/hệ số.
+
+Căn cứ hiện có và điểm phải thận trọng:
+- 100/0 đã không cải thiện; không có lý do tiếp tục tăng phần refit từ kết quả này.
+- Cache hiện có cho thấy mean của 42/137 có raw pillar OOF AUC cao hơn từng bản
+  đơn ở cả bốn pillar. Ví dụ stand_lgb_ms: 0,95045449 / 0,95026295 -> 0,95056886.
+  Đây chỉ là mô tả tính bổ sung ở hai bản đã có, chưa kiểm chứng thêm replicas
+  hoặc tăng AUC của final stack. Lịch sử NB12 từng thử multiseed trên kiến trúc
+  khác và không chứng minh tăng private của Ultimate; không coi đó là xác nhận.
+- Source dùng is_seed0=(seed_val<100) or (900<=seed_val<1000). Hai seed 42/137
+  đồng thời chọn LGB 4/6 lá, CatBoost depth 4/5 và các ngân sách vòng khác.
+  Do đó chênh giữa hai bản không phải ước lượng phương sai seed thuần túy.
+- Đề xuất một bản mới cho mỗi nhánh, ví dụ 73 và 181, khóa trước khi chạy.
+  42/73 và full 942/973 vẫn vào nhánh nhỏ; 137/181 và full 1037/1081 vẫn vào
+  nhánh lớn. Không thêm hai seed bất kỳ làm đổi tỷ lệ cấu hình 50/50.
+- Đây là hướng giảm biến động có cơ sở về cơ chế, chưa có bằng chứng private
+  hoặc paired OOF rằng 4 bản tốt hơn 2. Không hứa tăng private hoặc giảm 2 lần
+  phương sai; hai dự đoán có tương quan và có thể mang cùng sai lệch hệ thống.
+
+Đối chứng và dữ liệu để bác bỏ H36 nếu triển khai
+- Control: hai bản 42/137 đúng champion, production 70/30. Candidate: thêm đúng
+  73/181, mỗi cấu hình 50% tổng trọng lượng, cùng production 70/30.
+- So paired fully nested outer OOF, cùng ID/y/fold và hai seed chung; mọi TE,
+  calibration và meta-fit nằm trong outer-fit. Xuất OOF gộp/từng fold và
+  phân rã replica; không dùng legacy metaCV của NB35 thay thế.
+- Dự kiến giữ gate nghiên cứu 5 folds: pooled ΔAUC>=20ppm, macro>=10ppm,
+  >=3/5 folds dương, worst>=-50ppm. Chưa có kết quả H36 để đánh giá gate.
+- Gate không đủ thì không quảng bá ứng viên; gate đạt cũng chỉ hỗ trợ đưa đi
+  thử thực tế, không xác nhận tăng private. Nhãn train/folds đã được dùng trong
+  lịch sử, không gọi chúng là holdout mới tinh.
+- Cache chỉ tái dùng nếu source/engine/config/environment/ID/y/X/query/fold/seed
+  khớp; không giả định toàn bộ cache NB35 đủ cho nested OOF. Nếu không khớp,
+  chạy đối chứng và candidate cùng môi trường trên Kaggle. FULL runtime chưa đo;
+  nested validation có thể tốn nhiều phiên, cần checkpoint và ngân sách hữu hạn.
+
+Các hướng không ưu tiên: H33 đã fail gate; H32 constrained meta đã fail worst-fold;
+H30/H31 chưa có tín hiệu đủ mạnh; không quét tỷ lệ 50/50/60/40 theo private mới.
+
+Thực thi local lượt này
+Script: outputs/35_full_refit_only/audit_received_nb35.py.
+Command (bundled Python 3.12.16 do load_workspace_dependencies trả về):
+$env:PYTHONPATH = (Join-Path (Get-Location) 'outputs/19_smoother_l2/local_deps')
+& 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1205-1369-0_26.1205.1369.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe' 'outputs/35_full_refit_only/audit_received_nb35.py'
+Final EXIT0, 40,008 giây. NumPy2.3.5/pandas3.0.1/SciPy1.16.3, CPU threads2.
+Hai lần đầu script kiểm tra dừng vì chưa thêm đường dẫn SciPy workspace và vì
+tolerance CSV 2e-16 quá chặt; diagnostic độc lập xác nhận lỗi làm tròn tối đa
+3,33e-16 (round-trip 2,22e-16), rồi chạy lại toàn bộ từ process mới thành công.
+Không cài thêm dependency, không fit estimator, không tạo notebook mới,
+không chạy Kaggle API/CLI/browser hoặc submit. Dữ liệu output gốc giữ nguyên.
+
+Bằng chứng máy đọc: outputs/35_full_refit_only/received_20261207/independent_analysis.json,
+confirmed_submission_scores.csv, verified_cache_inventory.csv,
+verified_legacy_fold_metrics.csv và descriptive_seed_diagnostics.csv.

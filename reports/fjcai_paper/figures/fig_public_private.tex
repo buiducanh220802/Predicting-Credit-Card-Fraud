@@ -1,0 +1,55 @@
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    name=pubax,
+    ybar,
+    width=9.0cm,
+    height=5.4cm,
+    bar width=13pt,
+    title={\footnotesize (a) $\Delta$Public LB so với C68 = 0.95163 (ppm)},
+    ylabel={$\Delta$Public ROC-AUC (ppm)},
+    xmin=-0.6, xmax=6.6,
+    ymin=-220, ymax=980,
+    xtick={0,1,2,3,4,5,6},
+    xticklabels={NB24, NB35-100, C61, M62, C68, NB37 08/12, NB37*},
+    x tick label style={font=\scriptsize, rotate=20, anchor=east},
+    ytick={-200,0,200,400,600,800},
+    yticklabel style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/precision=0},
+    ymajorgrids=true,
+    grid style={dashed, gray!30},
+    nodes near coords,
+    nodes near coords style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/precision=0},
+    every axis plot/.append style={fill=cyan!60!blue, draw=black!70}
+]
+\addplot coordinates {(0,760) (1,40) (2,-50) (3,-60) (4,0) (5,150) (6,770)};
+\draw[black!75, thick] (axis cs:-0.6,0) -- (axis cs:6.6,0);
+\end{axis}
+
+\begin{axis}[
+    at={(pubax.east)},
+    anchor=west,
+    xshift=1.9cm,
+    ybar,
+    width=9.6cm,
+    height=5.4cm,
+    bar width=12pt,
+    title={\footnotesize (b) $\Delta$Private LB so với C68 = 0.94868 (ppm)},
+    ylabel={$\Delta$Private ROC-AUC (ppm)},
+    xmin=-0.6, xmax=7.6,
+    ymin=-540, ymax=380,
+    xtick={0,1,2,3,4,5,6,7},
+    xticklabels={NB24, NB35-100, C61, M62, C68, NB37 75/25, NB37 08/12, NB37*},
+    x tick label style={font=\scriptsize, rotate=20, anchor=east},
+    ytick={-500,-400,-300,-200,-100,0,100,200,300},
+    yticklabel style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/precision=0},
+    ymajorgrids=true,
+    grid style={dashed, gray!30},
+    nodes near coords,
+    nodes near coords style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/precision=0},
+    every axis plot/.append style={fill=teal!70!green, draw=black!70}
+]
+\addplot coordinates {(0,-400) (1,-100) (2,-70) (3,-60) (4,0) (5,120) (6,140) (7,250)};
+\draw[black!75, thick] (axis cs:-0.6,0) -- (axis cs:7.6,0);
+\end{axis}
+\end{tikzpicture}%
+}

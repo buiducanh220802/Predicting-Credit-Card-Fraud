@@ -1,0 +1,150 @@
+NB44 — CHECKPOINT THẬT SAU4GIỜ VÀ QUYẾT ĐỊNH RESUME — 10/12/2026
+
+CẬP NHẬT12/12: outerfold0 đãresume hoàn tất,390checksPASS vàAUC50/50
+0,950570630716 soC680,950261162012. Đọcreport71_NB44_Outer0_Results_20261212.txt.
+Gói latest làoutputs_kaggle/results_nb44_sucess.zip,không dùngpartialv1
+làmnguồnresume chính nữa. Full5outer vẫnthiếu4fold. Nội dung còn lại
+giữlịch sửpartial vàước lượng ởngày10/12.
+
+KẾT LUẬN
+
+Đáng resume CÙNG outerfold0 thêm một phiên có cap4giờ, không chạy từ đầu
+và chưa cam kết toàn5outerfold. Phần lớn công việc đã có checkpoint hợp
+lệ: C68 hoàn tất, M đã xong các nhánh GLM/offsetXGB và nửa standaloneXGB.
+Không có bằng chứng unit vượt4giờ; lần trước hết tổngbudget khi đang
+chạy F03a fold5. Chưa có Mquery cuối nên chưa tính được AUCblend50/50.
+
+GÓI ĐÃ NHẬN
+
+File thực tế outputs_kaggle/results_44(v1).zip (tên khác câu hỏi user).
+847664953bytes,86members,921316582bytes giải nén.
+SHA25668f347e16b60cd561a4eba260350075497cc89829bc3e3f9f8d54c39faecd7db.
+Đây là cảOutputfolder, gồmZIPrecovery vàmetrics bên trong. Root:
+nb44_fixed_validation/.
+Engine4dae78c72ba830f2077fbfe05623d7aa71f82488c870ab9876b76c6dd74907a6
+khớp notebook44 đã sửa driver, không cần migrate numericalengine.
+
+ĐÃ LƯU ĐƯỢC NHỮNG GÌ
+
+Thành phần                      Đãcommit                         Cònthiếu
+C68                             12/12bundleunits,queryđầyđủ      0
+M:AUX                           10/10mainunits                   0
+M:GLM+offsetXGB(F02e)            10/10mainunits                   0
+M:standaloneXGBdepth2(F03a)      5/10mainunits                    5
+M:RealMLP(F04c)                 0/10mainunits                    10
+M:EBM(F03b)                     0/10mainunits                    10
+M:completefullrefit             0/1mainunit                      1
+Tổngouter0                      37/63mainunits                   26
+
+M còn30GLM-offsethelpercaches:manifest có55numericpayloads=25main+30helper.
+Không gọi55mainunits hoặc55estimators. Total38mainunits đãSTART,37COMMIT.
+Attemptcuối f03a_fold5.npz chưa cópayload/manifestcommit, nên phải chạy lại
+fold5. Cácfold0..4 củaF03a vẫnđượcreuse. Bộcachecũ không làm mất dữ liệu
+outer0/C68 đã chạy; không dùngnativepayload unitdangdở chưacommit.
+
+C68 hoàn tất trong7780,429s=2giờ09phút40giây. Cóquery.npz/querycommit và
+submission.csv139992heldIDs đúngscope.12bundlepayloadnative đãcompact
+đúngpolicy sauquerycommit, không phải bị mất. Query cuối là đủ để tiếp
+tục validation, không cần train lại C68.
+
+M có55payload numeric thật được kiểmsha/schema/shape/finite. Không có
+querycommitM và không có RealMLP/EBM/full_data_refit.npz. Log dừng ngay
+sau dòngSTART f03a_fold5. SummaryPARTIAL_BUDGET_STOP/errorNone,wall14418,126s,
+covered_rows0/completed_outer_folds[] là đúng vì chưa có ĐỦ C68+M.
+Các cộtouterOOF vẫnNaN; không được fill bằng mộtendpoint hoặcglobalOOF.
+
+Cácmainunits đãcommit thực sự có thểreuse: thửloader hiện tại trên gói
+nhận được đã phục hồi68indexeddatafiles; C68endpoint trảREUSED_QUERY khi
+write_scope bịcấm;55MNativeStore.guards đềuhit và tiêu0newmainunits.
+Đây là no-fit replay/provenanceaudit, không chạy lại training.
+
+CHI PHÍ CÒN LẠI VÀ LÝ DO CHẠY TIẾP
+
+Lợi ích cận biên là có cặp completeC68/M trên139992heldrows của cùng
+outer0 để tính50/50vsC68/M/75 đúngscope. Không dựa vào “đã tốn4giờ” hoặc
+điểm AUC đẹp để quyết định. Chưa có pairedmetric để nói champion tăng.
+
+Ước lượng thực dụng khoảng1–2giờ cho phần còn lại, có bất định và vẫn
+giữcap4giờ; không đảm bảo hoàn tất trong phiên tiếp theo. Căn cứ:
+-5F03a đã xong:228,3/222,7/201,2/216,2/232,0s;5fold còn lại khoảng
+  1006–1160s nếu tốc độ tương tự. Bao gồm fold5 bịngắt chạy lại.
+-NB41control RealMLP16,3epochs:10fits tổng966,066s trên full699960scope;
+  NB42control EBM1024/30pairs/4bags/CPU4:10fits tổng1165,203s. Các số này
+  chỉ làm mốcchi phí, không phải timing đã đo của NB44scope.
+-NB38 jobM cùngT4/Python3.13.16 và modelversions,373312fitrows:
+  RealMLP10fold626,0s,EBM10fold531,3s,completefullrefit557,8s.
+  ScopeNB44 lớn hơn559968; không bê nguyên thời gian cũ làm cam kết.
+-Mfullrefit là mộtunit lớn gồmAUX/GLMnested/XGB3seeds/NN/EBM rồi mới
+  np.savez. Đây là rủi ro ngắt nguyênunit, nhưng chưa thấyunit4giờ.
+
+Không ngoại suy26/63unit ra sốgiờ vì unit khác rất nhiều chi phí.
+Đủ5outerfold vẫn là công việc khác về quy mô: ước thô khoảng25–30giờ
+tổngtraining/session, tương đương thêm khoảng21–26giờ từhiện tại nếu
+mọifolds vàrestore có tốcđộ tương tự. Chỉbudgetplanning,khôngguarantee.
+Khuyến nghị hiện tại giới hạn hoàn tấtouter0 và auditartifact tiếp theo.
+Mộtfold hoàn tất chỉ là partialvalidation; không đủ cho claimFULL5fold,
+pairedCItoànbộ hoặc thay champion. Không chọn chỉ nhữngfold tăng điểm.
+
+CÁCH RESUME CỤ THỂ
+
+Đã tách nguyênbyte gói recovery bên trong thành bản input nhỏ hơn:
+outputs/44_fixed_champion_validation/received_20261210_v1/results_nb44_verified_resume_v1.zip
+362191480bytes,SHA256cc459ae1c488d5f8670af0e82d254132d08ac52902249c57e4dfbccb7fb2e9b4.
+Đây là chínhreceivedmember nb44_fixed_validation/results_nb44.zip, không
+tạo lại predictions hoặc thay context. Có thể dùng cảwrapper847MB gốc;
+loader đã kiểmkhả năngđọc wrapper, nhưng gói362MB đỡ upload/lưu trữ.
+
+1. Dùng notebook44 hiện tại (drivergracefulpause):
+   notebooks/44_NB37_Fixed_Champion_Outer_Validation.ipynb
+   SHA1cab41602119627ea2a4d5abae9072f7b2d48307f16da58ecfeca00af3858bf1.
+2. Giữ competition + NB37FULLoutput/3exactCSV nhưlượt trước. Gắn thêm
+   verifiedresumeZIP362MB, điềnNB44_RESUME_PATH tớiđúngfile InputtrênKaggle.
+3. GiữFOLD_TO_RUN=0,MAX_RUN_SECONDS=14400,MAX_NEW_UNITS=63.
+   Khôngđổifold1,khôngbỏbudget,khôngresetdata/seed/hyperparameters.
+4. DùngT4/threads4,packageversions matchingrun_context. Packagekhác sẽ bị
+   contextguard từchối; không sửacontext choqua. Source/rawscopehash đúng.
+5. Logđầu cầnC68queryreuse, MloadcachedAUX/F02e/F03a0..4 và nativeguard
+   báocachehit/0newunits cho phần đó. Việc parseinput/buildkeys/loadcache
+   vẫn tốn thời gian; không đồng nghĩa đang train lại.
+6. Unitmới đầu tiên làF03a_fold5; sau đó5..9,NN10,EBM10,fullrefit1.
+   Nếu lại dừng cùng mộtunit qua nhiềuphiên,đemworker.log về để xử lý,
+   không chạy vònglặp mà không đo tiến độ.
+7. Sauphiên mới, đemnb44_metrics.zip +latestresults_nb44.zip về. Chỉ khi
+   đủMquery vàC68query mới có139992pairedcoveredIDs/outer0metrics.
+
+KIỂM CHỨNG ĐÃ CHẠY
+
+Freshprocess audit_received_nb44_v1.py EXIT0,590checksPASS,60,025s,0fits.
+-WholewrapperSHA/CRC;innerrecoveryZIP/metricsZIPCRC và toànindexedmember
+ hash/parity.76indexedmembers/86wrappermembers;oldworker.py/inputCSV
+ khôngđược thựcthi hoặcrestore nhưcode.
+-OfficialdataSHA,canonical699960foldassignments,559968fit/139992held,
+ orderedIDhashes/labels,sourcepins/config/envcontext.
+-ReconstructscopeCSVhash bằng lexicalCSVstream giữ sốchữsố; query bỏnhãn.
+ Receivedworkerprefix khớp source pinned; toànadaptedcells/payload AST
+ literal so vớilocaladapter, không execute receivedscripts.
+-55MNPZallow_pickleFalse,sha/schema/numericfinite/expectedinternalfold
+ shapes. C68queryreceipt/CSV/ID/probabilities/scopecomplete.
+-OuterOOF699960IDs đúngy/folds,0covered/NaN,khôngfabricatedmetrics.
+ ReferenceCSV299984IDs đúngsample,finite[0,1],nguyênbytechampionfe29192b...97f0.
+-Actualread-onlyresume/nativeguardhits với0newunits,nofits nhưtrên.
+Supplementverify_received_scope_readback.py:3/3actualscopeCSVhashPASS,
+đối chiếuchínhbytes train/query/sample trongwrapper vớihash táidựng.
+
+Auditđầudừng ởsourceparitydoPath.resolveWindowsgắnD: vàođườngKaggleLinux.
+Đã chứngminh chỉcellpathresolverkhác,sửa dụngExactLinuxPathchoaudit và
+chạyprocessmớiPASS; khôngsửanotebook/model/receivedartifact. BundledPython
+khôngsklearn,internalSKFallocation táidựng bằngNumPyseed2026 thayimport;
+không cài dependency/fitestimator đểaudit.
+
+ĐiểmC68đơnlẻ trênouter0held tính lại0,950261162012,LL0,044659287179;
+đây khôngphải internalC68metaOOF0,951139 và khôngphảiAUCblendNB37.
+Không có blendmetric/private/public mới. Hai mốcA/B lịch sử giữ riêng.
+
+Evidence: outputs/44_fixed_champion_validation/received_20261210_v1/
+ audit_result.json,audit_checks.json,cache_audit.json,archive_inventory.json,
+ scope_input_readback.json,resume_artifact.json,originalsummary/logs.
+Scripts: outputs/44_fixed_champion_validation/audit_received_nb44_v1.py
+ và verify_received_scope_readback.py;logreceived_audit_v1.log.
+Reviewerđộc lậpchỉđọc thống nhấtmain/helpercounts vàđềxuấtresumeouter0,
+khôngfilesedits/training. KhôngKaggleCLI/API/browser/push/submit/FULLlocal.

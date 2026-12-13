@@ -1,0 +1,79 @@
+HƯỚNG TIẾP THEO SAU NB37 — ĐỀ XUẤT NGÀY 08/12/2026
+
+Khuyến nghị
+
+Ưu tiên cải thiện cách phối C68 và ML/DL bằng validation tương thích, giữ bản
+50/50 private0,94882 làm đối chứng. Trước mắt có thể đo ML/DL riêng bằng CSV
+đã có; đây là bước thu thập bằng chứng, không phải một cải tiến mô hình mới.
+Chưa có căn cứ để khẳng định một tỷ lệ mới, nhiều epochs hơn hoặc model lớn
+hơn sẽ vượt bản50/50. Chưa chốt và chưa tạo NB38.
+
+Vì sao đề xuất hướng này
+
+1. Có bằng chứng thực tế cho việc phối hai nguồn: C68=0,94868; 75/25=0,94880;
+   50/50=0,94882, tất cả PRIVATE do người dùng báo cho đúng tỷ lệ. So với C68,
+   hai blend tăng0,00012/0,00014. Đây là thay đổi đã có kết quả, nên đáng nghiên
+   cứu tiếp trước khi mở thêm kiến trúc hoặc nhiều hyperparameter.
+2. Dự đoán hai nguồn có khác biệt thực: Spearman0,9935937292, top2% khác337ID
+   mỗi phía; cấu trúc C68 với GLM/CB/LGB/XGB/TabM khác ML/DL với XGB/RealMLP/
+   EBM và meta rank-logit. Điều này giải thích tính hợp lý của blend, không
+   chứng minh sai số độc lập hoặc quy toàn bộ mức tăng cho neural network.
+3. Tăng tỷ trọng M từ0% lên25% tăng0,00012; từ25% lên50% chỉ thêm0,00002.
+   Không có căn cứ suy ra M75% sẽ tốt hơn, hoặc nội suy ra tỷ lệ tối ưu bằng
+   đường cong từ3điểm private. Những điểm này đã được xem nên tiếp tục chọn
+   trọng số trực tiếp từ chúng có nguy cơ thích nghi riêng với tập private.
+4. M_rebuilt hiện chưa có điểm riêng; 0,94862 thuộc CSV cũ đã mất. Đo CSV
+   dfc7168c... giúp biết đúng đầu ra hiện tại mà không train thêm. Một mô hình
+   riêng yếu hơn vẫn có thể giúp ensemble, nên phép đo này không tự quyết định
+   tăng/giảm trọng số, càng không chứng minh blend tối ưu.
+5. Thiếu hụt quan trọng nhất để chọn thay đổi có khả năng tổng quát là OOF
+   tương thích của hai pipeline và cách đánh giá meta/refit. M có OOF thật
+   0,9517736692 nhưng metaCV dùng globalbaseOOF, chưa fullynested; C68 có số
+   OOF lưu trong source nhưng thiếu vector cuối đúng lineage. So hai số hiện
+   tại hoặc lấy test/refit để dựng OOF sẽ không giải quyết được thiếu hụt này.
+
+Ba phương án đã cân nhắc
+
+A. Đổi ngay tỷ lệ quanh50/50 hoặc thử M75%.
+   Rẻ, chỉ cần predictions; nhưng chưa có OOF blend và dễ chọn theo private
+   đã xem. Không ưu tiên làm vòng quét. Nếu chủ dự án sau này yêu cầu phép
+   thử trên test, phải ghi rõ tính thăm dò và không gán là tăng tổng quát.
+
+B. Tạo validation tương thích rồi so một chính sách chọn trọng số với fixed50/50.
+   Được ưu tiên. Giữ nguyên hai model recipes; đúng một yếu tố có thể là
+   chính sách chọn trọng số. Tách chọn ở vòng trong/đánh giá ở vòng ngoài,
+   có regularization về50/50 nếu thiết kế được chọn. Cần kiểm tra trước những
+   gì có thể export/reconstruct từ cache và báo chi phí phần phải train lại.
+   Cùng ID hoặc cùngfold thôi chưa đủ nếu globalbaseOOF đã gây phụ thuộc nhãn
+   ở meta. Cũng phải nêu rõ validation đại diện tới đâu cho CV/full-refit test.
+   Chưa khóa grid, công thức học trọng số, fold budget hay gate thắng; cần
+   khảo sát khả thi trước, không hứa chạy hết trong một phiênT4.
+
+C. Tăng bagging RealMLP16->32, đổi epochs hoặc thêm model.
+   Có thể giảm biến động hoặc thêm tín hiệu nếu giả thuyết đúng, nhưng chưa
+   có đo seedvariance và lợi ích blend chưa quy riêng cho RealMLP. M đã có
+   n_ens16 và các nhánh khác cùng đóng góp. LOFO ghi NN+47ppm/8foldthắng là
+   bằng chứng legacy metaCV, chưa phải kiểm định fullynested hay bằng chứng
+   rằng nhân đôi ensemble sẽ tăng private. Để sau khi có chẩn đoán phù hợp;
+   không thay đồng thời n_ens,epochs,features hoặc trọng số ngoài.
+
+Việc cụ thể cho chat mới
+
+- Đọc bàn giao mới/audit hiện có, dùng mốc50/50 đúngSHA, không audit lại mọi
+  ZIP/Drive hoặc train lại NB37 chỉ để nắm trạng thái.
+- Phân biệt rõ bước đo riêng M có sẵn với thí nghiệm tạo cải tiến thật.
+- Kiểm kê dữ liệu validation/caches liên quan, xem có cách thử một yếu tố
+  với đối chứng hợp lệ và chi phí chấp nhận được. Thiếu OOF không phải lý do
+  dừng nghiên cứu; phải nói cần tạo phần nào và vì sao, không bịa metric.
+- Trả lời một hướng ưu tiên, phương án thay thế và lý do từ code/kết quả.
+  Nếu chưa có căn cứ chọn một thay đổi, nêu đúng phép chẩn đoán cần làm trước.
+  Chưa cần viết notebook ngay trong bước đọc hiểu/đề xuất.
+- Nếu sau này tạo notebook: đúng một yếu tố; giữoriginal; smoke theoAGENTS;
+  exportOOF/ID/fold/metrics phù hợp, handoffKaggle; chủ dự án tựFULL vàsubmit.
+
+Phạm vi và trạng thái
+
+Đây là đề xuất nghiên cứu, không phải thiết kế đã duyệt hoặc cam kết tăng
+private. Không có tỷ lệ mới/NNbagging mới được chọn, không có training mới.
+NB36FULL chưa nhận; H33 đã loại; NB35 100%fullrefit không thắng và không lặp.
+Chi tiết kết quả thật: reports/40_NB37_FULL_Results_20261208.txt.

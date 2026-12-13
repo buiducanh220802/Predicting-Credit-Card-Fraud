@@ -1,0 +1,117 @@
+NB40/NB41 — KẾT QUẢ FULL ĐÃ NHẬN VÀ AUDIT — 09/12/2026
+
+Quyết định
+  Cả hai lần chạy hoàn tất đúng, SCREEN_COMPLETE_RETAIN_REFERENCE, đủ10fold,
+  699960train rows/11689positive và299984test IDs. Cả hai KHÔNG qua gate đã
+  đăng ký. Giữ champion50/50 exactfe29192b...97f0, Privateuser0.94882.
+  Dừng hai cấu hình thử hiện tại; chưa có căn cứ tạo/chạy bản kết hợp.
+  Không đổi gate/feature/seed/weight để cứu kết quả. Không có candidate test
+  hoặc điểm Private mới. Không suy rằng mọi cách calibration/bagging đều xấu.
+
+Gói nhận và định danh
+  outputs_kaggle/results_40.zip —133452062bytes
+  SHA256 5c00728afd2aa3ef1e3f213de4b5dd2a621e6204054da0b498cdc7d36a6a152f
+  outputs_kaggle/results_41.zip —107357667bytes
+  SHA256 7aa548e58ab666bcee70f569c62bc617f9a672f63e637c9924777e6673e324d5
+  Đây là wrapper ZIP chứa folder notebook và results.zip bên trong.
+  Outer69/29members, inner68/28members tương ứng; mọi file chung trùngbyte.
+
+Protocol và chi phí thực tế
+  NB40: F02e raw trainingmargin control vs Platt cross-fit trainingmargin
+  candidate; querymargin gốc. Cùng3encoderseeds11/42/137 vàSKF10seed2026.
+  60nativeunits,120XGBfitcalls,60Plattfitcalls,40secondarymeta fitting calls.
+  Thời gian ghi1327.376492s, khoảng22phút07giây.
+  NB41: RealMLPn_ens16 vs32, cùng3epochs/seeds/preprocessing.
+  20nativeunits,20RealMLPfitcalls,40secondarymeta fitting calls.
+  Thời gian ghi2763.800897s, khoảng46phút04giây.
+  Cả hai trênTeslaT4, Python3.13.16, sklearn1.6.1, numpy2.1.3/pandas2.3.3.
+  NB40xgboost3.4.1; NB41torch2.11.0+cu130,pytabkit1.8.0.
+  requested/effectivebudget18000s, không bịCOST_STOP; khôngproduction.
+  Không cần tăng thời gian hoặc chạy lại để hoàn tất hai thí nghiệm này.
+
+Kết quả primary: paired changed-pillar OOF
+  NB40 F02e control AUC0.9513398799068398
+            candidate AUC0.9513423833872632
+            delta+0.0000025034804235 =+2.503480ppm
+            macro+4.300299ppm;6/10fold thắng;worst-85.149209ppm.
+            logloss0.04393729398989706 ->0.04393324078358389.
+            AP0.5362745485198889 ->0.5363756958187319.
+  NB41 F04c control AUC0.9506220191076402
+            candidate AUC0.9506380643277104
+            delta+0.0000160452200703 =+16.045220ppm
+            macro+6.999858ppm;5/10fold thắng;worst-194.012428ppm.
+            logloss0.04423605009912682 ->0.04422706118372948.
+            AP0.531137509248378 ->0.5312266139718491.
+
+Kết quả secondary: M legacy metaCV (không phải championOOF)
+  NB40 control0.951773669448665 ->candidate0.9517743673803755,
+       delta+0.0000006979317104 =+0.697932ppm.
+  NB41 control0.9517790392345634 ->candidate0.9517765696874182,
+       delta-0.0000024695471453 =-2.469547ppm.
+  NN32 tốt hơnNN16 trên pooledAUC riêng ở lần này nhưng mức tăng không
+  chuyển thành tăng AUC M sau meta. Hai control M khác nhau vì mỗi thí
+  nghiệm train mới đúng pillar của nó; chỉ so paired trong từng thí nghiệm.
+  Không cộng delta của hai lần hoặc coi cùng một baseline chung.
+
+Gate đã khóa: đủ10fold, primarypooled>=15ppm,macro>=10ppm,>=6/10wins,
+worst>=-100ppm vàsecondaryMdelta>=0.
+  NB40: completePASS;pooledFAIL;macroFAIL;winsPASS;worstPASS;secondaryPASS.
+  NB41: completePASS;pooledPASS;macroFAIL;winsFAIL;worstFAIL;secondaryFAIL.
+  Cả hai screen_positive=False,champion_promotion=False đúng protocol.
+  Mức tăng pooled riêng hoặc cải thiện logloss/AP không thay metric chính
+  và không thay điều kiện ổn định đã đăng ký sau khi nhìn kết quả.
+
+Per-fold primary delta ppm (fold0..9)
+  NB40 [+6.904,-4.039,+5.630,-6.096,+77.356,+47.005,+7.606,-85.149,+0.429,-6.643]
+  NB41 [+51.722,-37.740,-14.852,+143.067,-194.012,+116.842,-105.333,-108.385,+145.478,+73.211]
+  Số chính xác có trong independent_fold_metrics.csv và all_fold_metrics.csv.
+
+Mức bằng chứng và submission
+  Primary là OOF basepillar cùngfold/ID/seed, outer-held labels không vào
+  fitting của pillar theo code đã pin. Calibration ES dùng nhãnfit_m; các
+  giới hạn phụ thuộc giữa trainingrows của teacher/TE source vẫn như đăng ký.
+  Secondary M tái dùng global baseOOF, chưa fully nested; không có C68OOF
+  tương thích hoặc trực tiếp đánh giá công thức CV/full-refit test champion.
+  Không kết luận Private giảm/tăng từ các delta ở trên.
+  submission.csv và submission_reference_50_50.csv ở CẢ HAI gói trùng nguyên
+  byte champion50/50, SHA256:
+  fe29192b34fa6608220e579f154eb0677fe521fcb02a25e6568abe466a5c97f0.
+  Điểm0.94882 là điểm người dùng báo trước đây; đây không phải điểm mới.
+  M_rebuilt riêng Private vẫnUNKNOWN; không gán0.94862 của CSV cũ.
+
+Audit độc lập từ process mới
+  outputs/40_41_pillar_screens/audit_received_results.py EXIT0,
+  986checksPASS,33.766s,0estimatorfits/0optimizerfits local.
+  - Đọc CRC mọi outer/inner member; không thực thi code từZIP; khôngpickle.
+  - SHA outerZIP/member, parity loose-vs-inner, pinnedprotocol buildmanifest,
+    sourceNB37/databytes/IDhash/foldhash vàcheckpointcontext khớp.
+  - OOF schema/699960uniqueID/order/y/10fold assignments/finite/range đúng.
+  - Đủ60/20units, nativeSHA/schema/shape/range,round/calibration/n_ens đúng;
+    reconstruct mọi fold/armOOF từ numeric cache khớp saufloat32 policy.
+  - Đủ120/20fit-time entries unique vàactualcounts; khôngpartial/replay thiếu.
+  - Tính lại AUC độc lập Mann-Whitney vớiaverage-ties, AP vàlogloss pooled/
+    perfold; recompute gate đúng; maxmetric tolerance1e-12.
+  - Cả4submission CSV đủ299984uniqueID/đúngsampleorder/schema/range và
+    nguyênbytechampion. Khôngcandidate/testprediction mới được tạo.
+  Reviewer thứ hai đọc riêng protocol/summary/fold/checkpoint kết luận tương
+  tự. Không chạy lại notebook/model hoặc dùngKaggleAPI/CLI/browser/submit.
+
+Bằng chứng và dữ liệu giữ lại
+  outputs/40_41_pillar_screens/received_20261209/audit_result.json
+  outputs/40_41_pillar_screens/received_20261209/comparison.csv
+  outputs/40_41_pillar_screens/received_20261209/all_fold_metrics.csv
+  .../nb40/ và.../nb41/: received summary/folds/manifest/progress/fit_times,
+  independent_analysis.json,independent_fold_metrics.csv,archive_inventory.json.
+  nb40/calibration_diagnostics.csv có coefficients vàrounds từ artifact.
+  OOF/cache gốc vẫn trong haiZIP nhận, không sửa notebook/CSV nguồn.
+  Scriptlog: outputs/40_41_pillar_screens/audit_received_results.log.
+
+Lệnh: bundledPython3.12 từ load_workspace_dependencies, CPUthreads2,
+PYTHONPATH outputs/27_offset_local_risk/stable_deps;
+outputs/19_smoother_l2/local_deps:
+  python outputs/40_41_pillar_screens/audit_received_results.py
+
+Bước tiếp theo
+  Giữ exact50/50. Đóng H50_MARGIN vàH51_NN32 ở cấu hình đã thử; không mở
+  production hoặc bản kết hợp chỉ dựa trên pooledNN+16ppm. Chỉ mở thí
+  nghiệm mới khi có giả thuyết/bằng chứng riêng và kế hoạch chi phí rõ.

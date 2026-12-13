@@ -1,0 +1,42 @@
+NB40/NB41 — SỬA TRẦN NGÂN SÁCH — 09/12/2026
+
+Người dùng đặt MAX_RUN_SECONDS=18000 nhưng gặp ValueError:
+  Run budget must be in (0,10800] seconds.
+Nguyên nhân: main() cũ hard-code điều kiện0<MAX_RUN_SECONDS<=10800.
+Protocol SHA trong traceback5e94d3b...08bec khớp NB40 đã bàn giao.
+Đây là lỗi validation cấu hình trước data/cache/model fitting, không phải
+kết quả huấn luyện hoặc giới hạn được báo từ Kaggle. Lần lỗi này chưa fit.
+
+Đã sửa cả runtime và hai notebook40/41 tự chứa:
+  MAX_RUN_SECONDS mặc định18000giây (5h), theo cấu hình người dùng yêu cầu.
+  FULL nhận số dương hữu hạn; bỏ trần10800s. Bác bỏ bool, chuỗi, None,
+  zero/âm/NaN/Inf và số không biểu diễn được bằng float hữu hạn.
+  Deadline và cost projection dùng đúng requested_budget. Summary thêm
+  requested_run_seconds và effective_run_seconds để kiểm chứng cấu hình.
+  LocalSMOKE vẫn min(requested,285s), runner300s; không trainFULL local.
+  Model/fold/seed/gate/sốfit giữ nguyên; không tạo hướng hoặc notebook mới.
+
+Kiểm tra bản cuối trong process mới
+  NB40 run_smoke.py --timeout300 EXIT0/8.158s,2048train/512test,CPU2threads,
+  seed42/2fold; XGB/calibration thật với cacheteacher/AUX/background proxy.
+  NB41 EXIT0/6.704s, cùng giới hạn; preprocessing thật, NNpredictionssynthetic;
+  RealMLP16/32training vẫnNOT_RUN vì thiếutorch/pytabkitlocal.
+  verify_delivery.py PASS109checks: budget18000/36000/numeric, invalidvalues,
+  metadatarequested18000/effective285 trongsmoke; notebook/runtime SHA,
+  CSV/OOF/ID/fold/range/perfoldAUC và các kiểm tra trước vẫnPASS.
+  Không chạy FULL/Kaggle hoặc fit mô hình trên toàn dữ liệu local.
+  Reviewer độc lập đọc patch không thấy blocker. Runtime đã rebuild vào
+  cả notebook, không cần upload riêng runtime.py.
+
+Cách dùng: import lại notebook40/41 đã sửa, giữ18000 và các đường dẫn input
+phù hợp rồi Run All. Sửa riêng biến cấu hình trong notebook cũ sẽ vẫn gặp
+validation cũ. Protocol hash mới do runtime được rebuild; checkpoint từ
+protocol cũ không tự migrate/reuse. Traceback đang xét xảy ra trước fitting.
+
+File và bằng chứng
+  notebooks/40_MLDL_Margin_Calibration_Screen.ipynb
+  notebooks/41_MLDL_RealMLP_32_Screen.ipynb
+  outputs/40_41_pillar_screens/{runtime.py,build_notebooks.py,
+    build_manifest.json,verify_delivery.py,verification.json,smoke40.log,smoke41.log}
+  outputs/40_41_pillar_screens/budget_fix_archive_20261209/ lưu bản trước sửa.
+  reports/51_NB40_NB41_Kaggle_Handoff_20261209.txt đã cập nhật cấu hình mới.

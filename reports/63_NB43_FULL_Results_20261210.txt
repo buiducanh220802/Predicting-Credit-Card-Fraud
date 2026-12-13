@@ -1,0 +1,155 @@
+NB43 FULL — KHÔNG GIỮ is_clean TRONG F03a — 10/12/2026
+
+KẾT LUẬN
+
+NB43 hoàn tất đúng protocol, đủ10fold, nhưng không qua cả5điều kiện hiệu
+quả của gate. Dừng H53_F03A_CLEAN_INDICATOR ở cấu hình đã thử. Giữ champion
+NB37 blend logit50/50 nguyênbyte, Private0.94882 do người dùng báo trước đây.
+Không tạo candidate production, không xác nhận thêm seed hoặc tự viết NB44.
+
+GIẢ THUYẾT VÀ ĐỐI CHỨNG
+
+H53 chỉ append một cột is_clean=all(sáu boolean gốc==0) vào F03a depth2.
+Control/candidate cùng source feature gốc254cột, candidate255cột; các feature
+gốc/params/folds/seeds/TE/AUX/KCNT/ES/refit/meta giữ nguyên. Đăng ký ở
+reports/61_NB43_Registered_Protocol_20261209.txt; đề xuất60 và handoff62.
+Hai arm train mới cùng môi trường, ba backgroundpillars cố định NB37 gốc.
+
+Input người dùng:
+  outputs_kaggle/results_43.zip
+  128660953bytes
+  SHA256 68cc7953f9565c7a274fa173dfee936cb6a76a91c1609410d74ff7a79bd71503
+Gói71members gồm wrapper43_MLDL_F03a_Clean_Indicator_Screen/ và inner
+results.zip. Inner70files bằng chính xác70file cạnh nó ở wrapper.
+Notebook sourceSHA359356e9ccc757f07b02c67534baabdc0010f1250417aafb03bb0e2e22de3bda;
+protocol5841c02463952a84da4331b12725a744267699f04daa676ba0f3335f8d681c72.
+
+KẾT QUẢ TÍNH LẠI TỪ OOF THẬT
+
+699960trainrows,11689positives,SKF10shuffle2026,encoder/modelseeds11/42/137.
+299984testIDs chỉ dùng xác minh reference, không có testcandidate mới.
+
+                           Control             Candidate             Delta
+F03a pooled AUC            0.951130675778      0.950965112330       -165.563447ppm
+M legacy metaCV AUC        0.951773670070      0.951755991081        -17.678989ppm
+
+F03a macrodelta=-170.076817ppm;3/10fold thắng; worstfold9=-557.297904ppm.
+Delta mỗi fold ppm theo thứ tự0..9:
+  -313.380446, -15.790698, -417.667371, +346.711768, +6.214363,
+  -277.204113, -210.163559, -325.023640, +62.833429, -557.297904.
+
+Gate đã khóa trước chạy:
+  đủ10fold                  PASS
+  primarypooled>=15ppm      FAIL
+  primarymacro>=10ppm       FAIL
+  >=6fold thắng             FAIL (3)
+  worstfold>=-100ppm        FAIL
+  secondaryMdelta>=0        FAIL
+StatusSCREEN_COMPLETE_RETAIN_REFERENCE; không partial/coststop hoặc lỗi fit.
+LoglossF03a .044006601418->.044111027203 và AP.535542665354->.533061708772
+cũng xấu đi; không dùng metricphụ để cứu cấu hình. Mlogloss/AP cũng xấu đi.
+
+CONTROL TÁI LẬP NB37
+
+Đối chiếu thực tế với training/notebook_run/F03a_oof.npy từ NB37 ZIP đã
+pin wholeSHA/memberSHA: control giống chính xác trên toàn699960dòng sau
+castfloat32. DeltaAUC0,Spearman1,MAE0,maxabs0. Cả30controlrounds khớp
+best_iters trong f03a_fold{f}.npz gốc. Knownversions/Python/threads khớp.
+Không thấy driftcontrol trong phép đo này; thất bại không do control mới lệch.
+
+Artifact ghi Python3.13.16,numpy2.1.3,pandas2.3.3,scipy1.16.3,
+scikit-learn1.6.1,xgboost3.4.1,threadpoolctl3.7.0;GPUdriver TeslaT4
+580.178.04;4CPUthreads. Mọi unit ghi resolveddevicecuda:0. Summaryliệt kê
+haiT4 trong inventory không có nghĩa notebook đã train phân tán haiGPU.
+
+NHÓM CLEAN CÓ ĐƯỢC CẢI THIỆN KHÔNG?
+
+Không ở phép đo conditionalclean/clean đã đăng ký: AUC trong riêng nhóm
+clean từ.928322427176->.928126629085,delta-195.798091ppm. Trong nhóm
+flagged/flagged cũng giảm từ.938991759961->.938628999436 (-362.760525ppm).
+Đây là AUC của F03a mới/đối chứng; không nhầm với67.1%error share của
+M ở bước đề xuất, vốn đo lỗi withinfold theo cách khác.
+
+Phân rã pooledglobaldelta theo cặp positive/negative (đã trọng số theo sốcặp):
+  cleanpositive / cleannegative        -51.357768ppm
+  cleanpositive / flaggednegative     -849.697365ppm
+  flaggedpositive / cleannegative     +785.902988ppm
+  flaggedpositive / flaggednegative    -50.411303ppm
+  Tổng                                -165.563447ppm
+
+Một chiều cross-regime tăng nhưng chiều còn lại giảm mạnh hơn, netcross
+-63.794377ppm; hai nhóm nội bộ cũng giảm. Không có cơ sở chọn theo riêng
+một cặp có lợi hoặc kết luận chỉ lỗi calibration giữa hai nhóm. Không fit
+posthoc calibration/gating, không chọn thêm candidate từ các nhóm đã xem.
+
+VÌ SAO KHÔNG CHẠY THÊM ĐỂ CỨU HƯỚNG?
+
+Lỗi tập trung ở nhóm clean chỉ gợi ý nơi cần giải thích, không chứng minh
+feature mới sẽ khai thác thêm tín hiệu. Dữ liệu đã có sáu flags riêng lẻ;
+is_clean thêm biểu diễn chứ không thêm thông tin. Lần thử cụ thể thất bại
+cảprimary,secondary vàconditionalclean; không qua bước screen để xác nhậnseed.
+Thêm cột cũng thay đường colsample_bytree=.85, nên không suy ra is_clean
+luôn có hại hoặc toàn bộ ý tưởng học nhóm clean không thể dùng. Tuy nhiên
+không có bằng chứng đáng dùng thêm compute cho đúng cấu hình này.
+Không suy rộng thành dataset không thể cải thiện hoặc nhãn không học được.
+
+THỜI GIAN VÀ KHỐI LƯỢNG THẬT
+
+Elapsed4920.359512s=82.006min; không vượt18000sbudget.120XGBfitcalls,
+60completedseed/armunits;0GLM/NN/EBMfits,40secondarymetafits. TổngXGB
+fittime3908.008892s:control1947.948193s,candidate1960.060699s. Phần còn lại
+gồmbootstrap/preflight/featuregeneration/metrics/meta/export, không tách
+nguyên nhân thời gian chi tiết khi artifact không có đo riêng.
+Meanrefitroundscontrol2430.3333,candidate2436.1333. Không phải fail do
+candidate chạy chậm hơn hoặc không đủfold. Không đồng nhất82min với
+chạy lại toàn bộ hai pipeline champion.
+
+AUDIT LOCAL ĐÃ CHẠY
+
+Freshprocess outputs/43_f03a_clean_indicator/audit_received_results.py:
+PASS1223checks,11.287s,CPU2threads,0modelfits/0optimizations. Không chạy
+reference notebook hoặc FULLtraining tại local, không load pickle/mãInput.
+
+Đã kiểm archiveCRC/wholeSHA/memberSHA/innerouterparity; localnotebook,
+runtime/source/bootstrapprotocol; officialdataID/y/fold/clean/probability;
+60NPZnumericreceipts/params/seed/arm/254->255prefix/pairedbasehash/masks;
+ESmasks tái dựng từ nhãnoutertrain+seed,roundpolicyfloor200/originalrounds;
+120fitlabels/timings/CUDA; pooled/perfold AUC/LL/AP vàgate;44group-pairrows
+và đẳngthức tổngerrorcontribution=1-AUC; controlrepro sourceenv/hash;
+hai submission299984uniqueIDs/order/schema/range/exactchampionbytes.
+Reviewer độc lập chỉ đọc xác nhận cùng kết luận và các nhóm/cost/provenance.
+
+Giới hạn kỹ thuật đã ghi rõ: audit ban đầu đòi byteexact khi gộp lại
+checkpointlogit trên local nên fail. Điều tra cho thấy cùng arithmetic
+source nhưng môi trường localPython/NumPy khác; đo cả20fold/arm thì max
+sai khác5.960464477539063e-8,2ULPfloat32. Audit cuối kiểm bound2ULP, lưu
+chênh lệch từngfold/arm; AUC từngfold thay đổi0ppm. Không đổi notebook,
+OOF,gate hoặc metricsđãexport để đạtPASS; không gọi recomposition byteexact.
+Controlexport vs actualNB37float32 vẫn EXACT, là kiểm khác với localrecompose.
+Logfail đầu giữ audit_initial_exact_recomposition.log, bảncuối ở
+audit_received_results.log. Msecondary chỉ tính lại metric trên OOF đãxuất,
+không fit lại meta local; legacyrecipe và provenance theo code đãseal.
+
+Evidence:
+  outputs/43_f03a_clean_indicator/received_20261210/audit_result.json
+  outputs/43_f03a_clean_indicator/received_20261210/independent_fold_metrics.csv
+  outputs/43_f03a_clean_indicator/received_20261210/independent_unit_metrics.csv
+  outputs/43_f03a_clean_indicator/received_20261210/independent_group_pair_metrics.csv
+  outputs/43_f03a_clean_indicator/received_20261210/checkpoint_recomposition.csv
+  outputs/43_f03a_clean_indicator/received_20261210/fit_costs_by_unit.csv
+  outputs/43_f03a_clean_indicator/received_20261210/archive_inventory.json
+  Cácjson/csvsummary/diagnostics/fitlog gốc cũng đã sao chép để đọc lại.
+
+Lệnh: bundledPython của workspace chạy scriptaudit trên, PYTHONPATH dùng
+outputs/27_offset_local_risk/stable_deps;outputs/19_smoother_l2/local_deps,
+OMP/OPENBLAS/MKL_NUM_THREADS=2. Chi tiết command/log trong phiên làm việc.
+
+GIỚI HẠN KẾT LUẬN VÀ QUYẾT ĐỊNH
+
+Primary là base F03a OOF; secondaryM là legacyglobalbaseOOF metaCV,
+chưafullynested và khôngmatchedC68/championOOF. Không gọi Mdelta là
+deltaPrivate hoặc delta của blend50/50. Không có điểmPrivate mới được báo.
+Giữ exactsubmission SHAfe29192b34fa6608220e579f154eb0677fe521fcb02a25e6568abe466a5c97f0.
+ĐóngH53cấu hìnhđãthử, khôngseedconfirmation/production/combination/NB44.
+NB38scalar/NB40/41/42 đã đóng vẫn giữ quyết định cũ; A/B lịch sử riêng.
+RawZIP/notebook/submission gốc không sửa. KhôngKaggleCLI/API/browser/submit.

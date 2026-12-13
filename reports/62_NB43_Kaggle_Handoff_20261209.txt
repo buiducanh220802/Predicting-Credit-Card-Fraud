@@ -1,0 +1,128 @@
+NB43 ĐÃ SMOKE-TEST — HƯỚNG DẪN CHẠY KAGGLE — 09/12/2026
+
+Notebook:
+  notebooks/43_MLDL_F03a_Clean_Indicator_Screen.ipynb
+9cells,5Pythoncells. Toàn bộ logic chạy Kaggle đã nhúng trong notebook;
+không cần đính kèm runtime.py/runner.py hoặc các notebook NB40/41/42.
+
+SHA-256 notebook:
+  359356e9ccc757f07b02c67534baabdc0010f1250417aafb03bb0e2e22de3bda
+Protocol:
+  5841c02463952a84da4331b12725a744267699f04daa676ba0f3335f8d681c72
+
+THAY ĐỔI DUY NHẤT
+
+Chỉ append is_clean=float32(all(sáu cờ gốc==0)) ở cuối matrix F03a của M.
+Control/candidate train mới cùng môi trường; không đổi các feature gốc,
+keybuilder/TE, hyperparameters/fold/seeds/ES/refit/otherpillars/meta.
+Giữ đúng source: raw19/CAT5/TE-gen/AUX10/KCNT; depth2; seeds11/42/137;
+ES5000/patience150; refit floor200; gộp clipped logits rồi expit.
+
+Động cơ và giới hạn tại reports/60_Next_Direction_Clean_Indicator_20261209.txt.
+Protocol đăng ký trước train tại reports/61_NB43_Registered_Protocol_20261209.txt.
+Nhóm lỗi tập trung chỉ gợi ý phép thử, không dự báo lợi ích hoặc Private.
+
+INPUT CẦN GẮN
+
+1. Competition playground-series-s6e11, có train.csv,test.csv,sample_submission.csv.
+2. Artifact NB37 ĐẦY ĐỦ: results_nb37.zip,737728284bytes,
+   SHA4a6b300f5a06156b9aec948748633b8eed9a49513fce8a11d553cb302a76acba.
+   Có thể dùng input NB37 đang dùng thành công cho NB40/41/42.
+
+ZIP được kiểm wholeSHA; từng member AUX/pillar/reference cũng được pin.
+Nếu chỉ có folder giải nén nguyên trạng, điền NB37_PATH bằng root chứa
+run_summary.json và training/notebook_run/. MemberSHA vẫn bắt buộc; folder
+không được coi là đã xác minh wholeZIP. Không dùng metrics-only/partial
+resultsNB38 hoặc ZIPNB40/41/42 thay source.
+
+COMPETITION_PATH/NB37_PATH để trống tự tìm đúng tên nếu duy nhất. Nếu Kaggle
+đổi tên ZIP hoặc có nhiều file trùng tên, điền path chính xác trong cell1.
+Không có yêu cầu tài khoản/token Kaggle ở local.
+
+CẤU HÌNH VÀ CÁCH CHẠY
+
+- Import notebook trên vào Kaggle.
+- Chọn GPU T4, Internet ON. CPUthreads4, dùng một GPU.
+- Giữ MODE=AUTO,INSTALL_MISSING=True,MAX_RUN_SECONDS=18000,RESUME_PATH="".
+- Run All hoặc Save & Run All. Không phải chạy NB40/41/42 trước.
+
+Package cần: numpy,pandas,scipy,scikit-learn,threadpoolctl,xgboost==3.4.1.
+FULL tự cài đúng XGBoost3.4.1 như NB37 trước scientificimports nếu cần.
+Nếu kernel đã import XGBoost khácversion, Restart Session rồi Run All.
+Không cần torch,pytabkit,interpret hoặc LightGBM vì AUX/otherpillars từcache.
+Versions/Python/GPUdriver và resolved XGBoost device được ghi lại; fallback
+GPU->CPU bị chặn thay vì âm thầm thay cấu hình huấn luyện.
+
+CHI PHÍ VÀ BUDGET
+
+120XGBfitcalls=10fold×3seeds×2arms×(ES+refit),0GLM/NN/EBMfits; không
+production/fullrefit. Chưa đo runtimeFULL. Sau fold đầu hoàn toàn mới, dùng
+1.5×fold chậm nhất×remainingfolds; nếu khó hoàn thành trong18000s thì
+COST_STOP_NO_DECISION. Budget tính từbootstrap, guard trước mỗi fit;
+không ngắt một fit đang chạy và không hứa mốc hoàn tất từ smoke.
+Numericcheckpoint atomic từng seed/arm, SHA/params/ID/fold/matrix receipt.
+Resume chỉ nhận archive của đúngNB43/protocol/data/env; không tự quyết
+chạy tiếp/tăngbudget nếu coststop. Khi stop vẫn lấy results.zip về xem.
+
+OUTPUT CẦN LẤY VỀ
+
+  /kaggle/working/43_MLDL_F03a_Clean_Indicator_Screen/results.zip
+
+Tải file này và có thể đổi tên results_43.zip trước khi đặt outputs_kaggle/.
+Gói gồm:
+  oof.csv — ID/y/fold/is_clean,F03a control/candidate,Mlegacy control/candidate.
+  fold_metrics.csv — AUC/LL/AP từngfold.
+  group_pair_metrics.csv — bốn cặp nhóm positive/negative, gồm cross-regime.
+  run_summary.json — status,metric/gate,controlrepro,versions,budget/fitcount.
+  model_diagnostics.json — features/params/rounds/hash/device từngseed/arm.
+  fit_times.json,progress.json,checkpoint_manifest.json và numericNPZ.
+
+Nếu incomplete, không có oof.csv final; partial_pillar_oof.csv chỉ các fold
+đã có đủ pairedpredictions, không chọn winner từ partial. Error/COSTSTOP
+không được diễn giải là AUC âm của candidate.
+
+Gate giữ nguyên: đủ10fold,pooled>=15ppm,macro>=10ppm,>=6wins,worst>=-100ppm,
+secondaryMdelta>=0. Controlrepro so F03a_oof.npy NB37 ghi AUC/Spearman/MAE/
+maxdiff/phạmvi/versions, chỉ diagnostic và không tham gia gate. Msecondary
+là legacy global-base-OOF metaCV, chưafullynested, không matchedC68/champion
+OOF. Không chọn bằng AUC riêng nhóm clean hoặc claim thắng Private.
+Screenpositive cần pairedseedconfirmation mới khóa trước vì feature sampling
+cũng thay đổi khi appendcột; chưa tự promote, chưa production.
+
+submission.csv/submission_reference_50_50.csv trong FULL vẫn là champion
+nguyênbyte SHAfe29192b34fa6608220e579f154eb0677fe521fcb02a25e6568abe466a5c97f0.
+Không submit lại hai file này như candidate mới; screen chưa tạo testcandidate.
+Mốc A/B lịch sử và mọi notebook/submission gốc không bị sửa.
+
+ĐÃ KIỂM CHỨNG TẠI LOCAL
+
+Fresh process notebooks/run_smoke.py --timeout300: EXIT0,6.915s,CPU2threads,
+2048train/512test thật từsmoke_inputs,1seed42,2outerfold+2manualinnerTEfolds,
+ES24/patience5/refit<=24,8XGBfits thật. Đã chạy TE/KCNT/is_clean/training/
+export thật. AUX10=zeros và3backgroundpillars tổng hợp được ghi trongsummary.
+Local XGBoost3.1.2,Python3.12.16,không cài package trong notebook local.
+Không lấy smokeAUC chọn winner/suy runtime. FULL GPU3.4.1/controlrepro thật
+và chi phí699960rows CHƯA CHẠY; đây là phần cần chủ dự án kiểm trên Kaggle.
+
+Fresh verify_delivery.py PASS129checks/0newmodelfits: embeddedsource/hash,
+FULLparams exactsource+threadcap,refitfloor200/logitdtype; OOF/CSVreadback
+ID/schema/order/range/labels/folds; cachedunit-to-OOF/receipt/pairedprefix;
+outerheld-label permutation không đổi TE; cross-regime decomposition=1-AUC;
+actualsourceZIP/AUXshapes; invalidbudget/checkpointtamper/resumetraversal/
+wrongcontext/localFULLguard; no-fit budgetstop xóa staleOOF/group/timing.
+Reviewerđộc lập chỉđọc đã kiểm bảncuối, không còn blocker thấy được.
+
+Lỗi fixtureverify ban đầu do gán2 vào dtypebool của pandas đã sửa bằng
+castint8 ở fixture, không đổi notebook. Lỗi timingcleanup smoke do reviewer
+phát hiện đã sửa trong runtime, build và smoke freshprocess lại PASS.
+
+Lệnh thực tế (PowerShell, dùng Python bundled của máy):
+  $env:PYTHONPATH=((Join-Path (Get-Location) 'outputs/27_offset_local_risk/stable_deps')+';'+(Join-Path (Get-Location) 'outputs/19_smoother_l2/local_deps'))
+  & 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1208-852-0_26.1208.852.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe' notebooks/run_smoke.py notebooks/43_MLDL_F03a_Clean_Indicator_Screen.ipynb --timeout 300
+  & 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1208-852-0_26.1208.852.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe' outputs/43_f03a_clean_indicator/verify_delivery.py
+
+Evidence: outputs/43_f03a_clean_indicator/{build_manifest.json,smoke.log,
+verification.json,verification.log}; outputs/smoke/43_MLDL_F03a_Clean_Indicator_Screen/.
+Build source: outputs/43_f03a_clean_indicator/{build_notebook.py,bootstrap.py,
+runner.py,runtime.py}. Người dùng chỉ upload notebook, không cần các file này.
+Không chạy KaggleCLI/API/browser/push/submit hoặc FULLtraininglocal.

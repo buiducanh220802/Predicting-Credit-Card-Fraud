@@ -1,0 +1,72 @@
+NB38 — OUTPUT NHẬN NGÀY 08/12/2026: PARTIAL, CHƯA CÓ CANDIDATE
+
+Kết luận
+  Người dùng đã gửi nb38_metrics.zip và results_nb38 (1).zip. Đã đọc trực tiếp.
+  run_summary.json/current_run.json đều PARTIAL, không phải FULL hoàn tất.
+  Dừng đúng giới hạn60nativeunits của phiên; không phải bịgate loại sau metric.
+  Chưa hoàn tất outerfold nào:0/5,coveredtrain0/699960; pooledAUC và delta null.
+  Do đó chưa có alpha cuối hoặc submission_learned_weight.csv để nộp.
+  Gatefalse ở đây là chưa đủ dữ liệu đánh giá, không phải kết quả mô hình kém.
+
+Các file
+  outputs_kaggle/nb38_metrics.zip —12.233.567bytes
+  SHA256 d690bcb87c1a5b3ae8c1ae1d91514ec4a8ace02930ea7519102b89ced5fadf11
+  outputs_kaggle/results_nb38 (1).zip —153.770.330bytes
+  SHA256 d703af6fae9b64d4e51503a15717e8d0a1c07da91c887aac2752a5940442f69e
+  Metrics11entries,recovery38entries; CRC tất cả và từngindexSHA/PARITY PASS.
+  Engine khớp bản đã sửa0941282a...60ba05; officialdataSHA/outerfold khớp.
+
+Tiến độ thật đã xác minh
+  Thời gian được ghi10812.308637481giây, khoảng3giờ00phút12giây.
+  Có2/40complete-recipejobs hoàn thành:
+    jobs/o0_i0_c68 —373312fitIDs,186656queryIDs.12bundles cũ được nhập;
+                    log không cónativefitunit mới. Query đãcommit và cachecompact.
+    jobs/o0_i0_m   —cùngscopeIDs.51mainunits mới, query đãcommit/cachecompact.
+  Job đang dở:
+    jobs/o0_i1_c68 —9/12bundles đãcommit,đã dùng units52..60. Còn mộtCVbundle
+                    vàhai fullrefitbundles trước khi xong job này.
+  Tổng unitsmới trong log là đúng1..60.9numericpayloads còn lại đều kiểmSHA,
+  schema,finite,shape và cachekey tái dựng đúng internalfit/queryIDs/seed/arch/scale.
+  12bundles nhập trước đó +60mới =72/1260units đã tính trong lịch trình cố định.
+  Không hứa thời gian còn lại từ tỉ lệ này vì mỗiunit có chi phí khác nhau.
+
+Vì sao thấy CSV nhưng chưa có CSV mới để submit
+  submission.csv và submission_reference_50_50.csv ở root đều nguyênbyte:
+  SHA fe29192b34fa6608220e579f154eb0677fe521fcb02a25e6568abe466a5c97f0.
+  Đây vẫn là đối chứng50/50private0.94882 người dùng báo trước đây.
+  Hai submission.csv bên trongjobs có186656IDtrain củainnerheld, không phải
+  299984IDtest officialsample. Chúng là intermediatevalidation và không để nộp.
+  Candidate riêng chỉ được xuất sau đủ5outerfolds và qua gate đã khóa.
+  Hiện không có outerweights/productionalpha/OOFdelta/Private mới để kết luận.
+
+Bản sửa lỗi trước đã hoạt động
+  cache_migration.json xác nhận12oldnativepayloads đã nhập từ đúngenginecd125...
+  sang0941282...; nguồn phù hợp. QueryC68 đã đi qua exportguard vàcommit.
+  DiagnosticsC68:186656queryrows,0zeros,1one,maxlogit5057.457281026549,
+  minlogit-14.993178850144671,pre-sigmoidfinite=true. Dữ liệu xác nhận có một
+  xác suất biên trong scope này; không có bằng chứng cải thiệnAUC từ việc nới guard.
+
+Cách chạy tiếp đúng bản hiện tại
+  Giữ nguyên notebook38đã sửa, cùngofficialdata/3CSVNB37/package/GPU.
+  Gắn latest results_nb38 (1).zip hoặc wholeOutput nhận lần này vào Kaggle.
+  Đặt NB38_RESUME_PATH là đường dẫn tới ZIP/folder thực tế đó. Nếu nhiềufolder
+  train.csv được dò, điền COMPETITION_PATH trỏ rõ officialcompetition.
+  RunAll lại sẽ đọc2committedqueryvectors,9nativebundlecaches, rồi làm phần tiếp.
+  Dùng newestoutput này, không quay lại ZIP của phiên lỗi guard cũ.
+  MAX_NEW_UNITS60/session giữ nguyên. Còn1188units theo lịch cố định, tương đương
+  tối thiểu20phiên bổ sung nếu mỗiphiên đều xong60newunits;8hguard có thể khiến
+  một sốphiên làm ít hơn. Đây là chi phí nhiềuphiên đã có trong thiết kế;
+  không tăng cap/bỏgate hoặc tự tạo candidate từscopeCSV để lấy file nộp sớm.
+  Chủ dự án tự quyết định chạy tiếp FULL và submit; agent không chạy Kaggle.
+
+Kiểm chứng local
+  Script outputs/38_regularized_blend/audit_received_nb38.py trongprocessmới.
+  EXIT0,25.330giây,zeroestimatorfits. ĐọcCRC/indexSHA/packetbyteparity;
+  officialID/y/folds/contexts; queryIDs/hash/range;9nativepayloadhash/schema/
+  shape/cachekey; root2CSVfullsampleorder/range/exactreferenceSHA.
+  ScopefeatureCSVhash không tái tạo độc lập vì scopeinput không có trong ZIP;
+  metadata inputSHA so với officialsource khớp, không gọi đó là rawfeatureaudit.
+  Bằng chứng outputs/38_regularized_blend/received_20261208/audit_result.json,
+  bảnrun_summary/cache_migration/fold_metrics/current_run được trích riêng.
+  Không chạy mới notebook/training,không KaggleCLI/API/browser/submit,không
+  thaymodel/penalty/weight/gate. H42tiếp tụcPENDING_VALIDATION,không tạoNB39.

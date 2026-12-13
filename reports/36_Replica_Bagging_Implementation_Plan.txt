@@ -1,0 +1,86 @@
+# NB36 balanced champion replicas implementation plan
+
+For agentic workers: use executing-plans; root is the sole notebook writer;
+one independent read-only reviewer checks the completed notebook and evidence.
+
+Goal: one standalone NB36 testing one additional replica per existing champion
+configuration with paired nested OOF, bounded CPU smoke, resumable Kaggle FULL.
+Spec: user accepted H36 in reports/36_NB35_FULL_Decision_20261207.txt and explicitly
+requested NB36. Seeds fixed now: control42/137; candidate42/137/73/181.
+Architecture: embed NB35's original champion helper/model/stacker definition
+cells unchanged. A new runner averages replicas and performs outer5/meta5
+validation, then production only if the registered gate passes. Identity-based
+prediction caches avoid repeating the identical outer-refit/production-CV fits.
+Tech: numpy/pandas/scipy/sklearn/LGB/CB/XGB/torch; pure Python notebook cells.
+
+Global constraints
+- Work only notebooks/, outputs/, reports/; keep all originals and A/B intact.
+- Local smoke_inputs only, CPU threads2, one base seed42, 2048train/512test,
+  2outer/2meta/2inner/reduced rounds, fresh process run_smoke.py <=300seconds.
+- FULL only Kaggle; T4x2, same original 4 pillars, tree geometry/rounds, feature
+  code, stacker rule/L2=20, 70/30 mixture; configuration weights50/50 unchanged.
+- Canonical outerSKF42 hash6d734216..., metaSKF42 within outer-fit. Original
+  nested schedule meta seed=base+meta_fold, outer refit=base+outer_fold,
+  production seed=base+900. Meta budget=.8 FULL, outer1, full1.25.
+- Native checkpoints12newbundles/run and8hour guard BEFORE a new bundle.
+  FULL unique prediction groups120validation+4production; production-CV reuses
+  outer-refits. Authenticated NB35 can supply10baseline outer-refits+2fullrefits;
+  no H30/H33 reuse and no unverified reinterpretation of cache roles.
+- No Kaggle API/CLI/browser/upload/submit, network installs, or Private tuning.
+
+Review focus
+1. Seed thresholds also select geometry: 73 small /181 large at every scope.
+2. No global base OOF or outer-held labels enter outer meta fitting.
+3. Prior cache authentication, current ID/y/X/query/env matching and no path
+   ambiguity; native resume must reject incompatible engine/environment.
+4. Budget/PARTIAL interruption retains each completed bundle and fold; rerun
+   resumes rather than training completed scopes again.
+5. Gate uses all5folds and never promotes from smoke/public/private; exported
+   CSV IDs match official sample and default original champion stays byte-exact.
+
+Task 1: protocol and behavior tests
+Files outputs/36_replica_bagging/test_replica.py, runtime.py; reports experiment_log.
+Interfaces: balanced_average(bank,smoke), evaluate_gate(rows), validate_cache
+payload(data,spec), seed_for(base,kind,fold), nested_split(labels).
+- [x] Write tests for literal4replica weighting, geometry schedules, 5fold gate
+      thresholds/missing/negative/worst, ID/y/hash/query mutation, ZIP ambiguity,
+      atomic budgets, source/model parity; run RED against absent APIs.
+- [x] Implement protocol, gate, checkpoint/restore and strict cache contracts;
+      run GREEN. Synthetic arrays are confined to arithmetic/negative tests.
+
+Task 2: runner and standalone notebook
+Files outputs/36_replica_bagging/{build_notebook.py,runtime.py,progress.txt},
+notebooks/36_Champion_Balanced_Replicas.ipynb.
+Interfaces: cache.scope(fit,y,queries,seed,scale,role) -> dict pillar->query vectors;
+run_nested_fold returns held logits for both arms + raw banks/weights metadata.
+- [x] Embed exact pinned NB35 source cells6/8/10, original load_data and utility
+      functions; do not execute source notebook. Embed NB35 per-cache byte hashes
+      from received immutable artifact. Optional replay requires hash+env+current
+      fit/query contracts; otherwise compute same control/candidate locally on
+      Kaggle. Native cache key excludes role only when fit/query inputs identical.
+- [x] Nested fold reconstructs inner OOF per replica, fits separate arm stackers
+      only on outer-fit y, evaluates same70/30 outer-held mixtures; persist fold.
+- [x] Save OOF/pooled/per-fold/gate; only after all5 pass generate separate
+      control/candidate production using same fitting rule. Never replace default.
+- [x] Local one-seed smoke executes BOTH plumbing arms identically and production
+      technically; mark real4replica training NOT_RUN. Use small synthetic4key
+      arrays only to exercise balanced averaging/schedules/gate, label explicitly.
+
+Task 3: verification, independent review and handoff
+Files outputs/36_replica_bagging/{verification.json,logs}, reports/36_* guide/log.
+- [x] Run new notebook from process start with run_smoke.py --timeout300. Read
+      back CSV/OOF, sample IDs, all cache metadata, fit/query disjointness and ZIP.
+- [x] Regression tests use real smoke outputs: replay OOF/production cache,
+      smoke arms equality, resume-prefix/root ZIP, source parity, finite/range/
+      duplicate/mismatched ID rejection; no extra training outside smoke.
+- [x] One read-only reviewer checks cells, leakage, source schedules, paths,
+      checkpoints, gate and Kaggle independence. Fix material findings and rerun
+      affected checks/fresh smoke as necessary. Record actual vs unrun branches.
+- [x] Save actual smoke transcript into notebook, hash final source, update log
+      and handoff. Report Kaggle inputs/accelerator/output and how to resume.
+
+Execution rulings
+- Workspace is not a Git repository (Test-Path .git=False); uniquely named files
+  and outputs/36_replica_bagging isolate work. No git init/worktree/commit.
+- User already approved H36 and asked implementation; no repeated design approval.
+- Persist local plan/ledger under reports/ and outputs/ as AGENTS requires.

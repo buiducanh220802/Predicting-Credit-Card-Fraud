@@ -1,0 +1,86 @@
+HƯỚNG TIẾP THEO SAU NB40/NB41 — ĐỀ XUẤT 09/12/2026
+
+Kết luận đề xuất
+  Ưu tiên H52_EBM_DIGIT_NOMINAL: thay kiểu của 10 digit features trong nhánh
+  F03b EBM của M từ continuous sang nominal. Đây là một phép ablation mới
+  có căn cứ cấu trúc mã. Chưa có notebook42, training hoặc AUC mới trong lượt
+  đề xuất này. Không mở lại calibration NB40 hoặc ensemble NN32 NB41.
+
+Căn cứ chính xác từ NB37 embedded ORIGINAL_CELLS
+  Cell5: _factorize_train_only dùng pd.factorize(...,sort=False). Mã integer
+  theo lần xuất hiện của giá trị, không phải số đo cents/tenths ban đầu.
+  Cell9: cent_cols gồm 4cents cho amount/balance/hours/distance và6tenths
+  cho FLOAT_COLS (4cột trên +velocity/merchant_risk).
+  Cell15: X_ebm = [13rawnumeric,6BOOL,5rawcategorical,10digitcodes]. EBM
+  gán13rawnumeric continuous,11BOOL/CAT nominal, nhưng10digitcodes continuous.
+  Thứ tự ID tùy lần xuất hiện tạo giả định thứ tự không có ý nghĩa chữ số.
+  InterpretML định nghĩa nominal là categorical không có thứ tự ý nghĩa;
+  continuous dùng quantile bins. Đổi type có thể đổi cách chia nhóm và xử
+  lý categorical/regularization; không thêm thông tin hay feature mới.
+
+Không khẳng định đây là lỗi đã chứng minh làm giảm AUC: EBM continuous vẫn
+có thể học hiệu ứng từng mã và max_bins1024 đủ cho100/10values. Không mô tả
+là đang làm mất category hoặc bảo đảm nominal tốt hơn.
+
+Đúng một thay đổi
+  Control: feature_types như source, positions24..33 continuous (0-based).
+  Candidate: chỉ positions24..33 nominal.
+  Giữ cùng matrix34features, rawvalues/mappings, fold/seed, max_bins1024,
+  max_interaction_bins64,interactions30,outer_bags4,inner_bags0,lr.025,
+  min_samples_leaf50,max_leaves3, interpret-core0.7.8 và meta recipe.
+  Không đồng thời đổi digitvalues sang giá trị vật lý, thêm feature, thay
+  smoother/interactions/hyperparams hoặc phối NB40/NB41 đã không qua gate.
+  Không dùng candidateNN32 làm background: dùng M gốc từNB37.
+
+Đối chứng và đánh giá nếu triển khai
+  Dùng SKF10shuffle2026 và source seed42+fold như M. Mỗi fold fit mới cả
+  control/candidate cùng môi trườngCPU4threads; outer-held labels loại
+  khỏi fitting/interaction selection/early stopping. Background3corepillars
+  (F02e,F03a,F04c) dùng cùng exactNB37 cache, pinID/y/fold/schema/hash.
+  Primary: pooled/perfold EBM OOFROC-AUC, macro/wins/worst, LL/AP phụ.
+  Secondary: replay M legacy metaCV, ghi rõ globalbaseOOF chưafullynested.
+  Không có C68/championOOF nên chưa xác nhận tăng Private của50/50.
+  Đề xuất giữ gate nghiên cứu trước: đủ10fold,primarypooled>=15ppm,
+  macro>=10ppm,>=6foldwins,worst>=-100ppm,secondaryMdelta>=0. Không thay
+  gate sau khi đọc kết quả hoặc dùng cải thiện riêng để tự promote champion.
+  ExportOOF/ID/y/fold,pairedfoldmetrics vàfit_times. Export feature_types_in_,
+  bin counts,selected interactions để xác nhận đúng phép thaytype.
+  Nếu type không áp dụng đúng thì sửa kỹ thuật; nếu pairedOOF không đạt
+  độ lớn/ổn định đã khóa thì bác bỏ cấu hình, không retune categoryparams.
+
+Chi phí và khả thi
+  20 EBM fit calls =10fold×2arms, mỗi call4outerbags (=80bag fits nội bộ).
+  Chỉ cần CPU, không GLM/XGB/RealMLP refit, không complete-recipe nested.
+  Input chính là competition và results_nb37.zip đã có. Không cần outputs
+  NB40/41 để huấn luyện nhánh này. Pytabkit/torch không phải dependency thuật
+  toán EBM. Cần đúng interpret-core0.7.8, các thư viện bảng/scipy/sklearn.
+  Benchmark một fold train mới, guard runtime/dự báo trước phần còn lại;
+  checkpoint perarm. Chưa có runtime FULL của nominal candidate.
+  Log NB38 M/P cũ từng ghi10EBMfolds531.3s trên373312train rows; đây là
+  scope/bộ dữ liệu khác, không lấy làm cam kết cho699960rows/candidate.
+  Khi tạo notebook phải có SMOKE<=300s CPU/mộtseed/twofold,<=4096train/
+  512test, actual EBM nếu dependency có; thiếu dependency phải ghiNOT_RUN.
+
+So với lịch sử
+  Tìm reports và source không thấy ablation đúng10EBMdigittypes này.
+  H33 thử rawcategorical trong residualCatBoost; không phải EBMdigits.
+  V6 EBM+Digit trênV3 dùng recipe khác; không thửtype switch trong M hiện tại.
+  Grandmaster reference không chỉ địnhfeature_types như ablation này.
+  NB29linearleaf/H34quantiles/LocalRisk/context/curvature/inner3->5 không
+  phải hướng được mở lại. NB36baggingC61 có notebook chờFULL, không tạo trùng.
+  LOFO cũ EBM+23ppm/5foldwins chỉ cho thấy nhánh có thể bổ sung thông tin,
+  chưa là bằng chứng headroom lớn hoặc tăng Private nếu sửa type.
+
+Trạng thái và review
+  Research/source inspection only;0model fits,0metricmới, khôngKaggleAPI/
+  CLI/browser/submit. Reviewer độc lập read-only xác nhận source10columns và
+  chưa thấy thử trùng; nhắc giới hạn max_bins/type geometry/LOFO yếu ở trên.
+  Champion giữ exact50/50 Privateuser0.94882/SHAfe29192b...97f0.
+  Đây là hướng ưu tiên cho một notebook tiếp theo, chưa tự sinh candidate.
+
+Nguồn
+  notebooks/37_Rebuild_MLDL_Blend_Champion68.ipynb: cells embedded5,9,15.
+  reports/53_NB40_NB41_FULL_Results_20261209.txt.
+  outputs/37_mldl_blend/received_20261208/mldl_training_metrics.json.
+  https://interpret.ml/docs/python/api/ExplainableBoostingClassifier.html
+  https://github.com/interpretml/interpret/blob/main/CHANGELOG.md

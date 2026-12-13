@@ -1,0 +1,154 @@
+NB37 FULL — KẾT QUẢ NHẬN NGÀY 08/12/2026 (Asia/Bangkok)
+
+Kết luận
+
+Giữ submission_c68_50_m50.csv của lần chạy NB37 này làm mốc có điểm private
+cao nhất trong các file đã được người dùng báo điểm: 0,94882. Bản 75/25 đạt
+0,94880; C68 đầu vào đạt 0,94868. Tất cả điểm private là người dùng cung cấp,
+không phải agent lấy từ Kaggle. Chưa có điểm riêng của ML/DL tái tạo.
+
+Tỷ lệ luôn viết theo thứ tự C68 / ML-DL và áp dụng trên LOGIT:
+  p = sigmoid(w * logit(C68) + (1-w) * logit(M_rebuilt)).
+
+File                               Private    Chênh C68
+submission_c68_original.csv        0,94868    0
+submission_c68_75_m25.csv           0,94880    +0,00012
+submission_c68_50_m50.csv           0,94882    +0,00014
+submission_mldl_rebuilt.csv         Chưa đo   Chưa xác định
+
+Bản 50/50 hơn 75/25 0,00002, hơn champion C61 cũ 0,00021. Đây là thứ tự theo
+điểm được báo, chưa xác lập ý nghĩa thống kê hoặc tỷ lệ tối ưu. Không suy ra
+OOF/public tăng đồng nghĩa private tăng. Không gán điểm 0,94862 của CSV ML/DL
+cũ cho M_rebuilt mới, dù hai bản dùng cùng nguồn notebook.
+
+Nhận diện chính xác CSV
+
+Các bản sao nguyên byte của output thật đặt tại:
+outputs/37_mldl_blend/received_20261208/
+
+C68/default submission.csv và submission_c68_original.csv:
+  SHA256 8dc97054271df775f4b0ea266934ef8f75de319aac8b348c2956610cfa2e60bb
+75/25 — submission_c68_75_m25.csv:
+  SHA256 d1d00d85b6b4e592b07e500b306c10c1131baa3fbcc202addbb5ddfa4500189d
+50/50 — submission_c68_50_m50.csv:
+  SHA256 fe29192b34fa6608220e579f154eb0677fe521fcb02a25e6568abe466a5c97f0
+M_rebuilt — submission_mldl_rebuilt.csv:
+  SHA256 dfc7168c1b18f95121ba93772e57aa72f9f0b1ee17d3f6cd71c0118a4ea0bf75
+
+best_measured_reference.json ghi rõ file 50/50, SHA và nguồn điểm. Notebook
+không bị sửa để tự động đổi default: submission.csv trong output NB37 vẫn là
+C68 nguyên byte. Muốn dùng mốc 0,94882 phải chọn đúng file 50/50 nêu trên.
+
+Đọc và kiểm tra FULL
+
+Hai gói đã nhận:
+  outputs_kaggle/nb37_metrics.zip — 10.340.041 byte, 5 file
+  SHA256 477c6c3ce9ac134356093130896cfbb1820fc621440e5d5eb4fa8e9d4f652f16
+  outputs_kaggle/results_nb37.zip — 737.728.284 byte, 102 file
+  SHA256 4a6b300f5a06156b9aec948748633b8eed9a49513fce8a11d553cb302a76acba
+
+Kiểm tra CRC toàn bộ cả hai ZIP, tên entry an toàn/không trùng và đối chiếu
+nguyên byte cả 5 file metrics giữa hai ZIP: PASS. Trạng thái artifact là
+FULL_COMPLETE_EXPERIMENTAL, model_training=COMPLETED_ON_KAGGLE, 51 main units,
+81 native cache. Thời gian được ghi: 13.784,854 giây, khoảng 3 giờ 49 phút 45.
+
+Context khớp notebook đã bàn giao: 699.960 train, 299.984 test, 10 folds,
+encoder seeds 11/42/137. SHA của train/test/sample khớp dữ liệu local chính
+thức; C68 khớp đúng mốc 8dc970...; source ML/DL và bundled wrapper khớp pin.
+Theo context được xuất: Tesla T4, Python 3.13.16, CUDA 13.0, n_jobs=4,
+torch 2.11.0+cu130, pytabkit 1.8.0, interpret 0.7.8, xgboost 3.4.1,
+scikit-learn 1.6.1. Đây là thông tin môi trường từ artifact nhận được.
+
+Toàn bộ 81 cache được đọc dưới dạng số với allow_pickle=False, kiểm tra
+SHA/byte/schema/shape/finite/range theo loại. Có đủ 10 aux, 30 GLM-offset,
+40 base-fold và 1 full-data-refit. Không thực thi code hoặc fit lại estimator.
+
+Đọc lại cả 5 CSV: đúng hai cột id,is_fraud; 299.984 ID duy nhất, đầy đủ và
+đúng thứ tự official sample_submission; xác suất hữu hạn trong [0,1].
+3 CSV ứng viên khớp commit SHA. Hai CSV C68 nguyên byte đầu vào. M_rebuilt
+trùng byte training/submission.csv. Công thức hai blend được kiểm tra bằng
+phép nhân odds độc lập: sai số tối đa mỗi bản 2,220446049250313e-16.
+
+OOF và giới hạn đánh giá
+
+OOF có đủ 699.960 ID, nhãn đúng train gốc, 11.689 positive; train/test tách ID.
+Fold ID khớp StratifiedKFold(10, shuffle=True, random_state=2026). AUC được
+tính độc lập bằng Mann–Whitney với average ranks khi có ties:
+  Pooled AUC       0,9517736692000698
+  Mean fold AUC    0,9517859782467186
+  Logloss          0,043800082415545706
+
+Fold  AUC
+0     0,9525341013
+1     0,9511014729
+2     0,9513562991
+3     0,9507860816
+4     0,9553989539
+5     0,9525128046
+6     0,9530186165
+7     0,9470568296
+8     0,9527470488
+9     0,9513475742
+
+AUC pooled/từng fold khớp run_summary tới sai số 1e-12. Các pillar OOF .npy
+tính lại AUC khớp giá trị làm tròn đã báo trong 1e-6. final_oof.npy trùng
+OOF CSV sau cast float32; sai khác do làm tròn tối đa 2,980220192849714e-08.
+
+Đây là OOF metaCV của ML/DL với global baseOOF tái sử dụng, chưa fully nested;
+không xác nhận trực tiếp công thức M test 50% CV + 50% full refit. C68 hiện
+chưa có OOF cuối tương thích. Do đó không có blend OOF, paired fold wins hay
+confidence interval cho chênh private. Không lấy test/refit để tạo OOF.
+Không dùng chênh OOF M mới và OOF source C68 như phép so kiến trúc có đối chứng.
+
+Mức khác biệt trên test (không có nhãn)
+
+C68 so với M_rebuilt:
+  Spearman                 0,9935937292350092
+  Pearson logit            0,9934369235845529
+  Logit RMSE               0,3394522189234668
+  Probability MAE          0,0018280444251105147
+  Top 2% (6.000 ID):        chung 5.663, khác 337 ID mỗi phía
+
+So với C68, 75/25 đổi 87 ID mỗi phía trong top 2%, 50/50 đổi 164. Hai nguồn
+có dự đoán khác nhau rõ hơn C68 so với C61 cũ (Spearman khoảng 0,999423).
+Điều này phù hợp với lý do thử blend hai cấu trúc; tương quan test không đo
+độc lập sai số hoặc chứng minh lợi ích AUC. Chỉ điểm private đúng file do
+người dùng cung cấp mới là bằng chứng cải thiện trên private hiện tại.
+
+Đề xuất lượt tiếp theo
+
+1. Giữ nguyên CSV 50/50 đã đạt 0,94882 làm mốc đã đo, giữ C68 và 75/25 để
+   đối chứng. Không cần train lại NB37 hoặc thay mô hình sau kết quả này.
+2. Nếu chạy thêm một phép đối chứng, dùng submission_mldl_rebuilt.csv có sẵn
+   để đo riêng đầu ra M của đúng lần FULL này. Nó chưa có điểm private;
+   điểm 0,94862 của thành viên thuộc CSV cũ và không thay thế được phép đo.
+   Không cần notebook mới, không thay hyperparameter, không train thêm.
+3. Chưa chọn tỷ lệ blend mới. Tăng M từ 0% lên 25% tăng 0,00012, từ 25%
+   lên 50% chỉ tăng thêm 0,00002; chuỗi này chưa cho biết nên tăng hay giảm
+   M từ 50%. Không fit đường cong hoặc quét tỷ lệ trên ba điểm private.
+4. Muốn chọn tỷ lệ theo khả năng tổng quát, cần dự đoán validation tương
+   thích của C68 và M: cùng ID/fold/seed, mọi phép biến đổi phụ thuộc nhãn
+   nằm trong fold, đánh giá cả meta và công thức refit bằng quy trình phù
+   hợp. Đây là công việc khác với ghép test, cần giả thuyết/chi phí riêng.
+
+Chưa tạo notebook tiếp theo vì còn dùng được output đối chứng sẵn có và
+chưa có dữ liệu validation để chọn thay đổi mới. NB36 FULL chưa nhận, không
+mở lại H33 hoặc thử lại NB35 100% refit đã bị loại.
+
+Lệnh và bằng chứng
+
+Bundled Python chạy trong process mới:
+  python outputs/37_mldl_blend/received_20261208/audit_nb37_full.py
+EXIT 0, 553 kiểm tra, 18,281 giây. Local model fits = 0; không chạy notebook
+gốc, không train FULL local, không Kaggle API/CLI/browser/submit. Đây là
+kiểm toán output FULL người dùng gửi, không phải một lượt smoke hoặc fit mới.
+
+Audit ban đầu dừng vì script nhầm SHA runtime.py riêng với SHA bundled
+bootstrap+embedded+runtime. Đã đọc lại builder và sửa phạm vi hash trong
+script audit; notebook/output gốc không đổi. Lần chạy process mới trên PASS.
+
+Bằng chứng chi tiết tại outputs/37_mldl_blend/received_20261208/:
+  audit_result.json, audit_checks.json, archive_inventory.json, cache_audit.json,
+  mldl_oof_fold_metrics_audit.csv, best_measured_reference.json và output gốc.
+Notebook giữ nguyên SHA256:
+  52de24bf64e7eb2ffb602b15ef85037f3a7eb5c2ea796dc05480759abf3cde2c

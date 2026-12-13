@@ -1,0 +1,107 @@
+NB44 — VALIDATION CỦA CHAMPION NB37 CỐ ĐỊNH — THIẾT KẾ 10/12/2026
+
+Ủy quyền: người dùng chọn “Thiết kế rồi làm notebook Kaggle”, tiếp theo
+yêu cầu “kiểm thử lại chắc chắn để làm reports”. Đây là đánh giá recipe
+đã đo, không mở lại NB38/NB39 học alpha và không thử cải tiến mô hình.
+
+Giả thuyết H54_FIXED_CHAMPION_VALIDATION: công thức logit C68/M50/50 giữ
+lợi ích ROC-AUC so với C68 khi cả hai complete recipes được huấn luyện
+trong outer-fit và chấm chung outer-held. Đúng một thay đổi là quy trình
+đánh giá: global-base-OOF metaCV -> held-out whole-recipe outer validation.
+Mô hình/features/hyperparameters/seeds và tỷ lệ phối giữ nguyên.
+
+Mục tiêu report
+- Phân biệt điểm private user0,94882, legacyMmetaOOF0,9517736692 và
+  outer-validation mới. Không dùng số này thay cho số kia.
+- So sánh chính fixed50/50 với C68; secondary mô tả M và fixed75/25.
+- Xuất pooled AUC, mean fold AUC, từng fold, logloss, paired deltas và
+  paired DeLong95%CI conditional trên predictions đã fit. CI không bao
+  gồm training/selection uncertainty; folds/train đã được nghiên cứu.
+- Không tuyên bố alpha tối ưu hoặc private chắc chắn tăng. Không thay
+  submission đã đo. Không mở lớp inner ngoài để chọn alpha/hyperparams.
+
+Các cách cân nhắc
+1. Tính lại cachedH373312fit->186656held:0fits, hữu ích làm retrospective
+   diagnostic; đã nhìn trong NB39, không thay thế canonical outerOOF mới.
+2. Outer wrapper fixed50/50: chọn vì kiểm được toàn recipe với chi phí
+   2jobs/fold thay8jobs/fold của NB38. Không cần3inner recipe scopes.
+3. Sửa luôn TE/ES/inner-offset trong learner: loại khỏi lượt này vì đổi
+   champion và không còn đánh giá đúng recipe0,94882.
+
+Protocol
+- FULL chỉ Kaggle, official train699960/test299984, SHA như NB37.
+- OuterSKF5shuffle seed42, foldSHA6d73421634b25cd6339c40a558dc5bed537b4be30f761fcbe5334de9bc0b95fb.
+  Mỗi fold fit559968/held139992. Đúng ID/order/label chính thức.
+- Child chỉ được nhận scope train có nhãn outer-fit, scope test không có
+  is_fraud và sample chỉ ID/zeros. Dùng dtype=str/keep_default_na=False
+  khi cắt CSV để không đổi lexeme số. Controller giữ nhãn outer-held.
+- Tất cả TE/GLM/aux/ES/calibration/internalCV/meta/full-refit fit trong
+  scope này. Tái dùng global-baseOOF BÊN TRONG recipe như source gốc;
+  metric chính lấy từ query ngoài recipe, không dùng legacy internalOOF.
+- C68 giữ8pillars/internalCV5/encoder42,137, lambda selection15/30/50,
+  full-refit70%+foldavg30% trước meta; không ép lambda15 từ full-data.
+- M giữGLMoffset/CORE4/internalCV10/2026/encoder11,42,137/RealMLP3epochs
+  ens16/EBM1024bins30interactions4bags/meta50/50/CV-refit50/50.
+- Output endpoints dùng thang xác suất finite[0,1], ghi saturation nếu
+  có0/1; combiner clipepsilon1e-12 như champion.
+- NB38 adapter storage-only float64 cho NN/EBM/full-refit checkpoints
+  được đăng ký tường minh: giữ fresh in-memory precision và giúp resume
+  không đổi prediction dofloat32cache. Không khẳng định retrain byte-exact
+  CSV NB37. Pin source bytes + allowlist toàn adaptedcell, không chỉ AST
+  functions; package/GPU versions và threads4 trong cache context.
+
+Chi phí và giới hạn
+- C68:12bundleunits/job; M:51mainunits/job. Nativeunit không bằng estimatorfit.
+- Một outerfold2jobs/63units; cả5fold10jobs/315units, giảm75% vsNB38.
+- Cache NB38 đã có chỉ373312fit/186656held hoặcpartialinner scope khác;
+  không cache nào được remap để giảm315units canonical outer validation.
+- Mặc định FOLD_TO_RUN=0; mỗi lần chỉ1outerfold. Không auto nextfold.
+  MAX_RUN_SECONDS=14400 và MAX_NEW_UNITS=63; cấm None/bỏ budget. Wall
+  deadline của controller dừng worker process group, giữ committed cache;
+  không chỉ kiểm thời gian trước một unit có thể chạy rất lâu.
+- Runtime FULL chưa đo;4h là cap, không hứa đủ1fold. Log elapsed mỗi job,
+  unit, stage; không ngoại suy runtime FULL từ smoke/sốunit đơn giản.
+- Đủ stage1fold không đồng nghĩa FULL5fold. Budgetstop/timeout=PARTIAL,
+  lỗi=ERROR. Chỉ đủ699960coverage/5folds mới báo FULL_OUTER_COMPLETE.
+  Không dùng AUC tốt/xấu để quyết định coverage complete hoặc chọnfold.
+- Tiếp tục cùngfold khi partial; đổi FOLD_TO_RUN sang1..4 chỉ theo quyết
+  định chủ dự án. Resume context engine/data/source/env/scope/hash exact.
+
+Metric và claim
+- Primary: mean outer-fold deltaAUC fixed50-C68. Report pooled delta cùng
+  pairedCI (conditional), không xem5folds chồng train như5thử nghiệm độc lập.
+- Secondary: fixed50-M và fixed50-fixed75; LL/meanfold/worstfold/wins mô tả.
+- CI DeLong dùng placements tie-aware, independent hand-check test. Pooled
+  crossfold AUC có thể chịu score-scale khác nhau; luôn đặt cạnh macro.
+- Không promote/demote champion từ mộtfold hoặc synthetic smoke. Không
+  hiệu chỉnh/fit weight/calibration trên outer-held; labels chỉ vào scorer.
+- Nếu fullmean/pooled delta<=0, report không ủng hộ lợi ích tương ứng; nếu
+  CI chứa0, ghi inconclusive conditional. Không nới tiêu chí sau khi xem.
+
+I/O độc lập
+- Một notebooks/44_NB37_Fixed_Champion_Outer_Validation.ipynb tự chứa26
+  source code cells của C68/M, worker, adapters, controller và math.
+- Inputcompetition và NB37 FULL Output/results_nb37.zip hoặc ba exactCSV
+  C68/M/reference. Source đã nhúng; không cần Downloads/repo trên Kaggle.
+- OptionalNB44_RESUME_PATH chỉ nhận gói NB44 mới cùngcontext; không thực
+  thi Python từ archive. NB38 cache chỉ để report hồi cứu riêng.
+- FULL output /kaggle/working/nb44_fixed_validation/:
+  outer_oof.csv (allIDs,covered flag,NaN khi chưa có),fold_metrics.csv,
+  validation_summary.json,validation_report.txt,scope/query manifests,
+  results_nb44.zip (resume),nb44_metrics.zip (report,khôngresume).
+- submission.csv/reference copy nguyên byte championfe29192b...97f0;
+  không candidate mới. Validation chỉ chấm train-held.
+
+Local verification và giới hạn PASS
+- Smoke <=2048realtrain/512realtest từ smoke_inputs,CPU2threads,seed42,
+  2outerfolds; deadline<=285s. Complete GPU learners NOT_RUN local.
+- Synthetic feature-only endpoint fixtures được ghi rõ; không lấy điểm
+  smoke chọn mô hình. Math/scope/export/cache/deadline là code thật.
+- Tests thực: heldlabel mutation không đổi query/training scope bytes;
+  lexeme/ID/sets; 2jobs/outer; AUCties/pairedCI; NaNcoverage/partial;
+  tampered/wrongscope/wrongengine resume bị từ chối; deadline diệt worker;
+  source pins/adaptation allowlist; output/ref bytes/readback; freshprocess.
+- Đọc lại artifact thật NB37/NB38/NB39 cho retrospective diagnostic riêng,
+  không fit lại hoặc đổi tên chúng thành outerOOF mới.
+- Reviewer chỉ đọc, root duy nhất sửa notebook. Hoàn tất local rồi dừng;
+  chủ dự án tự gắninput/chạyKaggle/đemresults.zip về. KhôngCLI/API/browser.

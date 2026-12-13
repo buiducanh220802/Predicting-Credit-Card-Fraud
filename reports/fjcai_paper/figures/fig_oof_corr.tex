@@ -1,0 +1,50 @@
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    width=7.4cm,
+    height=6.2cm,
+    enlargelimits=false,
+    axis on top,
+    xtick={0,1,2,3,4},
+    ytick={0,1,2,3,4},
+    xticklabels={F01e, F02e, F03a, F04c, F03b},
+    yticklabels={F01e, F02e, F03a, F04c, F03b},
+    x tick label style={font=\scriptsize, rotate=25, anchor=east},
+    y tick label style={font=\scriptsize},
+    y dir=reverse,
+    colorbar,
+    colorbar style={
+        width=0.35cm,
+        ytick={0.965,0.975,0.985,0.995,1.000},
+        yticklabel style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/precision=3}
+    },
+    point meta min=0.965,
+    point meta max=1.000,
+    colormap={blueheat}{
+        rgb255=(247,251,255)
+        rgb255=(222,235,247)
+        rgb255=(198,219,239)
+        rgb255=(158,202,225)
+        rgb255=(107,174,214)
+    },
+    nodes near coords,
+    nodes near coords align={center},
+    every node near coord/.append style={
+        font=\scriptsize,
+        /pgf/number format/fixed,
+        /pgf/number format/precision=4,
+        /pgf/number format/zerofill
+    },
+    nodes near coords style={
+        text=black
+    }
+]
+\addplot[
+    matrix plot*,
+    mesh/rows=5,
+    mesh/cols=5,
+    point meta=explicit
+] table[x=x, y=y, meta=val] {figures/fig_oof_corr.dat};
+\end{axis}
+\end{tikzpicture}%
+}

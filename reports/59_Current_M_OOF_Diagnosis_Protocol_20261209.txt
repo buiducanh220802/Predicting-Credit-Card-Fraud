@@ -1,0 +1,23 @@
+CURRENT M OOF — CHẨN ĐOÁN ĐỊNH TRƯỚC, KHÔNG HUẤN LUYỆN
+
+User hỏi đề xuất tiếp, sau NB40/41/42 đều fail. Rà mã và đã kiểm sơ bộ
+minimum50trees bằngreadonlycache không ủng hộ bỏfloor; không đề xuất GPU.
+Lượt này chỉ phân tích OOF đã có, không train/optimize/đổi dự đoán candidate.
+
+Chẩn đoán trước khi chọn hướng:
+  Với từngpositive, tính fractionnegative cùngfold cóscorethấp hơn (ties1/2)
+  cho 4pillarM gốc vàMmetaOOF. Commonhardpositive khi cả4placement<.80.
+  Disagreementpositive khi max-minplacement>=.20. Stackbelowbest khi best
+  base>=.90,M<.90 vàgap>=.10. Đây là oraclelabel-informed đểchẩnđoán, không
+  làscoretriểnkhai/candidateAUC hoặc chứngminh learnable gating.
+  Tách positive/negative contributions của M vào lỗiAUC trongfold, không
+  nhầm với pooledcrossfold hoặc exactoverlapcácmisorderedpairs giữa4models.
+  Nhóm ấnđịnh trước: sốflag0/1/2+, amountcents fit-foldcount<=5/>5,
+  velocityzero/>0. Nhóm rarity dùng count chỉ từfitfold, khônglabeltransform.
+  Xuấtcả10foldvàallrows, không chọn nhóm đểretune trênkếtquảđãxem.
+
+Đọc sourceNB37pinnedZIP/member vàOOFIDs/y/folds; đọcNB40controlperseed và
+GLMmarginva đểlưu lại kiểmfloor50. MmetaOOFlegacychưafullynested vàkhông
+có C68/championOOF; sharedhardrows khôngchứngminh nhãnnoise/irreducibility.
+Khôngchọn winner từsubset/sample. Đây là exploratoryforensics không gate
+chọncandidate. Khôngtạo notebook/fitFULLlocal/Kaggleoperations trong bước này.

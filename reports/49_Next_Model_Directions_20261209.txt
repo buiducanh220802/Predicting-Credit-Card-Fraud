@@ -1,0 +1,80 @@
+ĐỀ XUẤT SAU CHAMPION 50/50 — 09/12/2026
+
+Phạm vi: đọc mã, reports và artifact; chưa tạo notebook, train hoặc đo AUC mới.
+Champion vẫn là NB37 submission_c68_50_m50.csv, blend LOGIT C68/M_rebuilt.
+SHA256 fe29192b34fa6608220e579f154eb0677fe521fcb02a25e6568abe466a5c97f0.
+Private 0.94882 là điểm người dùng báo; M_rebuilt riêng chưa có Private.
+NB39 learned scalar thua fixed50/50 36.575 ppm, chỉ 1/5 fold thắng.
+Theo quyết định09/12, đóng NB38/NB39 scalar BCE, không resume cả outer0.
+
+Ưu tiên nghiên cứu: H50_MARGIN — hiệu chỉnh margin cross-fit của M/F02e
+
+Giả thuyết: margin GLM cross-fit chưa hiệu chỉnh có thể làm residual XGBoost
+phải học bù sai lệch thang trước khi học tương tác. Chỉ thêm bước hiệu chỉnh
+margin cross-fit dùng cho training F02e, tương tự cơ chế đã thấy trong C68.
+Không đồng thời đổi TE, GLM, feature, tree params, encoder seeds, chính sách
+rounds, các pillar khác, meta recipe hoặc trọng số ngoài C68/M=50/50.
+
+Căn cứ mã: NB37 embedded ORIGINAL_CELLS[9] tạo z_tr_nested bằng inner3,
+GLM học 2/3 outer-fit; z_va/z_te từ GLM fit toàn outer-fit. DMatrix training
+dùng thẳng z_tr_nested. Chênh train fraction có thật; mức lệch thang chưa đo.
+Source C68 cell12 có pl_cf LogisticRegression(C=1000) trên z_enh_cf/y_fit,
+dùng z_cf_cal cho training residual XGB; query vẫn dùng z_enh_evals gốc.
+Cơ chế trong C68 là gợi ý, không phải ablation chứng minh tăng Private.
+Calibrator phải fit trong phần training; ở bước ES không dùng nhãn ES để
+fit calibrator của model ES. Outer-held labels bị loại khỏi mọi bước fit.
+Đây là sửa đầu vào rồi train lại cây, không phải calibration submission
+cuối bằng một hàm đơn điệu để tăng AUC.
+
+Metric cũ trong mldl_training_metrics.json: LOFO F02e +195 ppm, F03a +126,
+RealMLP +47/8 fold thắng, EBM +23/5 fold thắng. Đây là legacy metaCV của M
+dùng global baseOOF, chưa fully nested; không phải đóng góp vào champion.
+
+Đối chứng và dữ liệu bác bỏ nếu triển khai
+  Control raw margin; candidate chỉ đổi bước hiệu chỉnh nói trên.
+  Cùng ID/fold/seed, pooled và per-fold ROC-AUC; logloss/AP là metric phụ.
+  Sàng lọc đầu so F02e và M với cùng protocol, công bố giới hạn metaCV.
+  Muốn thay champion phải so fixed50/50(C68,M_old) với fixed50/50(C68,M_new)
+  trên validation tương thích, held IDs bị loại khỏi cả hai complete recipes.
+  Nếu margin không có vấn đề đáng kể hoặc delta không ổn định trên các fold
+  xác nhận khóa trước, dừng. Không quét calibrator/weight để cứu kết quả.
+  Ngưỡng số và partition xác nhận chưa khóa; đây chưa là thiết kế triển khai.
+
+Khả thi và chi phí phải biết trước
+  NB37 còn 30 glm_off_f*_s*.npz, 10 aux_fold*.npz và các base-fold caches.
+  Có thể tránh fit lại GLM ở CV scopes khi data/source/env contracts khớp.
+  Giữ ES+refit và 3 encoder seeds: 6 XGB fits/fold, 60 fits/10fold/arm.
+  Nếu không xác nhận dùng được control cache thì cần thêm control fits.
+  Chưa gồm production/meta/calibration hoặc tạo validation C68 tương thích.
+  NB37 full_data_refit.npz không lưu riêng full-refit GLM margins; không
+  hứa production zero-GLM-fit. Đo một fold để lập ngân sách, không chọn winner.
+  results_nb38 (1).zip đã compact hai complete jobs: còn query/metrics và
+  manifest, không còn native GLM/aux/base payloads của M/P. Không chuyển
+  cache NB37 full-data scopes thành cache NB38 P/H scopes.
+  Vì vậy chưa hứa một thử nghiệm champion hợp lệ hoàn tất trong một phiên.
+
+Phương án thứ hai, chưa chọn
+  Chỉ tăng RealMLP n_ens16 ->32, giữ epochs3 và recipe còn lại. LOFO +47ppm/
+  8/10 chỉ gợi ý thông tin bổ sung, chưa chứng minh thiếu bagging. Cần chẩn
+  đoán độ biến động trước khi chi GPU. Log job M/P cũ ghi 10 NN folds626s
+  trên373312train rows; đó không phải dự báo n_ens32 hoặc FULL699960rows.
+  NB36 trên C61 đã có notebook, chưa nhận FULL; không tạo bản trùng hoặc
+  coi nó là phép thử đã hoàn tất cho C68/M/champion mới.
+
+Không ưu tiên: scalar/private weight sweep, H33 đã fail, NB35 full-refit100%
+không thắng, H34 quantile surprise fail, các nhánh LocalRisk/context/curvature.
+CSV M_rebuilt có sẵn có thể đo riêng, zero training; đây là thu thập đối
+chứng, không phải cải tiến và không tự xác định tỷ lệ tối ưu.
+
+Kiểm tra local lần đầu theo AGENTS
+  notebooks/run_smoke.py notebooks/00_GM80_V51_20.ipynb --timeout300.
+  Bundled Python3.12 + outputs/19_smoother_l2/local_deps; fresh CPU child,
+  SMOKE512testIDs, EXIT0,5.593s, không train. Đọc lại ba CSV smoke baseline,
+  submission và candidate_probability_80_20: schema/IDunique/full/order/
+  finite/[0,1] PASS. Logit80/20 sau alignment max_abs_error1.1102230246251565e-16.
+  Đây chỉ là kiểm thử kỹ thuật mốc A/B lịch sử, không đo champion.
+
+Nguồn: reports40,47,48; reports31/H34 và34/H33; NB37 source cells9/13/19;
+C68 source cell12; NB37 cache_audit.json; NB38 ZIP inventory và M/native/manifest.
+XGBoost giải thích base_margin là offset khi boost từ model trước:
+https://xgboost.readthedocs.io/en/stable/tutorials/intercept.html

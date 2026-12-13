@@ -1,0 +1,519 @@
+% !TeX program = xelatex
+% Overleaf: Menu / Settings -> Compiler -> XeLaTeX. Main document: main.tex.
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{style.tex}
+\input{data/generated.tex}
+\title{Phát hiện gian lận giao dịch}
+\subtitle{Từ Frozen V1 đến V5.1 full refit}
+\author{} % Điền tên người trình bày nếu cần.
+\date{}
+
+\begin{document}
+
+% MAIN 01: cover. A plain academic cover is intentional.
+\begin{frame}[plain,label=cover]
+  \vspace{8mm}
+  {\small\color{Teal}KAGGLE S6E11}\par\vspace{6mm}
+  {\fontsize{28}{33}\selectfont\bfseries Phát hiện gian lận\\giao dịch}\par\vspace{5mm}
+  {\Large Từ Frozen V1 đến V5.1 full refit}\par\vspace{4mm}
+  {\color{Slate}Cơ chế mô hình, cách đánh giá và kết quả có bằng chứng}\par
+  \vfill
+  {\small\color{Slate}V1\quad /\quad V3 research\quad /\quad V5.1}\par\vspace{4mm}
+  \speak{Mở bằng câu hỏi: làm thế nào xếp giao dịch gian lận lên trước khi số nhãn dương ít? Giới thiệu đây là một luồng phát triển có artifact đối chiếu.}{S01, S02, S03, S10. Nguồn chi tiết trong SOURCES.md.}
+\end{frame}
+
+% MAIN 02
+\begin{frame}[label=data]{Dữ liệu và nhãn gian lận}
+\subtitleline{Mỗi hàng là một giao dịch. Nhãn cần dự đoán là \texttt{is\_fraud}}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.56\textwidth}
+    \begin{tabular}{@{}lr@{}}
+      \toprule
+      Tập / nhãn & Số dòng\\\midrule
+      Train & \TrainRows\\
+      \quad Gian lận & \PositiveRows\\
+      \quad Không gian lận & \NegativeRows\\
+      Test & \TestRows\\\bottomrule
+    \end{tabular}
+    \par\vspace{4mm}
+    \fact{Tỷ lệ gian lận: \PositivePct\%}
+  \end{column}
+  \begin{column}{.39\textwidth}
+    \paneltitle{Đầu vào}
+    24 biến, gồm số tiền, hành vi, ngữ cảnh và các cờ.\par\vspace{4mm}
+    \paneltitle{Kiểm dữ liệu}
+    Không có ô thiếu hoặc ID trùng trong CSV train/test đã đọc.\par\vspace{3mm}
+    {\small\color{Slate}Metric chính là ROC-AUC để đánh giá thứ tự rủi ro.}
+  \end{column}
+\end{columns}
+\source{S04: hồ sơ CSV được đọc lại. S01--S03: schema và metric}
+\speak{Giải thích rằng một mô hình luôn đoán âm vẫn đúng nhiều hàng khi lớp dương hiếm. ID duy nhất chỉ xác nhận khóa dòng, chưa chứng minh không có mọi dạng trùng nội dung.}{S04: data/train.csv, data/test.csv, data/sample\_submission.csv, data\_profiles trong source\_facts.json.}
+\end{frame}
+
+% MAIN 03
+\begin{frame}[label=auc]{ROC-AUC đo khả năng xếp hạng}
+\subtitleline{Kiến thức nền, ví dụ minh họa tự đặt}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.52\textwidth}
+    \paneltitle{So từng cặp dương và âm}
+    \begin{tabular}{@{}lcc@{}}
+    \toprule
+    & Âm: 0,4 & Âm: 0,1\\\midrule
+    Dương: 0,8 & Đúng & Đúng\\
+    Dương: 0,3 & Sai & Đúng\\\bottomrule
+    \end{tabular}
+    \par\vspace{6mm}
+    {\Large\color{Teal}$\mathrm{AUC}=3/4=0{,}75$}
+  \end{column}
+  \begin{column}{.43\textwidth}
+    AUC trả lời: một hàng dương có được xếp cao hơn một hàng âm?\par\vspace{4mm}
+    \paneltitle{Public và private}
+    Hai phần nhãn test ẩn dùng để chấm. Public tăng chưa xác nhận private tăng.\par\vspace{3mm}
+    {\small\color{Slate}Chất lượng xác suất cần thước đo và validation phù hợp riêng.}
+  \end{column}
+\end{columns}
+\source{Kiến thức nền. Ví dụ này không phải kết quả của một run}
+\speak{Chỉ vào cặp 0,3 và 0,4 để giải thích một cặp sai. Nhắc rằng AUC 0,75 trong ví dụ không có nghĩa thu hồi được 75 phần trăm fraud tại một ngưỡng cố định.}{Định nghĩa ROC-AUC và ví dụ tự tạo, giống phần giải thích trong 01\_overview.md.}
+\end{frame}
+
+% MAIN 04
+\begin{frame}[label=lineage]{Luồng phát triển đã xác minh}
+\subtitleline{V3 research được đóng gói dưới tên release V2}
+\centering
+\begin{tikzpicture}
+  \node[box,text width=3.4cm,minimum height=1.4cm] (v1) at (0,0) {\textbf{Frozen V1}\\GLM, LGB, XGB\\Phối thứ hạng};
+  \node[box,text width=3.4cm,minimum height=1.4cm] (v3) at (4.8,0) {\textbf{V3 research}\\10 thành viên\\Offset và meta};
+  \node[box,text width=3.4cm,minimum height=1.4cm] (v5) at (9.6,0) {\textbf{V5.1}\\Giữ bộ thành viên\\Full refit cho test};
+  \draw[flow] (v1.east)--node[tinylabel,above,text width=1.1cm]{Mở rộng} (v3.west);
+  \draw[flow] (v3.east)--node[tinylabel,above,text width=1.1cm]{Refit} (v5.west);
+\end{tikzpicture}
+\par\vspace{6mm}
+\raggedright
+V3 và release V2 có submission cùng byte, đã đối chiếu artifact.\par\vspace{3mm}
+{\color{Slate}NB37 thuộc hệ C68/M khác. Các mô hình neural của nhánh đó không nằm trong bộ V5.1.}
+\source{S10: canonical flow và lineage audit. S05: danh sách thành viên V3}
+\speak{Nói rõ tên phiên bản có nhiều namespace. Quan hệ kế thừa ở đây dựa vào notebook, manifest và prediction, không dựa vào tên thư mục đứng riêng.}{S10: canonical flow và lineage\_audit.json, naming và frozen\_manifest.}
+\end{frame}
+
+% MAIN 05
+\begin{frame}[label=v1]{V1 phối ba họ mô hình}
+\subtitleline{Các thành viên cung cấp cách nhìn khác nhau về cùng giao dịch}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.61\textwidth}
+    \begin{tabular}{@{}lrl@{}}
+      \toprule Mô hình & Trọng số & Vai trò\\\midrule
+      GLM & 45\% & Học quan hệ cộng\\
+      XGBoost & 35\% & Học luật phân nhánh\\
+      LightGBM & 20\% & Học luật phân nhánh\\\bottomrule
+    \end{tabular}
+    \par\vspace{4mm}
+    \keyline{Chuyển score từng thành viên thành rank trước khi phối}
+    {\small Rank là vị trí tương đối của một giao dịch trong vector dự đoán.}
+  \end{column}
+  \begin{column}{.34\textwidth}
+    \paneltitle{Kết quả đã lưu}
+    OOF legacy\par{\Large\color{Teal}\VoneAUC}\par\vspace{4mm}
+    Public\par{\Large\PublicOne}\par\vspace{4mm}
+    {\small\color{Slate}Rank score chưa có ý nghĩa xác suất đã hiệu chỉnh.}
+  \end{column}
+\end{columns}
+\source{S01: cells12--20. S06: README V1. S05: OOF legacy}
+\speak{GLM ở đây là logistic regression với spline, mã hóa và biến đổi đầu vào. Trọng số áp cho rank, nên tránh trình bày công thức này như một trung bình xác suất thô.}{S01 cell20 cho weights. S06 README V1 cho public. S05 v1\_ens\_oof\_auc cho pooled OOF.}
+\end{frame}
+
+% MAIN 06
+\begin{frame}[label=features]{V3 mở rộng bộ đặc trưng}
+\subtitleline{Key là cách nhóm giá trị. Feature là cột mô hình thực sự nhận}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.62\textwidth}
+    \begin{tabular}{@{}lr@{}}
+    \toprule Bộ đặc trưng cây & Số cột\\\midrule
+    V1: raw + target encoding & $24+36=60$\\
+    Merchant-relative & $+2$\\
+    Bin frequency & $+3$\\
+    Lead2 target encoding & $+4$\\\midrule
+    V3 & \textbf{69}\\\bottomrule
+    \end{tabular}
+  \end{column}
+  \begin{column}{.33\textwidth}
+    \paneltitle{Các cách biểu diễn}
+    Rủi ro theo nhóm, độ phổ biến và giá trị tương đối theo ngành hàng.\par\vspace{4mm}
+    \paneltitle{Phạm vi fit}
+    Học thống kê dùng nhãn trong phần train được phép.\par\vspace{3mm}
+    {\small\color{Slate}Spline V1 fit trên X train+test. V3 fit knots trong từng GLM fit scope.}
+  \end{column}
+\end{columns}
+\source{S01: cells6,12,14. S02: cells6,9,11}
+\speak{Dùng số tiền làm ví dụ: giá trị chính xác, phần nguyên, phần lẻ là các key khác nhau. Bank 93 key của V3 phục vụ nhiều nhánh, còn bộ cây chọn ra 69 cột. Thay đổi nhiều thành phần chưa cô lập gain riêng từng feature.}{S01 cell6 và cell14. S02 build\_key\_bank cell6, GLM cell9, build\_tree\_design\_df cell11.}
+\end{frame}
+
+% MAIN 07
+\begin{frame}[label=members]{V3 giữ mười thành viên}
+\subtitleline{Bốn họ dự đoán: GLM, LightGBM, XGBoost và CatBoost}
+\begin{tabular}{@{}p{2.2cm}p{2.4cm}p{8.8cm}@{}}
+\toprule Thành viên & Họ mô hình & Vai trò\\\midrule
+A3, A4 & GLM & Dự đoán trực tiếp, A3 còn tạo điểm nền\\
+B2, B3 & LightGBM & Độc lập\\
+B5, B6 & LightGBM & Điều chỉnh trên điểm nền GLM\\
+C0 & XGBoost & Độc lập\\
+C2 & XGBoost & Điều chỉnh trên điểm nền GLM\\
+D1 & CatBoost & Độc lập\\
+D2 & CatBoost & Điều chỉnh trên điểm nền GLM\\\bottomrule
+\end{tabular}
+\par\vspace{4mm}
+{\color{Teal}\bfseries Offset: điểm cuối bằng điểm nền GLM cộng phần cây điều chỉnh}\par
+{\small\color{Slate}B5 lấy một phần các seed của B6. Mười đầu ra có thông tin chồng nhau.}
+\source{S02: cells9--15. S05: manifest, members}
+\speak{Đọc bảng theo vai trò độc lập và offset. Nhắc rằng GLMBoost là cây học correction quanh GLM, không phải tên một GLM khác. Các phép cộng score diễn ra trên thang margin/log-odds.}{S02 inner margins cell9 và các adapters cells11,13,15. S05 member order.}
+\end{frame}
+
+% MAIN 08
+\begin{frame}[label=oofmeta]{OOF cung cấp dữ liệu cho meta}
+\subtitleline{Meta học cách phối các cột dự đoán thành một score chung}
+\centering
+\begin{tikzpicture}
+  \node[box,text width=3.2cm,minimum height=1.3cm] (base) at (0,0) {Mô hình con\\Tạo OOF};
+  \node[box,text width=3.2cm,minimum height=1.3cm] (meta) at (4.6,0) {Meta\\Học trọng số từ OOF và y};
+  \node[box,text width=3.2cm,minimum height=1.3cm] (score) at (9.2,0) {Phối score test\\Theo trọng số đã học};
+  \draw[flow] (base)--(meta);
+  \draw[flow] (meta)--(score);
+\end{tikzpicture}
+\par\vspace{5mm}\raggedright
+\begin{itemize}
+  \item OOF: hàng train nhận dự đoán từ base fit chưa học hàng đó.
+  \item V3 chuẩn hóa logit, học weight bằng BCE có điều chuẩn.
+  \item Simplex: $w_j\geq0$, $\sum_jw_j=1$.
+\end{itemize}
+{\small\color{Slate}Meta cross-fit trên bank cố định còn giới hạn về tính độc lập của toàn pipeline.}
+\source{S02: cells7,17. S10: phạm vi validation}
+\speak{Đầu vào base là feature, đầu vào meta là score. Bộ tối ưu dùng BCE, không trực tiếp tối ưu AUC. Cross-fit meta trên global OOF bank chưa tương đương retrain toàn hệ trong mỗi outer-held split.}{S02 cell17: fit\_simplex\_logit\_weights và method selection. S10 validation note.}
+\end{frame}
+
+% MAIN 09
+\begin{frame}[label=weights]{Trọng số phối của V3}
+\subtitleline{Trung bình weight qua các meta fold, sau chuẩn hóa logit}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.65\textwidth}
+    \begin{tikzpicture}
+    \begin{axis}[width=9.2cm,height=5.2cm,xbar,bar width=7pt,
+      symbolic y coords={A3,A4,B2,B3,B5,B6,C0,C2,D1,D2},ytick=data,ydir=reverse,
+      xmin=0,xmax=21,xtick={0,5,10,15,20},xticklabel={\pgfmathprintnumber{\tick}\%},
+      xmajorgrids,axis lines*=left,enlarge y limits=.07,
+      nodes near coords={\pgfmathprintnumber[fixed,precision=2]{\pgfplotspointmeta}\%},
+      nodes near coords align={horizontal},every node near coord/.append style={font=\scriptsize},
+      point meta=x]
+      \addplot[fill=Teal,draw=none] table[x=weight_pct,y=member,col sep=comma]{data/weights.csv};
+    \end{axis}
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{.29\textwidth}
+    \paneltitle{Cách đọc}
+    Weight phụ thuộc thang score và các thành viên cùng phối.\par\vspace{4mm}
+    A3 còn cung cấp offset cho các cây.\par\vspace{4mm}
+    {\color{Amber}Muốn đo đóng góp riêng cần ablation đúng protocol.}
+  \end{column}
+\end{columns}
+\source{S05: manifest.mean\_weights. Data chỉnh được: data/weights.csv}
+\speak{Chỉ vào A3 để giải thích vai trò trực tiếp và gián tiếp. Một weight nhỏ chưa đủ để quyết định bỏ mô hình. Tương quan OOF giữa nhiều thành viên cũng rất cao, xem phụ lục F.}{S05 mean\_weights. S02 cells9,11 cho offset và B5 subset B6.}
+\end{frame}
+
+% MAIN 10
+\begin{frame}[label=folds]{V3 tăng AUC trên các fold đã lưu}
+\subtitleline{So paired V1/V3 theo cùng năm fold trong kết quả legacy}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.66\textwidth}
+    \begin{tikzpicture}
+    \begin{axis}[width=9.2cm,height=4.9cm,xmin=-.2,xmax=4.2,ymin=.944,ymax=.9585,
+      xtick={0,1,2,3,4},xlabel={Fold},ylabel={ROC-AUC},
+      ytick={.946,.950,.954,.958},scaled y ticks=false,
+      yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},
+      ymajorgrids,legend pos=north east,legend cell align=left]
+      \addplot[Slate,mark=*,line width=1pt] table[x=fold,y=v1,col sep=comma]{data/folds.csv};
+      \addlegendentry{V1}
+      \addplot[Teal,mark=*,line width=1.2pt] table[x=fold,y=v3,col sep=comma]{data/folds.csv};
+      \addlegendentry{V3}
+    \end{axis}
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{.28\textwidth}
+    \paneltitle{Pooled OOF}
+    V1\par\fact{\VoneAUC}\par\vspace{3mm}
+    V3\par\fact{\VthreeAUC}\par\vspace{3mm}
+    Chênh lệch\par\fact{+\AUCdelta}\par\vspace{3mm}
+    {\small\color{Slate}Gain theo fold khác nhau. Trục AUC đã phóng to.}
+  \end{column}
+\end{columns}
+\source{S05: final ensemble summary, v1\_folds, win\_folds và pooled OOF}
+\speak{Fold 0 tăng rất ít trong khi các fold khác tăng nhiều hơn. Pooled AUC không bằng trung bình AUC fold nói chung. Đây là số đã lưu, không phải lần tái huấn luyện mới hoặc chứng nhận không thiên lệch của mọi lựa chọn nghiên cứu.}{S05 summary: final\_oof\_auc, v1\_ens\_oof\_auc, win\_folds, v1\_folds.}
+\end{frame}
+
+% MAIN 11
+\begin{frame}[label=refit]{V5.1 fit lại trên toàn train}
+\subtitleline{Giữ kiến trúc và bộ thành viên, thay cách tạo dự đoán test}
+\begin{tabular}{@{}p{3.0cm}p{5.0cm}p{5.4cm}@{}}
+\toprule Thành phần & V3 CV & V5.1\\\midrule
+Base fit & Theo outer fold hoặc phần fit & Toàn train\\
+Score test & Phối các fit theo fold & Phối các full fit theo seed\\
+Meta training & OOF V3 & Giữ OOF V3\\
+Calibration & Score OOF V3 và y & Cùng nguồn OOF V3 và y\\\bottomrule
+\end{tabular}
+\par\vspace{5mm}
+\keyline{OOF cũ dùng để học cách phối. Test mới đi qua bộ phối đó}
+{\small\color{Slate}Artifact hiện có chưa cung cấp OOF riêng cho toàn policy full refit.}
+\source{S03: cells5,10--12. S07: refit.json}
+\speak{Phân biệt dữ liệu dùng học meta và score test đưa vào meta. Full refit không tự tạo validation cho các hàng train nó đã học. Vì thế điểm OOF V3 không phải một CV độc lập của V5.1.}{S03 cell12 dựng changed từ OOF bank và test mới. S03 cell5 blend và calibration.}
+\end{frame}
+
+% MAIN 12
+\begin{frame}[label=rounds]{Chọn số vòng và hiệu chỉnh score}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.49\textwidth}
+    \paneltitle{Số vòng full refit}
+    Với các nhánh có pilot:\par\vspace{2mm}
+    $R=\operatorname{round}\!\left(1{,}10\times\operatorname{median}(R_{\rm pilot})\right)$
+    \par\vspace{3mm}
+    \begin{tabular}{@{}lr@{}}
+    \toprule Nhánh & Rounds\\\midrule
+    C0 & 2\,543\\
+    B6 / B5 & 376\\
+    C2 & 844\\
+    D1 & 3\,611\\
+    D2 & 1\,178\\\bottomrule
+    \end{tabular}
+  \end{column}
+  \begin{column}{.46\textwidth}
+    \paneltitle{Platt calibration}
+    Học ánh xạ từ score chung sang xác suất:\par\vspace{2mm}
+    \[p=\sigma(as+b),\qquad a>0\]
+    Ánh xạ tăng giữ thứ hạng của cùng score.\par\vspace{3mm}
+    {\color{Slate}Calibration cần nhãn ngoài fit để đánh giá chất lượng xác suất khách quan.}\par\vspace{3mm}
+    {\small B2/B3 giữ số vòng cố định theo recipe.}
+  \end{column}
+\end{columns}
+\source{S03: cells5,10--12. S07: refit.json và rounds\_5fold.csv}
+\speak{Multiplier 1,10 là heuristic trong recipe, chưa có bằng chứng là tối ưu. Platt hệ số dương bảo toàn thứ hạng, vì vậy không tự tạo gain AUC. Logloss tính ngay trên nhãn vừa dùng fit calibration có giới hạn.}{S03 cell12 policy rounds, cell5 calibrated. S07 full rounds.}
+\end{frame}
+
+% MAIN 13
+\begin{frame}[label=results]{Kết quả ghi nhận đến V5.1}
+\subtitleline{Public là kết quả được báo. OOF legacy thuộc một phạm vi khác}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.55\textwidth}
+    \paneltitle{Public leaderboard}
+    \begin{tikzpicture}
+    \begin{axis}[width=7.5cm,height=4.8cm,symbolic x coords={V1,V3,V5.1},xtick=data,
+      ymin=.9505,ymax=.9514,ytick={.9506,.9508,.9510,.9512,.9514},scaled y ticks=false,
+      yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=4},
+      ymajorgrids,xmin=V1,xmax=V5.1,enlarge x limits=.25,
+      nodes near coords={\pgfmathprintnumber[fixed,precision=5]{\pgfplotspointmeta}},
+      every node near coord/.append style={font=\scriptsize,above=3pt},point meta=y]
+      \addplot[Teal,only marks,mark=*,mark size=3.2pt]
+        table[x=version,y=public_lb,col sep=comma]{data/cv_public.csv};
+    \end{axis}
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{.40\textwidth}
+    \paneltitle{OOF legacy}
+    \begin{tabular}{@{}lr@{}}
+    \toprule V1 & \VoneAUC\\
+    V3 & \VthreeAUC\\
+    V5.1 & Chưa có riêng\\\bottomrule
+    \end{tabular}
+    \par\vspace{5mm}
+    {\color{Amber}Public tăng sau full refit. Gain của toàn policy vẫn cần validation riêng.}\par\vspace{4mm}
+    {\small\color{Slate}Trục public đã phóng to. Thiếu OOF được giữ là thiếu dữ liệu.}
+  \end{column}
+\end{columns}
+\source{S05: OOF. S06: public V1/V3. S08: public V5.1}
+\speak{Không lấy khoảng cách trên hình để suy significance. Ảnh submission có 0,94843 nhưng thiếu header, nên slide này không gán nó là private. V5.1 không có một CV mới chỉ vì nó tái sử dụng OOF V3.}{S06 README V1/V3. S08 V6 notebook cell0 ghi 0,95123. S03 cell12 và S10 cho giới hạn OOF.}
+\end{frame}
+
+% MAIN 14
+\begin{frame}[label=experiments]{Các thử nghiệm chưa qua tiêu chí}
+\subtitleline{Mốc ensemble V3: 0,95107708 trong các phép so dưới đây}
+\begin{tabular}{@{}p{2.2cm}p{6.7cm}r@{}}
+\toprule Nhánh & Thay đổi & AUC ensemble\\\midrule
+V4.1 & Bỏ lead2 ở B2 & 0,95106075\\
+V4.2 & Amount TE phân cấp & 0,95107043\\
+V4.3 & Thêm merchant $\times$ channel vào A4 & 0,95107039\\
+V4.4 & Thay offset A3 bằng A4 & 0,95105158\\\bottomrule
+\end{tabular}
+\par\vspace{5mm}
+\textbf{V6 thêm EBM + Digit:} pooled AUC tăng tới 0,95110325, nhưng chỉ thắng 3/5 fold. Recipe chưa qua tiêu chí ổn định đã dùng.\par\vspace{3mm}
+{\color{Slate}Kết quả này giới hạn trong cấu hình và protocol đã thử.}
+\source{S09: V4.1--V4.4 screen JSON. S11: V6 screening.csv}
+\speak{Dùng V4.4 để giải thích một GLM mạnh hơn khi chạy riêng chưa chắc là điểm nền tốt hơn cho ensemble. Với V6, tách pooled gain và điều kiện stability, không kể một cải thiện nhỏ như một bản đã được giữ.}{S09 stats.auc\_candidate. S11 simplex\_EBM\_Digit so V3, fold\_wins và passes\_v5\_rule.}
+\end{frame}
+
+% MAIN 15
+\begin{frame}[label=next]{Điều đã có và bước kiểm chứng tiếp}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.48\textwidth}
+    \paneltitle{Sự thật từ repo}
+    \begin{itemize}
+      \item V3 mở rộng feature, offset và cách phối.
+      \item V5.1 giữ bộ thành viên, tạo test bằng full refit.
+      \item Public tăng trong các kết quả được ghi.
+    \end{itemize}
+  \end{column}
+  \begin{column}{.47\textwidth}
+    \paneltitle{Hướng đề xuất, chưa thực hiện}
+    \begin{itemize}
+      \item Kiểm toàn policy bằng nhãn giữ ngoài mọi bước fit.
+      \item Export bank có ID, fold, schema và hash.
+      \item Đánh giá gain cùng chi phí, theo protocol khóa trước.
+    \end{itemize}
+  \end{column}
+\end{columns}
+\par\vspace{6mm}
+{\large\color{Teal}Một kết quả cần đi cùng đúng mô hình, đúng dữ liệu và đúng phạm vi đánh giá}
+\source{S03, S10 và các khoảng trống trong S12. Phần đề xuất là suy luận}
+\speak{Kết bằng điều học được về cách xác nhận một thay đổi. Nếu được hỏi thiếu gì, nêu OOF full policy và bridge export từ raw V3. Không hứa một gain mới khi chưa có run kiểm chứng.}{S12: 05\_limitations\_and\_future.md và 08\_inconsistencies\_and\_gaps.md.}
+\end{frame}
+
+\appendix
+
+% APPENDIX A
+\begin{frame}[label=keys]{Phụ lục A: raw, key và feature}
+\subtitleline{Ví dụ minh họa với số tiền 123,45}
+\begin{tabular}{@{}p{2.3cm}p{4.1cm}p{6.7cm}@{}}
+\toprule Khái niệm & Ví dụ & Cách dùng\\\midrule
+Raw & Số tiền 123,45 & Giá trị gốc đưa vào mô hình\\
+Exact key & 123,45 & Gom các giá trị bằng nhau\\
+Int / dec key & 123 / phần lẻ 45 & Gom theo phần nguyên / thập phân\\
+Lead2 key & Đầu 12, độ dài 3 & Gom theo đầu số và quy mô\\
+Feature TE & Rủi ro học theo nhóm & Cột số sau mã hóa\\\bottomrule
+\end{tabular}
+\par\vspace{5mm}
+\textbf{Float32 / float64:} cách lưu số thực với mức chính xác và bộ nhớ khác nhau.\par\vspace{3mm}
+{\color{Slate}V3 có 93 bộ khóa khi đủ điều kiện lead. Bộ cây dùng 69 cột.}
+\source{S01 cell6. S02 cells4,6,11. Ví dụ số tự đặt}
+\speak{Giải thích số mức categorical là số giá trị phân loại khác nhau. Lead2 trong code còn giữ số chữ số phần nguyên, nên 123 và 1234 có độ dài khác nhau dù cùng đầu 12.}{S02 build\_key\_bank cell6. S04 categorical\_cardinality.}
+\end{frame}
+
+% APPENDIX B
+\begin{frame}[label=te]{Phụ lục B: target encoding}
+\subtitleline{Học rủi ro theo nhóm, có làm trơn và kiểm soát nhãn được dùng}
+\[\widehat p_k=\frac{s_k+\alpha p_0}{n_k+\alpha}\]
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.48\textwidth}
+    \paneltitle{Ví dụ minh họa}
+    Nhóm có 10 dòng, 2 fraud.\par
+    Prior $p_0=0{,}02$, $\alpha=20$.\par\vspace{3mm}
+    $\widehat p_k=(2+20\times0{,}02)/(10+20)=0{,}08$.\par\vspace{3mm}
+    Ước lượng nhóm hiếm được kéo về prior.
+  \end{column}
+  \begin{column}{.47\textwidth}
+    \paneltitle{Phạm vi fit}
+    Validation dùng bảng học từ train được phép.\par\vspace{3mm}
+    Train dùng encoding ngoài nhóm cross-fit của chính nó.\par\vspace{3mm}
+    {\color{Slate}Frequency chỉ đếm X. Target encoding học thêm từ nhãn y.}
+  \end{column}
+\end{columns}
+\source{S02 cell6, encoder m-estimate. Công thức và ví dụ thuộc kiến thức nền}
+\speak{Phân biệt thống kê thô và thống kê làm trơn. Trong code tỷ lệ còn được chuyển sang log-odds. Việc kiểm đúng helper TE không tự chứng nhận mọi tầng meta và lựa chọn mô hình đều độc lập.}{S02 encode\_bayesian\_m\_estimate và helper tests ở cell6.}
+\end{frame}
+
+% APPENDIX C
+\begin{frame}[label=es]{Phụ lục C: early stopping}
+\subtitleline{ES dừng khi chất lượng validation không cải thiện theo patience}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.47\textwidth}
+    \paneltitle{Ví dụ minh họa}
+    AUC validation tốt nhất tại vòng 400.\par\vspace{3mm}
+    Thêm 50 vòng chưa tốt hơn.\par\vspace{3mm}
+    Dừng khoảng vòng 450, chọn mốc tốt nhất 400.
+  \end{column}
+  \begin{column}{.48\textwidth}
+    \paneltitle{Trong dự án}
+    V3: một số nhánh tách validation bên trong outer train để chọn vòng.\par\vspace{3mm}
+    V5.1: pilot chọn vòng trước, fit cuối dùng toàn train với rounds đã khóa.\par\vspace{3mm}
+    {\color{Slate}Nhánh dùng fixed rounds ngay từ đầu có recipe riêng.}
+  \end{column}
+\end{columns}
+\source{S02 cells11,13,15. S03 cells11--12. Các vòng trong ví dụ tự đặt}
+\speak{Giải thích patience là số vòng chờ, best iteration có thể xuất hiện trước thời điểm dừng. Tập ES nằm trong outer train, không phải outer-held dùng báo OOF.}{S02 early-stop adapters. S03 round\_pilots và run\_full\_refit.}
+\end{frame}
+
+% APPENDIX D
+\begin{frame}[label=metadetail]{Phụ lục D: meta và calibration}
+\begin{tabular}{@{}p{2.3cm}p{5.0cm}p{5.9cm}@{}}
+\toprule Tầng & Đầu vào & Học gì?\\\midrule
+Base & Feature giao dịch & Quan hệ feature với nhãn fraud\\
+Meta & Score của các base & Cách phối score\\
+Calibration & Score tổng hợp & Ánh xạ sang xác suất\\\bottomrule
+\end{tabular}
+\par\vspace{4mm}
+V3 dùng logit chuẩn hóa trong từng meta fold:\par
+\[s_f=\sum_jw_{fj}\frac{z_j-\mu_{fj}}{\mathrm{sd}_{fj}}\]
+Test lấy trung bình score các meta fold, rồi áp Platt.\par\vspace{3mm}
+{\color{Slate}V5.1 thay score test bằng full-refit prediction, giữ OOF V3 làm nguồn học meta.}
+\source{S02 cells17,19. S03 cells5,12}
+\speak{Giải thích raw probability của các base không được lấy trung bình trực tiếp theo weight ở hình V3. Mu và sd phải được học đúng phần meta-train. Bộ tối ưu còn có scale/intercept, còn scoring dùng weight trước calibration sau.}{S02 cell17 và S03 cell5, blend, calibrated.}
+\end{frame}
+
+% APPENDIX E
+\begin{frame}[label=config]{Phụ lục E: cấu hình full refit}
+\subtitleline{Recipe đã chạy trong artifact V5.1, không phải kết quả một lần tuning mới}
+\begin{tabular}{@{}p{2cm}p{2cm}p{2.5cm}p{2.6cm}p{3.5cm}@{}}
+\toprule Thành viên & Kiểu & Depth / lá & Rounds & Seed\\\midrule
+B2 & LGB & 2 / 3 & 2\,800 & 5 seed\\
+B3 & LGB & 2 / 4 & 2\,200 & 5 seed\\
+B6 / B5 & LGB offset & 2 / 4 & 376 & 5 / 3 seed\\
+C0 & XGB & lossguide / 3 & 2\,543 & 5 seed\\
+C2 & XGB offset & lossguide / 5 & 844 & 5 seed\\
+D1 & Cat & 3 & 3\,611 & 3 seed\\
+D2 & Cat offset & 3 & 1\,178 & 5 seed\\\bottomrule
+\end{tabular}
+\par\vspace{3mm}
+{\small 5 seed: 7, 42, 101, 777, 2026.\quad 3 seed: 7, 42, 2026.}\par\vspace{2mm}
+{\small A3/A4 là GLM C=1 / C=0,5, fit lại trên toàn train.}
+\source{S03 cells3,8,10--12. S07: refit.json}
+\speak{Các con số xác định đúng recipe, không chứng minh từng tham số là tối ưu. B5 dùng subset B6. Các cây offset nhận margin GLM được tạo phù hợp trước lần fit cuối.}{S03 adapters và seed config, S07 refit.json và rounds\_5fold.csv.}
+\end{frame}
+
+% APPENDIX F
+\begin{frame}[label=correlation]{Phụ lục F: tương quan OOF}
+\subtitleline{Spearman tính lại từ rank của các array OOF gốc}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.56\textwidth}
+    \centering\input{data/correlation_tikz.tex}
+  \end{column}
+  \begin{column}{.39\textwidth}
+    Màu đậm hơn biểu thị tương quan cao hơn, trong miền 0,960--1,000.\par\vspace{4mm}
+    B5/B6 chia sẻ các seed. Nhiều thành viên còn dùng chung nền GLM.\par\vspace{4mm}
+    {\color{Amber}Tương quan khác nhau chưa đủ để kết luận blend cải thiện AUC.}
+  \end{column}
+\end{columns}
+\source{S05: OOF arrays và ma trận đã lưu. S04: ma trận tính lại}
+\speak{Các số in làm tròn ba chữ số nên 1,000 trên hình có thể là một giá trị gần 1. Màu dùng miền hẹp để thấy khác biệt nhỏ. Đây là tương quan giữa prediction, không phải tương quan với y.}{S04 V3\_OOF\_correlation\_recomputed và sai số so ma trận gốc. S05 OOF NPY theo manifest.}
+\end{frame}
+
+% APPENDIX G
+\begin{frame}[label=sources]{Phụ lục G: nguồn và giới hạn}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{.48\textwidth}
+    \paneltitle{Nguồn chính}
+    \begin{itemize}
+      \item S01--S03: notebook V1, V3, V5.1.
+      \item S04--S05: thống kê, manifest và summary.
+      \item S06--S08: nguồn điểm public và full-refit artifact.
+      \item S09--S12: thử nghiệm và audit lineage.
+    \end{itemize}
+  \end{column}
+  \begin{column}{.47\textwidth}
+    \paneltitle{Phần chưa được kiểm chứng}
+    \begin{itemize}
+      \item OOF riêng cho toàn policy full refit.
+      \item Vai trò cột 0,94843 trên ảnh thiếu header.
+      \item Export bank đầy đủ từ raw-scratch V3.
+    \end{itemize}
+  \end{column}
+\end{columns}
+\par\vspace{4mm}
+{\small\color{Slate}SOURCES.md giữ đường dẫn và cell nguồn. Ghi chú trong mỗi frame giải thích cách đọc kết quả.}
+\source{S10--S12. Kiểm nguồn và đóng gói trong verification/}
+\speak{Nếu cần kiểm lại một số, tra source ID trong SOURCES.md rồi mở đúng cell hoặc member ZIP. Bộ slide này không huấn luyện lại mô hình và không cung cấp một validation mới.}{S10 lineage audit, S12 gaps và verification log của bộ giải thích gốc.}
+\end{frame}
+
+\end{document}

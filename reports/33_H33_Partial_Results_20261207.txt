@@ -1,0 +1,44 @@
+H33 partial confirmation results — 2026-12-07
+
+Source: outputs_kaggle/results_h33_validation.zip
+SHA256: 8d9a6601eda688d66751ce7fec2b124551c27ba0770fa45e31ead6ccb2ac5799
+Status PARTIAL, expected NEW-group budget stop, not timeout/error.
+Measured elapsed: 82.00minutes. Completed outer0/1/2.
+
+Fold | Control AUC | H33 AUC | H33 delta
+0 | 0.9502487032 | 0.9502589426 | +0.0000102394
+1 | 0.9517327249 | 0.9517382339 | +0.0000055090
+2 | 0.9561255093 | 0.9561223928 | -0.0000031165
+
+Pooled development0/1 delta+0.0000066150. New confirmation fold2 delta-0.0000031165.
+All3 pooled control0.9526843722 vsH33 0.9526872078: delta+0.0000028355.
+Conditional fixed-prediction95% interval[-0.0000086253,+0.0000142963] crosses0;
+it ignores overlapping training folds, model fitting and prior selection. Do not
+interpret as a probability of improvement on Private. Current gain below20ppm
+original pooled threshold, and meanfold4.21ppm below10ppm threshold.
+Partial results do not pass/fail the full gate; missing folds still unmeasured.
+Two positive andone negativefold. Confirmation2/3wins now requires both3and4
+to be positive; do not relax gate or retune from the new fold.
+
+Generalization diagnostics: fold2 clean delta+18.10ppm, flagged-4.09ppm;
+Gift Cards category negative onbothdevelopmentpooled andnewfold (diagnostic,
+not a subgroup model or newgate). Other segments mixed. Marginal input-shift
+summaries are small but do not test joint/conditional shift or Private labels.
+No matched original Grandmaster/blendB/champion OOF; no Private improvement.
+
+Integrity: outerZIP andmetricsZIP CRC PASS; exactprotocol/env match; original
+NB31 development vectors unchanged; independently recomputed allreportedAUCs;
+all36cachemetadata verified,18pairedscopegroups; reconstructed completedfold2
+from24NPZs, checkedfit/queryIDs/y/metaassignments, unchangedthreepillars,
+savedmeta_training/calibration/weights/objective and exportedOOF. RawtrainX
+content hashes only compared acrossmetadata, not independently recomputed.
+
+Continuation: same notebooks/32_H33_Confirmation.ipynb (protocol3fe79c0b...).
+Keepcompetition+h30_result+NB31inputs; addlatestH33Outputor thisZIP asinput.
+UseT4x2 andsameenvironment. H33_RESUME_PATH emptyauto-detects oneattached
+recoveryrun, orsettoexactZIP/root. Do not pointatthecompactmetricsZIP.
+Nextmissing outer3_meta3 seed45. Completedfold2+outer3_meta0/1/2 arecached.
+18NEWgroups remain, so2more runs at12limit (12then6). Atobserved12group
+rate, roughly123minutesremaining; this isnot a runtimeguarantee.
+Send h33_metrics.zip aftereachrun andkeep latest recoveryOutput forresume.
+Decision: finishfrozenouter3/4validation; donotproduceorpromoteasubmissionyet.

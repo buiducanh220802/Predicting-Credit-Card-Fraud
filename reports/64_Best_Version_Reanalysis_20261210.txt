@@ -1,0 +1,197 @@
+PHÂN TÍCH LẠI BẢN TỐT NHẤT — 10/12/2026 (Asia/Bangkok)
+
+1. Kết luận và nhận diện file
+
+Bản có CSV thực tế và điểm PRIVATE cao nhất đã được người dùng xác nhận
+là NB37: 50% C68 + 50% M_rebuilt trên LOGIT, private 0,94882. Đây là bản
+tốt nhất trong các ứng viên được báo điểm; chưa chứng minh tỷ lệ tối ưu.
+
+File: outputs/37_mldl_blend/received_20261208/submission_c68_50_m50.csv
+SHA256: fe29192b34fa6608220e579f154eb0677fe521fcb02a25e6568abe466a5c97f0
+submission.csv của NB37 vẫn là C68 nguyên byte, private 0,94868.
+
+Mốc PUBLIC được giữ là NB24 LocalTargetRisk: 0,95239, chưa có private được
+báo trong hồ sơ đã đọc. File:
+outputs/24_local_risk/full_results_20261130/submission_nb24_public_095239.csv
+SHA256: aa8c00df509ac0d7cc64886e61bbfc61443899a3e98aa2bd4bd1ec99f5e8d709
+NB25/27 và điểm báo theo ngữ cảnh NB28 cũng hiển thị public0,95239 nhưng
+không qua gate để thay NB24. README_Best_PublicLB_095195.md đã lỗi thời.
+
+Bản                                  Public       Private
+A Grandmaster gốc                     0,95154      Chưa báo
+B GM80/V5.1-refit20 logit              0,95162      Chưa báo
+NB11-D                               0,95195      Chưa báo
+Final95237 Experimental               0,95237      Chưa báo
+NB24 LocalTargetRisk                  0,95239      Chưa báo
+Ultimate C61                          0,95158      0,94861
+NB35 refit100%                        0,95167      0,94858
+C68                                  0,95163      0,94868
+ML/DL cũ của thành viên               0,95157      0,94862
+NB37 M_rebuilt                        Chưa báo    Chưa báo
+NB37 C68/M 75/25                      Chưa báo    0,94880
+NB37 C68/M 50/50                      Chưa báo    0,94882
+
+Điểm leaderboard là số người dùng cung cấp trong hồ sơ, không phải lượt
+này lấy từ Kaggle hoặc tính từ nhãn test. Không gán private0,94862 của
+CSV ML/DL cũ cho M_rebuilt. Chưa đủ dữ liệu để khẳng định champion vượt
+A/B hoặc NB24 trên cùng private. Public và private khác tập nhãn.
+
+Ngoại lệ nguồn ngoài: Stacking Recovery tự báo public0,95309/private
+0,94985, nhưng workspace chưa có finalCSV/bundle/engine/OOF để kiểm chứng.
+Tác giả lưu việc dùng private feedback và20late submissions. Đây là nguồn
+tham khảo, không xếp vào champion đã nhận. Xem mục External Stacking
+Recovery trong experiment_log.md và outputs/stacking_recovery_audit_20261207/.
+
+2. Kiến trúc thực sự
+
+Công thức ngoài cùng, clip xác suất ở epsilon1e-12:
+  p_best = sigmoid(0,5*logit(p_C68) + 0,5*logit(p_M)).
+Tương đương trung bình nhân odds. Không suy AUC blend bằng trung bình
+AUC của hai đầu vào.
+
+C68 có8pillar: enhancedGLM, GLM8block, residualCatBoost, residualLightGBM,
+calibrated zero-TE residualXGBoost, standaloneLightGBM, standaloneCatBoost,
+residualTabM16. CV5 seed42, encoder42/137. Test phối70%full-refit +30%
+fold-average trên logit từng pillar trước centered residual stacker.
+Lambda chọn trong15/30/50; các fold lưu đều chọn15. TabM weight in làm
+tròn0,00000; không đồng nghĩa chính xác bằng0 hoặc chứng minh DL tạo gain.
+
+M_rebuilt dùng GLM F01e làm offset; bốn pillar cuối CORE4 gồm:
+  F02e residualXGBoost bốn lá;
+  F03a standaloneXGBoost depth2, digit/TE/AUX/count features;
+  F04c RealMLP periodic/catnum,3epochs,n_ens16;
+  F03b zero-TE EBM,1024bins,30interactions,4outerbags.
+F01e không trực tiếp là cột thứ năm trong final meta. CV10 seed2026,
+encoder11/42/137. Meta phối logit50/50 giữa residual decomposition và
+inductive ECDF-rank-logit logistic C0,01. M_test lại phối logit50/50 giữa
+CV10 ensemble và full-refit ensemble, sau meta.
+
+Có BA tỷ lệ50/50 khác tầng: C68/M ngoài cùng, hai meta trong M, và
+CV/full-refit trong M. Không nhầm chúng với70/30 của C68. M không gộp
+mọi pillar cùng thang: GLM/XGB fold outputs gộp logit, NN/EBM gộp xác suất.
+
+Điểm dễ đọc nhầm: residual decomposition của M dùng b=z_F02e và
+z_RD=b+sum(w_j*(z_j-b)). Cột F02e-b=0 nên weight F02e in0 nhưng nó vẫn
+đóng góp qua hệ số1-sum(w_other), khoảng0,481806 từ mean weights đã lưu.
+Các hệ số còn lại: F03a0,292500; RealMLP0,117846; EBM0,107848. Đây chỉ là
+nhánh residual decomposition, không phải weights toàn champion.
+
+3. Cơ sở của blend và giới hạn diễn giải
+
+Hai pipeline khác feature, họ mô hình, folds và meta. Chẩn đoán đã lưu
+trên test: C68/M Spearman0,993594, logitPearson0,993437; top2%(6000ID)
+khác337ID mỗi phía. Champion50/50 đổi164ID mỗi phía so C68 ởtop2%.
+Đây là khác biệt dự đoán không nhãn, không đo độc lập sai số hoặc AUC.
+
+Private C68->75/25 tăng0,00012;75/25->50/50 chỉ tăng0,00002. Không ngoại
+suy tăng thêm M sẽ tốt. M riêng của đúng lần chạy chưa có điểm. Chưa thể
+quy gain cho NN, TabM hoặc một feature vì hai pipeline khác nhiều yếu tố.
+
+Legacy metaCV của M có LOFO đã lưu: bỏ F02e giảm khoảng195ppm,F03a126ppm,
+RealMLP47ppm,EBM23ppm. Đây là ablation phụ thuộc quy trình meta hiện tại,
+không phải đóng góp private và chưa điều chỉnh selection bias. Không dùng
+p-value LOFO để xác nhận riêng DL tạo ra mức tăng private.
+
+4. Điểm yếu quan trọng nhất: validation và tái lập
+
+Lượt này tính lại M OOF trên699960ID/11689positives,fold đúngSKF10/2026:
+  pooledAUC     0,9517736692000698
+  meanfoldAUC   0,9517859782467187
+  logloss       0,043800082415545706
+
+Đây là legacy metaCV của M, không phải OOF champion50/50. C68 từng tính
+OOF trong notebook nhưng chưa có vector final tương thích đủ lineage để
+ghép M. Không so OOF M≈0,951774 với C68≈0,951198 hoặc NB24≈0,950898 như
+phép so kiến trúc: khác folds/train fraction/recipe/meta. Chưa có paired
+fold deltas hoặc CI cho champion50/50. Gain private vsC68 là140ppm
+(=0,00014), vs75/25 là20ppm; chưa xác lập ý nghĩa thống kê.
+
+Tên hàm có chữ nested chưa bảo đảm toàn pipeline nested. C68 và M fit
+meta trên global baseOOF. Base prediction của meta-training row có thể
+đến từ model đã học nhãn meta-validation fold. Bỏ nhãn validation ở lần
+fit meta cuối không xóa hết phụ thuộc này. Chưa đo được độ lớn/hướng bias.
+Rà code không thấy nhãn outer-held trực tiếp vào fit base learner; tách
+điều này khỏi rủi ro đánh giá tầng meta.
+
+Hai điểm kỹ thuật cần ghi nhận, không tự sửa champion đã đo:
+  - M tạo TE trên toàn outerfit rồi mới inner early-stopping split. Nhãn
+    ES có thể ảnh hưởng feature/offset của ES-training rows; best-iteration
+    holdout không hoàn toàn độc lập. Outer validation vẫn được giữ ngoài.
+  - C68 ghép atomic target statistics crossfitinner5 vào Xdn_f rồi tái
+    dùng khi crossfit GLM offset. Statistic của một inner training block
+    có thể chứa nhãn block đang giữ ngoài cho offset. C68 còn calibration
+    training margin trên y_fit trong khi query dùng margin gốc. Đây là
+    tính sạch inner offset và train/query mismatch, chưa chứng minh leak
+    nhãn outer-held hoặc lỗi giải thích được toàn bộ điểm private.
+
+Dẫn chứng code (cell JSON bắt đầu0): NB37cell6 nhúng originalcells9/11/17/19;
+C68cells8/12/18/20/22. Bản text đã đối chiếu:
+outputs/mldl_champion_comparison_20261207/mldl_source.txt:858,1109,1152,1339
+outputs/champion94868_drive_audit_20261207/improved_source.txt:1149,1179,1193,1518,1602
+
+OOF hiện tại chưa kiểm trực tiếp recipe production CV/refit. Không thể
+tạo OOF hợp lệ bằng dự đoán full-refit trên chính train. NB37 chỉ kiểm
+minimum package versions; cùng seed/source không bảo đảm retrain byte-exact.
+Checkpoint dùngfloat32 cho một số probabilities. Runtime FULL cũ khoảng
+3h50 là chi phí M rebuild đã ghi, không phải cam kết chạy mới hoặc tổng
+chi phí dựng cả C68+M. Từ hai CSV gốc có thể kiểm công thức blend rất sát.
+
+5. Các lần thử sau champion
+
+NB39 học scalar alpha_M bằng BCE regularized: deltaAUC-36,575ppm so fixed
+50/50 trên conditional holdout,thắng1/5fold. Không phải full nested OOF.
+NB38 bị dừng vì chi phí12giờ; không resume hoặc nới budget cùng giả thuyết.
+NB40 calibration trainingmargin: primary+2,503ppm,secondaryM+0,698ppm;
+không qua ngưỡng tăng pooled/macro.
+NB41 RealMLP16->32: primary+16,045ppm,secondaryM-2,470ppm;5/10fold thắng,
+không qua gate ổn định.
+NB42 cả10digit EBM thànhnominal: primary-422,707ppm,secondaryM-6,149ppm.
+NB43 thêmis_clean vào F03a: primary-165,563ppm,secondaryM-17,679ppm.
+NB42/43 controlOOF tái lập NB37 chính xác theofloat32, chưa thấy drift
+control để giải thích thất bại. Không candidate production/private mới.
+Không cộng delta của những thử nghiệm trên các control khác nhau.
+
+Chẩn đoán M: nhóm sáu flags đều0 chiếm33,1%positives nhưng67,1%lỗi rank
+within-fold. NB43 thử biểu diễnis_clean và thất bại, kể cả AUC trong nhóm.
+Không dùng chẩn đoán cũ để đề xuất lại đúng feature này; cũng không kết
+luận nhómclean không thể học tốt hơn hoặc bài toán đã đạt trần AUC.
+
+6. Quyết định và kiểm chứng mới
+
+Giữ exactCSV50/50 làm mốc private đã đo, NB24 làm mốc public riêng.
+Không thay mô hình/tỷ lệ/threshold hoặc trainFULL từ yêu cầu chỉ phân tích.
+M_rebuilt riêng đã có CSV,chưa có điểm; nếu người dùng muốn đo đầu mút đó
+thì không cần train/notebook mới. Điểm đầu mút vẫn không xác lập alpha tối ưu.
+Muốn xác nhận gain cần validation tương thích fold/lineage/recipe; không
+tự mở lại NB38 đắt tiền. A/B vẫn riêng theoAGENTS.md, originals giữ nguyên.
+
+Không có runs/; đọc outputs_kaggle/ và reports/. Đã đọc START_HERE,AGENTS,
+hai references liên quan và source champion; hai reviewer chỉ đọc kiểm
+bảng bằng chứng và kiến trúc/folds. Không thực thi notebook tham chiếu.
+
+BundledPython chạy notebooks/run_smoke.py với notebook00 process mới:
+CPU2threads,512ID thật,0fits,exit0,runner3,960s. Process khác đọc lại3CSV
+smoke đúngschema/ID/set/order/range và công thứcB,maxerror1,1102230246251565e-16;
+V5.1fixture có xáo thứ tự thật. Không fixture tổng hợp mới.
+
+Lệnh:
+  bundledPython -X utf8 notebooks/run_smoke.py notebooks/00_GM80_V51_20.ipynb --timeout 300
+  bundledPython -X utf8 outputs/best_reanalysis_20261210/verify_received.py
+
+Verifier exit0,63checksPASS,4,798s internal,0model fits/optimizations.
+Tính lại SHA A/V5.1/NB24/champion; CSV đủ299984ID theo official sample,
+hai cộtid,is_fraud,finite[0,1]. Hai blend kiểm độc lập quaodds,maxerror
+2,220446049250313e-16; M OOF pooled/từngfold tính lại khớp artifact.
+Evidence: outputs/best_reanalysis_20261210/verification.json,verify_received.py.
+Không chạy lại audit toàn81cache; report40 ghi kiểm tra đó của lượt cũ.
+Không KaggleCLI/API/browser/submit, không có leaderboard score mới.
+
+Nguồn chính:
+reports/CHAT_HANDOFF_20261208.md (cập nhật đến10/12)
+reports/40_NB37_FULL_Results_20261208.txt
+reports/24_Results_and_25_ContextRisk_Handoff.md
+reports/47_NB39_Holdout_Results_20261208.txt
+reports/48_NB38_Cost_Decision_20261209.txt
+reports/53_NB40_NB41_FULL_Results_20261209.txt
+reports/58_NB42_FULL_Results_20261209.txt
+reports/63_NB43_FULL_Results_20261210.txt

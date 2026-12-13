@@ -1,0 +1,117 @@
+NB37 — tái tạo ML/DL và blend với champion cải tiến C68 — 07/12/2026
+
+Notebook duy nhất: notebooks/37_Rebuild_MLDL_Blend_Champion68.ipynb.
+Chỉ sửa cell cấu hình (cell2); giữ nguyên các cell source và wrapper.
+
+Mục tiêu
+Tái huấn luyện đúng pipeline ML/DL của thành viên vì hiện chỉ còn notebook,
+không còn CSV hoặc trọng số. Sau đó thử đúng một yếu tố: tỷ trọng dự đoán
+ML/DL trong blend logit với C68. Hai tỷ lệ đã khóa:75%C68+25%M và50%C68+50%M.
+Không quét trọng số theo public/private. Bản mặc định vẫn C68 gốc nguyên byte.
+M_rebuilt mới và hai blend đều CHƯA CÓ private score. Không gán điểm0,94862
+của submission lịch sử cho file tái tạo mới.
+
+Input cần gắn trên Kaggle
+1. Dataset cuộc thi playground-series-s6e11 với train.csv,test.csv,sample_submission.csv.
+2. CSV champion cải tiến đã xác minh:
+   Pure ML and Deep Learning Fraud Detection Pipeline.csv
+   SHA2568dc97054271df775f4b0ea266934ef8f75de319aac8b348c2956610cfa2e60bb.
+   Đây là C68 private0,94868/public0,95163 trong ảnh Drive; không dùng champion
+   cũ C61 hoặc CSV refit-only NB35. Có thể đổi tên file nếu giữ nguyên byte.
+   Bản local đã tải nằm ở:
+   outputs/champion94868_drive_audit_20261207/received/root/
+   Pure ML and Deep Learning Fraud Detection Pipeline.csv
+   Drivefile: https://drive.google.com/file/d/1GrZfE8BkpNhp-GNO1WWfnbgHIcBTLtch/view
+
+Không cần gắn notebook nguồn, mã Python phụ, output NB35/NB36, token hay Drive.
+Toàn bộ14cellPython nguồn ML/DL đã nhúng trong NB37. Không sửa source gốc.
+
+Cấu hình và dependency
+- Accelerator GPU T4x2; source dùng một GPU. Giữ MODE=AUTO.
+- Bật Internet để cài dependency thiếu. ALLOW_INSTALL_MISSING=True chỉ cài
+  package chưa có hoặc thấp hơn minimum của source; không chủ động upgrade
+  package đang đáp ứng. pip vẫn có thể thay đổi phụ thuộc bắc cầu, nên có
+  kiểm tra phiên bản đã import và yêu cầu restart nếu phát hiện lệch.
+- Cần numpy,pandas,scipy,scikit-learn>=1.6,xgboost>=2.1,lightgbm>=4.5,
+  PyTorch có CUDA,pytabkit>=1.6,interpret>=0.6,matplotlib>=3.8,
+  packaging vàthreadpoolctl. Để cài trước bằng tay, đặt ALLOW_INSTALL_MISSING=False
+  rồi đảm bảo các import hoạt động trong cùng môi trường trước RunAll.
+- Nếu thông báo package đã đổi sau import: Restart Session, chạy lại cùng NB.
+  Không bỏ qua kiểm tra. Torch được kiểm CUDA trước model fit. Các version,
+  GPU,Python,n_jobs và toàn bộ SHA dữ liệu được ghi để ràng buộc resume.
+- Nếu phát hiện nhiều competition folder hoặc nhiều bản C68: điền đúng đường
+  dẫn COMPETITION_PATH/C68_PATH đang hiển thị trong mục Input. Không tự đổi SHA.
+
+Mô hình FULL giữ đúng source của thành viên
+10fold StratifiedKFold(seed2026), encoder/modelseeds11/42/137 choGLM/XGB,
+FrontierGLM+offsetlossguideXGB4lá, standaloneXGBdepth2, RealMLP3epochs/n_ens16,
+ZeroTEEBM1024bins. Meta50/50ResDecomp+ranklogit; final50/50CV10/fullrefit.
+Source SHA2569de47ca59e7ccbb4bd67f07f2bb0573f7ec12fb6c09ebc954e1c87c142332c76.
+Chỉ thêm routing dữ liệu, guard trước unit và cache numeric atomic/manifest.
+Model/helper definitions nguyên văn; các phép biến đổi source được đảo lại
+để xác minh không đổi statements/hyperparameters ngoài các insertion đã nêu.
+Giữ assertions chất lượng/dispersion của source. Nếu chúng fail, không xuất
+blend gốc ở outputroot; đem log về phân tích, không hạ ngưỡng để lấy CSV.
+
+Run All và tiếp tục nếu PARTIAL
+- MAX_NEW_UNITS=60 bao trùm51mainunits:10auxfold +4family*10fold +1fullrefit.
+- MAX_RUN_HOURS=8 kiểm trước unit tiếp theo. Một fold/fullrefit đang chạy có
+  thể vượt guard; không hứa FULL xong một phiên. Saved7950,3s của thành viên
+  trênRTX4060 không phải thời gian T4 của NB37.
+- Outputroot: /kaggle/working/mldl_blend37/.
+- Mỗi cache NPZ được kiểm keys/shapes/dtype/finite/range rồi atomic-write,
+  ghi SHA vào nb37_checkpoint.json. Mỗi mainunit hoàn tất cập nhậtresults_nb37.zip.
+- Offsetcache nằm trong mainunit ghi manifest ngay; ZIP có thể chưa chứa
+  offsetcache mới nhất cho tới khi mainunit kết thúc. Vì vậy khi timeout/error
+  nên giữ toàn bộ Output. Cache chưa có manifest bị quarantine, không dùng tiếp.
+- PARTIAL: gắn đúng một Output NB37 mới nhất hoặc results_nb37.zip. Cần giữ
+  competitiondata+C68 và cùng package/GPU/code. Điền NB37_RESUME_PATH nếu cần.
+  RunAll notebook cũ không tái train các mainunit có cache đã xác minh.
+- Không nhận các checkpoint cũ của bạn khác hoặc NPZ nguồn không có manifest
+  NB37. Context khác thì dừng; không trộn source/package/dataset cũ và mới.
+- np.savez hook,CWD vàSMOKE_TEST/NB_RESUME_CKPT được khôi phục khi lỗi/budgetstop.
+  Các CSV/OOF export cũ được dọn; cache và bản C68 mặc định được giữ.
+
+Output nào để dùng
+- submission_c68_75_m25.csv: thử nghiệm ưu tiên75%C68+25%M_rebuilt trênlogit.
+- submission_c68_50_m50.csv: thử nghiệm50/50 trênlogit.
+- submission_mldl_rebuilt.csv: output M mới để đo riêng sai khác tái lập.
+- submission_c68_original.csv và submission.csv: giữ nguyên C68, không làblend.
+- blend_export_commit.json: SHA của các CSV đã qua readback và publish.
+- mldl_oof_with_ids.csv: OOF CV/meta của riêng M kèm id,is_fraud,fold.
+- mldl_training_metrics.json: điểm pooled/perfold, LOFO và audit nguồn.
+- nb37_metrics.zip: gửi lại để phân tích, kèm log nếu lỗi. metrics có thể
+  chứa OOF nên lớn hơn ZIP chỉ summary.
+- results_nb37.zip hoặc toànOutput: giữ để resume, có thể lớn do cacheaux.
+  Không dùng metricsZIP để resume. Không cần gửi recovery khi đã FULLcomplete,
+  trừ khi muốn kiểm tra chi tiết cache hoặc phân tích lỗi.
+
+Giới hạn đánh giá
+Original M metaCV tái sử dụng globalbaseOOF, chưa fullynested toànpipeline và
+không trực tiếp đánh giá recipeproductionCV/refit50/50. C68 chưa cófinalOOF
+phù hợp; NB37 không tạoOOF củaC68/blends từtest/fullrefit. Vì vậy không thể
+khẳng định75/25 hay50/50 tối ưu hoặc chắc thắng private. Chủ dự án tựsubmit
+các file chính xác, báo tên+SHA+public/private. Không có KaggleAPI/CLI/browser/
+push/submit tự động. Không mở lạiH33 hoặc sửaNB36.
+
+Local verification thực tế
+Scope: BLEND_AND_ORCHESTRATION_ONLY, không model fit. Local chỉ smoke_inputs,
+512testIDs thật từC68, mộtMvector tổng hợp vớiseed42 và đảo thứ tựID;CPU2threads,
+timeout300s. PyTorch/interpret/pytabkit/matplotlib không có local nên FULL
+ML/DL/EBM/RealMLP/GPU/packageinstallation đềuNOT_RUN, không ghiPASS thuật toán.
+16behaviorchecks kiểm công thứclogit/identity,ID/range/duplicates,unit/timebudget,
+context/hash/shape,folder vàprefixedZIPrestore,hook/CWD/envcleanup,sourceguard,
+staleexportcleanup,quarantineunmanifestedcache vàsourcecache-onlyresume branches.
+Các nhánh cache-only dùngmảng synthetic nhỏ, learner constructor không tồn tại;
+test phải fail nếu nhầm sang train. Không dùng các giá trị này làm điểm mô hình.
+Một ca RED ban đầu đi tới importmatplotlib và dừng trước learner; đã thêm chặn
+local ngay tại execute_original và kiểm lại. Smoke không gọi source-training.
+
+Review độc lập không thực hiện được: reviewer bị chặn bởi account usage limit.
+Parent đã tự rà luồng FULL/source/lifecycle theo checklist reviewer và thêm
+test RED→GREEN cho lỗi tìm thấy. Đây không phải independent reviewPASS.
+ActualFULL trênKaggle, cả4family và realGPUresume vẫn cần người dùng kiểm chứng.
+
+Thời gian/số checks/SHA cuối trong outputs/37_mldl_blend/verification.json.
+Logs: smoke_final.log,green_final.log,lifecycle_red.log,green_resume.log,
+delivery_verification.log vàprogress.txt. C68/source/NB36 vẫn giữ nguyên byte.

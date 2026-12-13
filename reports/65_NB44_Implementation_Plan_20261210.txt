@@ -1,0 +1,43 @@
+# NB44 Fixed Champion Validation Implementation Plan
+
+> For agentic workers: REQUIRED SUB-SKILL superpowers:executing-plans.
+
+Goal: Một notebook độc lập đánh giá fixedNB37 với outer-safe recipe fits,
+giữ exact submission, xuất report có phân biệt partial/full/smoke.
+Architecture: immutable original source + scoped worker + fixed outer
+controller, tie-aware scorer, atomic numeric checkpoints và report.
+Tech Stack: Python/numpy/pandas/sklearn, originalGPUlibraries trên Kaggle.
+Spec: reports/65_NB44_Validation_Design_20261210.txt
+
+Global constraints: chỉ notebooks/outputs/reports; khônggitrepo nên không
+worktree/commit. Root sole writer. User đã yêu cầu thiết kế rồi triển khai
+và kiểm thử; không xin lại quyền cho các chỉnh sửa local đảo ngược được.
+MAX_RUN_SECONDS14400/MAX_NEW_UNITS63/1outerfold mỗi lần; CPU smoke285s.
+
+Review focus: whole-recipe query isolation; exact scope-cache identity;
+source top-level parity/storage exceptions; partial/status/stale report;
+deadline process termination và đầy đủ resume evidence sau budgetstop.
+
+Task1 — Design, source contracts, scoring/scope/cache tests
+- [x] Viết tests trước cho scope/labels/lexeme, fixedschedule/AUCties/CI,
+      coverage semantics, unsafe/tamperedcontext cache, deadline.
+- [x] Run RED; implement fixed controller/math và reuse allowlisted original
+      adapters/worker. Không nativeFULLfits local.
+- [x] GREEN; tạo self-contained notebook/source pins/build manifest.
+
+Task2 — End-to-end notebook và report
+- [x] Fresh process run_smoke.py notebook44, readback CSV/JSON/ZIP/reference.
+- [x] Smoke toàn2fold synthetic endpoints để kiểm merge fullcoverage;
+      không gán FULL metric validity cho synthetic.
+- [x] Authentic cachedholdout diagnostic frozen50/C68/M/75,0fits, labeled
+      historical; không giả outerOOF hoặc đổi quyết định NB39 cũ.
+- [x] Tests deadline/partial/resume/tamper/reportpreflight và worker cache
+      schema/source parity trong executable fixtures. Log coverage thật.
+
+Task3 — Review, final checks, handoff
+- [x] Reviewer độc lập đọc design/notebook/runtime/tests; fix findings quan
+      trọng bằng regression test, freshsmoke sau thay đổi runtime.
+- [x] Ghi exact hashes/counts/timings/notrun branches, hướng dẫn Kaggle,
+      report và experiment_log. Không tự FULL/Kaggle/submit.
+
+Ledger: outputs/44_fixed_champion_validation/progress.txt

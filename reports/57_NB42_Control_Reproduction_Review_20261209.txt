@@ -1,0 +1,52 @@
+NB42 — BỔ SUNG DIAGNOSTIC TÁI LẬP CONTROL THEO REVIEW — 09/12/2026
+
+Đã sửa
+  run_summary.json/control_reproducibility so controlF03b mới với
+  training/notebook_run/F03b_oof.npy từ NB37 đã pinSHA. Không fit lại model
+  hoặc chọnsourcebaseline thay pairedcontrol trongmetric/gate.
+  Trường ghi: source/member/ID/foldSHA; AUCpooledsource/control vàdelta;
+  Spearman;probMAE/maxabsdiff;dtypepolicycùngfloat32;Python/packages/threads.
+  Mapping versioninterpret nguồn->interpret-core hiện tại; chỉso cácversion
+  biết ởcảhai, khôngcoi thiếu làkhớp. ArtifactNB37 đãghipackageinterpret0.7.8,
+  bằngpinNB42, nhưngvẫncầnđodiagnostic vìcácyếutố khác cóthểgâydrift.
+  FULLloadcachevàvalidateshape/range/hash trướcfit. Đầu ra khiFULLhoàn tất
+  scopealltrainOOF; nếu COST_STOP/errorchỉso cácpairedfoldđãxong; khônggọi
+  AUCpartiallàpooledfull. Chưa córowthìNOT_RUN; SpearmanconstantNone JSONsafe.
+  SMOKENOT_RUN vì2048rows/twofold/reducedparams khôngcùngscope699960source.
+
+Giữ phạm vi và quyết định
+  Chỉhaiarms hiện tại,20EBMfitcalls/80bags; chưa cóbiếnthểchỉ6tenthsnominal.
+  Nếucandidatekém, khôngquyriêngcho4cents hoặc6tenths từ phép thửchungnày.
+  Gatekhôngđổi: pooled15ppm/macro10/6wins/worst-100ppm/secondaryM>=0.
+  MsecondaryvẫnlegacyglobalOOFmetaCV. Positivechỉlàlýdochạytiếp,khôngpromote.
+  Trướcproductionnếupositive,cầnkhóatrướcseedmớichungcontrol/candidatevà
+  một sốfoldđểđonhiễucontrol/độổnđịnheffect. Seedmớitrênfoldsđãdùngkhông
+  thànhholdoutmới. Khôngtựthêmfits trongNB42hiệntại hoặcchọnseedsauthấykếtquả.
+
+Smoke và verification
+  Mục review4 đã được smoke trước:4realEBMfits interpret-core0.7.8,
+  old92checksPASS/18.074s. Cácgiảđịnhbest_iteration_(2,bags),nominaldictbins,
+  mainterms34features đãchạy thật ởSMOKE,khôngphảichỉstaticreview.
+  Saupatch: freshsmokeEXIT0/18.028s,2048train/512test,CPU2,seed42,twofold,
+  24rounds/2bags/3interactions;4EBMfits thật,3backgroundmetapillars tổnghợp.
+  Freshverify109checksPASS/0FULLfits, gồm17checks mới vềdiagnostic và
+  model/featuretype/gateASTkhôngđổi. Cácdiagnosticformulas kiểm trênfixture
+  nhỏ; chưađotáinậpcontrolFULL vìchưa cóoutputNB42FULLnhậnvề.
+  Reviewerreadonlykhôngthấyblocker; lưuýversionintersectionvàseedpaired
+  đãghirõtrongnotebook/guide. Khôngchọnmodel từsmoke,khôngAUC/Privatemới.
+
+Bản mới
+  notebooks/42_MLDL_EBM_Digit_Nominal_Screen.ipynb
+  SHA86a26ec2c25c93c1501db87aa19c2f6b410d62e6528a9b07f0e92fd68054b523
+  Protocol43b81c2e1096ebed8f40f10e8747c1e0e8d2707421035cbce44ac5e2ce6f449e.
+  Bằngchứng outputs/42_ebm_digit_types/{build_manifest.json,verification.json,
+  smoke.log,verification.log,runner.py,runtime.py,verify_delivery.py}.
+  Bảntrướcđượcgiữtrong control_repro_archive_20261209/.
+  Guide reports/56_NB42_Kaggle_Handoff_20261209.txt đãcậpnhật.
+
+Chi phí/compatibility
+  Patchchỉthêmđọcvector/tínhmetric/metadata,khôngđổifitting/gate/budget18000s.
+  NếuchạyFULLbảncũrồi, diagnostic tínhđượctừoof.csv đãxuấtvàNB37cache;
+  khôngcầntrainlại chỉvìcáctrườngnày. Newprotocolkhôngtựmigrateoldcheckpoint.
+  KhôngsửaNB37/NB40/NB41, A/B hoặcchampionCSV. KhôngKaggleAPI/CLI/browser/
+  push/submit hoặcfulltraininglocal.

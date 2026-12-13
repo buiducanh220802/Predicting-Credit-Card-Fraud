@@ -1,0 +1,108 @@
+NB40 + NB41 — HAI HƯỚNG RIÊNG, CHƯA KẾT HỢP — 09/12/2026
+
+Đã bàn giao
+  notebooks/40_MLDL_Margin_Calibration_Screen.ipynb
+    Chỉ hiệu chỉnh Platt training margin GLM cho F02e residual XGBoost.
+    Không đổi margin query, features, tham số cây hoặc encoder seeds.
+  notebooks/41_MLDL_RealMLP_32_Screen.ipynb
+    Chỉ đổi RealMLP n_ens16 ->32; epochs3 và tham số khác giữ nguyên.
+  Hai file độc lập, không phải chạy notebook này để tạo input notebook kia.
+  Thử riêng có thể giúp quyết định có đáng chạy thêm bản kết hợp; hai hướng
+  riêng tốt không tự bảo đảm hiệu quả cộng lại. Chưa tạo bản kết hợp.
+
+Mục đích vòng này
+  Sàng lọc paired OOF của pillar trong M, ghi đủ 10fold/metric/runtime.
+  Không train complete recipes C68/M kiểu NB38, không production/full-refit.
+  Primary: genuine changed-pillar OOF, cùngID/fold/seed, hai arm train mới.
+  Secondary: M meta recipe cũ dùng global baseOOF, chưa fully nested.
+  Không có C68/blendOOF tương thích nên không xác nhận vượt champion50/50.
+  Gate ghi trước tại reports/50_Two_Pillar_Screens_Protocol_20261209.txt.
+  Nếu hai hướng đáng giữ, cần xem OOF/timing và giới hạn trên trước khi
+  chọn protocol kết hợp/production; không tự động nộp hoặc promote.
+
+Input cho MỖI notebook
+  1. Competition playground-series-s6e11: train.csv, test.csv, sample_submission.csv.
+  2. results_nb37.zip nguyên gốc từ lần NB37 đã hoàn tất, 737728284bytes,
+     SHA256 4a6b300f5a06156b9aec948748633b8eed9a49513fce8a11d553cb302a76acba.
+     Local đang có outputs_kaggle/results_nb37.zip.
+     Có thể dùng root folder giải nén đầy đủ của ZIP: điền NB37_PATH bằng
+     folder có run_summary.json và training/notebook_run/. Đọc từng member
+     theo SHA đã pin. Nếu nhiều ZIP trùng tên, chỉ định NB37_PATH cụ thể.
+     Không dùng nb37_metrics.zip, results_nb38 hoặc holdout_metrics.zip.
+  Notebook tự chứa toàn bộ code, original helper source và hash contracts;
+  không cần upload runtime.py/builder, notebook37 hoặc cache local smoke.
+
+Cấu hình và thao tác chủ dự án
+  Import riêng từng .ipynb; gắn hai input trên; Accelerator GPU T4.
+  Giữ MODE=AUTO và MAX_RUN_SECONDS=18000 (5h); điền input paths nếu tự dò
+  báo thiếu hoặc nhiều ứng viên. Run All/Save & Run All trên Kaggle.
+  Cập nhật theo yêu cầu người dùng: bỏ trần cứng10800s. MAX_RUN_SECONDS
+  nhận số giây dương hữu hạn; dự báo chi phí/deadline dùng đúng giá trị này.
+  Local vẫn cap285s nội bộ và300s qua run_smoke.py.
+  NB40: numpy,pandas,scipy,scikit-learn,threadpoolctl,xgboost CUDA.
+  NB41: thêm torch GPU,pytabkit==1.8.0. Nếu chưa cópytabkit: bật Internet,
+  đặt INSTALL_MISSING=True. Pip chỉ ở Kaggle, trước scientific imports.
+  Phiên bản package/GPU/driver được ghi vào context; paired arms cùng env.
+  Không yêu cầu Kaggle CLI/API/token hoặc thao tác Kaggle từ local.
+
+Chi phí và hành vi khi dừng
+  NB40: 120 XGB fits (10fold×3seed×2arms×ES/refit) +60 Platt nhỏ.
+  NB41: 20 RealMLPfit calls, 10control16members +10candidate32members.
+  Không GLM refit/AUX refit/EBM/những pillar không đổi.
+  Runtime FULL chưa được đo. Dự báo sau fold hoàn toàn train mới:
+  1.5×fold chậm nhất×số fold còn lại. Nếu vượt phần ngân sách còn lại,
+  COST_STOP_NO_DECISION. Deadline cũng kiểm trước fit; không ngắt giữa fit.
+  Partial replay không được dùng làm fold benchmark giả nhanh.
+  Numeric checkpoint atomic mỗi seed/arm, xác minh source/data/fold/env/SHA.
+  Nếu COST_STOP, xem thời gian trước khi quyết định; không tự tăng budget.
+  Nếu cần resume sau đánh giá: gắn results.zip của CHÍNH notebook đó và
+  điền RESUME_PATH. Không dùng output NB40 để resume NB41 hoặc ngược lại.
+
+File cần lấy về
+  NB40: /kaggle/working/40_MLDL_Margin_Calibration_Screen/results.zip
+  NB41: /kaggle/working/41_MLDL_RealMLP_32_Screen/results.zip
+  Đổi tên khi tải thành results_nb40.zip và results_nb41.zip để phân biệt.
+  ZIP có oof.csv,fold_metrics.csv,run_summary.json,fit_times.json và caches.
+  oof.csv: id,y,fold,pillar_control,pillar_candidate,legacy_M_control/candidate.
+  Chỉ khi đủ10fold mới có pooled/gate full; partial chỉ có phần đã hoàn tất.
+
+  submission.csv và submission_reference_50_50.csv vẫn là champion nguyên byte:
+  fe29192b34fa6608220e579f154eb0677fe521fcb02a25e6568abe466a5c97f0,
+  Private0.94882 người dùng báo trước đây. CHƯA có candidate test mới để submit.
+
+Kiểm thử đã thực sự chạy
+  Local CPU2threads, train2048/test512 thật từsmoke_inputs,seed42,2fold,
+  mỗi notebook trong childprocess mới qua notebooks/run_smoke.py --timeout300.
+  NB40 EXIT0,11.978s:8XGBfitcalls+4Plattfits thật; surrogateGLM6fits,
+  AUXzeros/backgroundpillars tổng hợp. Không chạy GLM/AUX gốc/fullcachetraining.
+  NB41 EXIT0,11.219s: preprocessing thật (categories,KBins,TargetEncoder),
+  NN outputs tổng hợp để test export/averaging/cache. Thiếutorch/pytabkitlocal:
+  RealMLP16/32training NOT_RUN, FULL GPU NOT_RUN.
+  SmokeAUC không dùng chọn hướng. Warnings từ pandas3/sklearn1.7 local đã
+  ghi log (categorical OOV, quantile bins), không phải lỗi CSV/OOF.
+
+  Fresh verification outputs/40_41_pillar_screens/verify_delivery.py:
+  73checksPASS; readbackOOF2048/testCSV512,ID/schema/order/range/fold/labels,
+  recomputeperfoldAUC,ZIPCRC/source/runtimehash,calibrationESlabelisolation,
+  malformedprobability/cachetamper/resumecontext/deadline/localFULLrejection.
+  Đọc nguồn NB37 thật và hash champion/shapeoffset, không fitfull data.
+  Static review độc lập đã rà runtime/builder và final notebooks; không còn
+  blocker phát hiện. Không đồng nhất static/smoke với chạy FULL thật.
+
+Bằng chứng
+  outputs/40_41_pillar_screens/{build_manifest.json,verification.json,
+    smoke40.log,smoke41.log,runtime.py,build_notebooks.py,verify_delivery.py}
+  outputs/smoke/40_MLDL_Margin_Calibration_Screen/
+  outputs/smoke/41_MLDL_RealMLP_32_Screen/
+
+Lệnh local tái kiểm
+  BundledPython3.12.16 từ load_workspace_dependencies; PYTHONPATH gồm
+  outputs/27_offset_local_risk/stable_deps;outputs/19_smoother_l2/local_deps.
+  python notebooks/run_smoke.py notebooks/40_MLDL_Margin_Calibration_Screen.ipynb --timeout300
+  python notebooks/run_smoke.py notebooks/41_MLDL_RealMLP_32_Screen.ipynb --timeout300
+  python outputs/40_41_pillar_screens/verify_delivery.py
+
+Lỗi kỹ thuật đã sửa trước bản cuối: indent khi tạooutdir và JSONserialization
+của NumPybool ởgate; freshsmoke/recompute ở trên đã chạy lại sau sửa. Pip trước
+scientificimports, n_threads, exactfoldSHA và projectionmixedresume đã được
+review/fix. Không thay gate hoặc chọn model từ smoke.

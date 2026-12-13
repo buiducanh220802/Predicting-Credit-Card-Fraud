@@ -1,0 +1,21 @@
+Kaggle NB31 actual audit — 2026-12-06
+Source: outputs_kaggle/h31_audit.zip; user reports about 2 minutes. Runtime not independently logged.
+279984 unique ordered IDs, 4675 positives, two outer folds, 120 cache entries used.
+ZIP CRC, nested/loose exports, prior JSON bytes and independent pair-count AUC checks PASS.
+Maximum AUC reconciliation error: 3.3306860145344147e-16
+148 actual cache entries vs145 in earlier manifest snapshot; arrays exported successfully.
+
+Arm | pooled AUC | delta control | fold0 delta | fold1 delta
+control | 0.9509900527 | +0.0000000000 | +0.0000000000 | +0.0000000000
+h30_hierarchy | 0.9509873085 | -0.0000027442 | +0.0000109730 | -0.0000160921
+h31_atomic_inner | 0.9509843413 | -0.0000057114 | +0.0000063258 | -0.0000119160
+h32_constrained_meta | 0.9509484823 | -0.0000415704 | -0.0000772335 | -0.0000030078
+h33_native_cat | 0.9509966678 | +0.0000066150 | +0.0000102394 | +0.0000055090
+h34_quantile_surprise | 0.9508875128 | -0.0001025399 | -0.0002106405 | +0.0000086442
+
+Prioritize H33 for remaining paired outer folds. Do not promote from two folds. Stop H32/H34 under registered worst-fold gate; H30/H31 are inconclusive/slightly negative.
+H33 wins both folds, but pooled gain is only0.000006615; no statistical or Private improvement claim.
+H34 improves AP in aggregate but worsens target ROC-AUC and breaches worst-fold loss(-50ppm).
+Control is the nested H30 evaluation control, not matched original Ultimate/GM/blendB OOF.
+Original A/B/C and user-reported champion Private0.94861 remain separate. No prediction retuning.
+Full remaining-fold validation is needed before production/refit or submission. No model fits, no Kaggle automation.

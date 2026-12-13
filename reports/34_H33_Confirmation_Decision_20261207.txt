@@ -1,0 +1,31 @@
+H33 run2 decision — 2026-12-07
+
+Actual output: results_h33_validation_new.zip plus h33_metrics.zip.
+Runtime 84.67minutes; expected12NEWgroupstop; no error/timeout.
+Completed4/5folds,559968rows/9351frauds; 30pairedgroups cached,6remaining.
+
+Fold | Control AUC | H33 AUC | Delta
+0 | 0.9502487032 | 0.9502589426 | +0.0000102394
+1 | 0.9517327249 | 0.9517382339 | +0.0000055090
+2 | 0.9561255093 | 0.9561223928 | -0.0000031165
+3 | 0.9519236394 | 0.9519083148 | -0.0000153246
+
+Development folds0/1 pooled delta+6.6150ppm.
+Confirmation folds2/3 pooled delta-9.9671ppm,0/2wins.
+All4 pooled control0.9524911621,H330.9524893128,delta-1.8494ppm.
+All4 conditional95% interval[-11.5748ppm,+7.8761ppm] crosses0; not a Private guarantee.
+
+LOCKED CONFIRMATION GATE FAILS: requires2/3wins; withfolds2and3bothnegative,
+maximum afterfold4 is1/3. Even a positive lastfold cannot pass this rule.
+Full5fold AUC and originalfivefoldgate remain unmeasured; additionalconfirmationgate
+already blocks promotion. Do not relax the rule after seeing these results.
+
+Stop H33 promotion/production. No additional NB32 run needed for candidate selection. Keep champion. Final fold only optional for completing a research record, not for passing the locked gate.
+Small near-zero differences do not prove worse Private score; they do not support replacing championPrivate0.94861.
+No new subgroup/weight/round tuning on these viewed folds. No submission produced.
+
+Integrity: ZIP CRC/compactrecoveryparity PASS; independentAUC maxerror3.3306690738754696e-16;
+newfold3 reconstructedfrom24realcacheentries maxlogiterror5.329070518200751e-15, objectiveerror3.637978807091713e-12;
+prior3fold predictions exactlyunchanged; rawcacheID/y/querydisjointness and3unchangedpillarsPASS.
+60cachemetadataentries valid; protocol/source/env pinned; rawtrainXcontentnotavailable.
+Detailed evidence: outputs/32_h33_confirmation/received_20261207_run2/independent_analysis.json

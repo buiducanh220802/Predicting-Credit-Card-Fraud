@@ -1,0 +1,71 @@
+# NB37 ML/DL rebuild and C68 blend implementation plan
+
+For agentic workers: executing-plans; root is the sole notebook writer and one
+read-only reviewer inspects the final source, lifecycle and evidence.
+Goal: prepare one Kaggle notebook rebuilding teammate ML/DL from the source the
+user still owns, then export fixed75/25 and50/50 logit blends with verifiedC68.
+Spec: reports/38_Champion94868_MLDL62_Blend_Assessment_20261207.txt and user's
+clarification that the pair is C68+ML/DL and only the ML/DL notebook remains.
+Architecture: embed all original Python cells as immutable strings, execute
+only on Kaggle; operational path/checkpoint/budget instrumentation only. Keep
+the original10fold/seeds11,42,137/XGB/RealMLP/EBM/meta/refit model settings.
+New factor is the external logit blend weight; no model architecture tuning.
+Tech: stdlib/numpy/pandas for wrapper and smoke; original FULL dependencies.
+
+Constraints and decisions
+- Preserve all originals, NB36 and historicalA/B. New notebook only:
+  notebooks/37_Rebuild_MLDL_Blend_Champion68.ipynb.
+- Work in outputs/37_mldl_blend and reports. FULL training only KaggleT4x2.
+- Local uses smoke_inputs only,CPUthreads2,512test IDs,<=300seconds. No original
+  training-cell execution locally. Torch/interpret/pytabkit unavailable; smoke
+  must be labeled BLEND_AND_ORCHESTRATION_ONLY, modeltraining NOT_RUN. A synthetic
+  M vector exercises blend plumbing, never model selection or claimed M score.
+- Champion input full SHA8dc97054271df775f4b0ea266934ef8f75de319aac8b348c2956610cfa2e60bb;
+  defaultsubmission.csv and named original copy keep exact input bytes.
+- ML/DL source SHA9de47ca59e7ccbb4bd67f07f2bb0573f7ec12fb6c09ebc954e1c87c142332c76.
+  Only path routing, unit guards and secure atomic caching may be instrumented.
+- Dependencies: original declared minimum versions. Optional install only
+  missing/too-old packages on Kaggle, without --upgrade for satisfied packages;
+  no installs in local smoke. Record environment and enforce it on resume.
+- Native resume binds exact input train/test/sample/C68 hashes, code signature
+  and model environment. Accept only manifested numeric NPZ caches with SHA,
+  expected cache keys/shapes; reject unverified external old original caches.
+- Guard before each auxiliary/base-model fold and fullrefit. Default60newunits
+  covers10aux+4families*10fold+1full=51units;8hour guard before the next unit.
+  An individual unit is not interrupted; actual FULL runtime unknown.
+- Model metaCV remains original globalbaseOOF reuse, not fullynested. Export
+  M metaOOF withid,y,fold; no C68/blend OOF manufactured from test/fullrefit.
+- M_rebuilt is new unscored output, never assigned old private0.94862. Do not
+  choose weights using public/private or smoke scores. NoKaggleAPI/CLI/browser.
+
+Task1: tests and protocol
+- [x] Write behavior tests first: known logit result (.8,.2 weights.75=>2/3),
+  shuffled IDs, wrongscale/duplicates/missing IDs rejection, exact defaultcopy,
+  guardunit budget boundaries, cacheSHA/context mutation rejection, no stale
+  partial exports, injected numericNPZ fixture folder/ZIP resume. Run RED.
+- [x] Implement stdlib/numpy/pandas wrapper: input contract, atomic output
+  commit, stage identity, manifest cache restore and budget state.
+
+Task2: frozen source integration and notebook
+- [x] Embed original source, prove function/model AST and full hyperparameter
+  parity. Insert operational loop guards; atomic np.savez interception and
+  strict byte manifest for original prediction caches, no learned changes.
+- [x] FULL preflight package/GPU/input checks, original training isolated from
+  defaultCSV, resumable guards and final metaOOF export. Blends after completion.
+- [x] SMOKE fixtures512realC68 IDs + explicit syntheticMLDL; execute actual
+  blending/export/identity code and separate simulated numeric cache lifecycle.
+- [x] Run fresh run_smoke.py --timeout300 and read outputs independently.
+
+Task3: final review/verification/handoff
+- [x] One read-only review for leakage/scope/source integrity/paths/resume/cache
+  hook cleanup/atomic publication/dependencies and honest coverage. Fix material
+  findings with RED→GREEN, then fresh smoke if execution changes.
+- [x] Final source/hash/CSV/OOF-metadata contracts/log updates and Kaggle guide.
+  Handoff only this notebook, originalC68input and competition data; no Drive
+  token or original source notebook needs to be attached.
+
+Ruling: project is not a Git repo; unique files under authorized directories
+provide isolation. No git init/worktree/commits. Existing approval covers the
+desired C68+M rebuilt blend; no repeated permission or model-tuning questions.
+
+Finalreviewruling: independentreviewer couldnotstartdueusagelimit; rootselfreviewandregressions substituted, explicitlyNOTindependentPASS. FULLmodeltrainingstillNOT_RUN.

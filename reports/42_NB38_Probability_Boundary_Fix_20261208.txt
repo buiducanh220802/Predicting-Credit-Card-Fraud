@@ -1,0 +1,56 @@
+NB38.1 — SỬA GUARD XÁC SUẤT BIÊN — 08/12/2026
+
+Lỗi được xác nhận từ worker.log người dùng cung cấp
+  original_c68_cell22, AssertionError: Probabilities outside (0, 1)
+  Job đầu o0_i0_c68 đã đi tới export CSV, không phải lỗi khởi động worker.
+  Guard finite/schema/ID trước đó đã qua; guard kế tiếp đòi mọi p>0 vàp<1.
+  Sigmoid/CSV số thực có thể chạm0/1 ở độ chính xác máy. AGENTS yêu cầu[0,1].
+  Chưa nhận CSV/nativecache thật, chưa biết bao nhiêu điểmbiên hoặc giá trịlogit.
+
+Bản sửa ở chính notebook38
+  SHA256 5e91489a912740f80ee75b5b6f431460cf3a4499d297243ffcb2b98b12229491
+  Engine 0941282a7280996608936e48faeab6f973e4444cbfd33f83ca5f0c9e3f60ba05
+  Chỉ sửa chính sách kiểm tra output: hữu hạn trong[0,1]. Áp nhất quán C68/M.
+  C68 vẫn chặn pre-sigmoidlogits không hữu hạn. Không clip/đổi predictions để
+  vượt guard; logitepsilon1e-12 của combiner đã có từ trước giữ nguyên.
+  Thêm diagnostics zeros/ones,min/maxprobability,min/maxlogit tại:
+    jobs/<scope>_c68/probability_boundary_diagnostics.json
+  và worker.log. Child lỗi tiếp theo hiện exitcode+60dòng cuối log ngay trong
+  notebook traceback; không cần suy nguyên nhân từ Papermill log ngoài.
+  Model/features/meta/weights/folds/seeds/penalty/gate giữ nguyên.
+
+Tiếp tục phần đã chạy
+  1. Giữ whole Output hoặc results_nb38.zip của lần lỗi. Không dùng metricsZIP
+     hoặc submission.csv bị dừng giữa export thay cho nativecaches.
+  2. Import lại notebooks/38_Regularized_C68_M_Blend_Nested.ipynb đã sửa vào
+     PHIÊN KAGGLE MỚI. Gắn officialCSV+3CSVNB37 như trước, cùngpackage/GPU.
+  3. Gắn Output/ZIP lần lỗi làm Input, điền NB38_RESUME_PATH tới thư mục chứa
+     run_context.json hoặc tới results_nb38.zip, rồi Run All.
+  4. Chỉ engine cũcd125b4d8025885e1a960ea85712e585fe0df0eeabe8a7011b1cace089604571
+     được chuyển context metadata sang bản sửa khi mọi trường data/environment/
+     protocol/endpoints/scope khớp. Kiểm từngpayloadSHA/schema; không sửa số.
+     Xemcache_migration.json và thông báo Imported pre-fix NB38 cache để biết
+     số thực nhập. NativeStorecachehit không fit lại hay tiêu newunitbudget.
+  5. Nếu đủ12bundlecaches của C68job đầu thì không fit lại chúng; vẫn dựng dữ
+     liệu và chạy lại meta/export. Chưa nhậncache thật nên chưa khẳng định đủ12.
+     Nếu thiếucache, chỉ phần còn thiếu phải fit tiếp. Không tự nới guardresume.
+
+Kiểm chứng local
+ 26/26behavioraltestsPASS. Test chạy actualadaptedC68export từ finite synthetic
+ logits[-1000,-1,1,1000], tái hiện guardcũRED, guardmớiGREEN. NaN/Inf/outofrange
+ vẫnfail; Moutputassertions chạy riêng. Loosefolder+ZIPmigrationfixtures giữ
+ hashpayload, wrongdata/env/protocol/endpoints/engine bịreject.
+ Originalworkerbyte-identical; ngoàiC68cell22/Mcell19 mọiadaptedcell giữ nguyên.
+ Smokeprocessmới EXIT0,5.036s;2048train/512test/CPU2threads/twoouter-inner,
+ fixtureseed42;12syntheticendpointjobs,3realscalarfit,zerooriginallearnerfit.
+ verify_delivery.py đọc lại3CSV/OOF/fold/sourcepins/ZIPCRC+hash:EXIT0.
+ Thực tếGPUFULL và actualKagglecacheimport chưa chạy; chỉ technicalPASS.
+ Không có điểmOOF/Private mới; mốc50/50private0.94882 giữ nguyên.
+
+Evidence
+ outputs/38_regularized_blend/red_boundary_guard.log
+ outputs/38_regularized_blend/green_boundary_guard.log
+ outputs/38_regularized_blend/smoke_final.log
+ outputs/38_regularized_blend/verification.json
+ outputs/38_regularized_blend/build_manifest.json
+ Bản notebook cũ giữ nguyên trongboundary_patch_archive để truy nguồn.

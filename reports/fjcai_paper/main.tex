@@ -1,0 +1,625 @@
+\documentclass[9pt, conference, a4paper, compsocconf]{IEEEtran}
+\usepackage{amsmath,amsxtra,amssymb,amsthm,latexsym,amscd,amsfonts}
+\usepackage[utf8]{vietnam}
+\usepackage[top=2.7cm, bottom = 5.4cm, left=2.72cm, right = 2.85cm]{geometry}
+\headsep = 0.7cm
+\headheight = 1.0cm 
+\footskip = 1.0cm
+\voffset = -0.74 cm 
+%%%%
+\usepackage{balance}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\usepackage{cite}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}   
+\usepackage{tabularx}  
+\usepackage{xcolor}
+\usepackage{amsmath,amsxtra,amssymb,amsthm,latexsym,amscd,amsfonts}
+\usepackage{pgfplots}
+\usepackage{multirow}
+%\usepackage{subcaption} % Đã tắt để tránh xung đột với gói subfig bên dưới của IEEEtran
+\pgfplotsset{compat=1.17} 
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}  
+\usetikzlibrary{arrows.meta}  
+\usetikzlibrary{shapes}      
+\usetikzlibrary{calc}      
+\usetikzlibrary{fit}          
+%\usepackage[english]{babel} %Figure ... English (đã bỏ đi để hiển thị tiêu đề Hình/Bảng tiếng Việt)
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+%\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{#1}}{}}
+\renewcommand{\sectionmark}[1]{\markright{\MakeUppercase{#1}}{}}
+\renewcommand{\headrulewidth}{0pt}
+\ifCLASSINFOpdf
+%\usepackage[pdftex]{graphicx} % Đã nạp graphicx ở dòng 16 (tránh Option clash trên TeX Live mới)
+  \DeclareGraphicsExtensions{.pdf,.jpeg,.png,.jpg}
+\else
+%\usepackage[dvips]{graphicx} % Đã nạp graphicx ở dòng 16 (tránh Option clash trên TeX Live mới)
+  \DeclareGraphicsExtensions{.eps}
+\fi
+\usepackage{array}
+
+\usepackage{caption}
+\captionsetup{
+  font={footnotesize}, 
+  justification=centering,
+  singlelinecheck=false
+}
+\usepackage[font=footnotesize]{subfig}
+
+\makeatletter
+\def\ps@IEEEtitlepagestyle{%
+\def\@oddhead{\hfil \small{\textit{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2027 (FJCAI) - Đà Nẵng, 8-9/4/2027}\hfil}%
+	\def\@evenhead{\hfil\small{\textit{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2027 (FJCAI) - Đà Nẵng, 8-9/4/2027}\hfil}}%
+		\def\@oddfoot{\scriptsize \thepage \hfil }%
+		\def\@evenfoot{\scriptsize \hfil \thepage}
+	}
+}
+
+\def\@maketitle{%
+  \newpage
+  \null
+  \begin{center}%
+    {%
+      \fontsize{16}{18}\selectfont
+      \bfseries \@title \par
+    }%
+    \vskip 4em%
+    {%
+    \fontsize{9}{3.5}\selectfont
+      
+      \begin{tabular}[t]{c}%
+        \@author
+      \end{tabular}\par
+    }%
+  \end{center}%
+  \par
+}
+
+\renewenvironment{abstract}
+  {\normalfont
+   \if@twocolumn
+     \@IEEEabskeysecsize\bfseries\textit{\abstractname}: 
+   \else
+     \begin{center}\@IEEEabskeysecsize\textbf{\abstractname}\end{center}
+     \@IEEEabskeysecsize
+     \setlength{\parindent}{0pt}   % ← tắt thụt đầu dòng
+     \noindent
+   \fi}
+  {\par}
+
+\renewenvironment{abstract}
+  {\normalfont
+   \@IEEEabskeysecsize
+   \setlength{\parindent}{0pt}
+   \noindent
+   \if@twocolumn
+     \bfseries\textit{\abstractname}: 
+   \else
+     \begin{center}\textbf{\abstractname}\end{center}
+   \fi}
+  {\par}
+  
+\renewenvironment{IEEEkeywords}
+  {\normalfont
+   \@IEEEabskeysecsize
+   \vspace{0.3em}       
+   \setlength{\parindent}{0pt}
+   \noindent
+   {\bfseries\itshape \IEEEkeywordsname: }\ignorespaces}
+  {\par}
+
+\def\IEEEbibitemsep{1.5pt plus .5pt}
+
+\makeatother
+
+
+
+\makeatletter
+\AtBeginDocument{
+  \renewcommand{\abstractname}{Tóm tắt}
+}
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+\makeatother
+
+
+
+\begin{document}
+\pagenumbering{gobble}
+\fontsize{9}{10}
+\selectfont
+
+\fancyhead[RE,LO]{\centering{\small{\textit{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2027 (FJCAI) - Đà Nẵng, 8-9/4/2027}}}}
+
+
+% end of customization
+
+\title{Phối hợp đa họ học máy và học sâu trên không gian logit cho bài toán phát hiện gian lận thẻ tín dụng: Nghiên cứu thực nghiệm trên Kaggle S6E11}
+
+% TODO: Điền họ tên tác giả, đơn vị công tác và email thật trước khi nộp
+\author{\IEEEauthorblockN{[Tên Tác giả 1]\IEEEauthorrefmark{1}, [Tên Tác giả 2]\IEEEauthorrefmark{1}}
+	\IEEEauthorblockA{\IEEEauthorrefmark{1}Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (Nhóm \texttt{INT3405E\_4\_Group05})}
+	\IEEEauthorblockA{Email: [email\_tac\_gia\_1], [email\_tac\_gia\_2] -- TODO}
+}
+
+
+\maketitle
+
+
+\begin{abstract}
+Phát hiện gian lận thẻ tín dụng trên dữ liệu bảng đối mặt mất cân bằng lớp mạnh và rủi ro phân kỳ xếp hạng công khai với riêng tư. Nghiên cứu thực nghiệm này phân tích bộ dữ liệu tổng hợp Kaggle S6E11 gồm 699,960 mẫu huấn luyện với tỷ lệ 1.67 phần trăm gian lận và 299,984 mẫu kiểm tra theo ROC-AUC. Trọng tâm là phép phối hợp trên không gian logit giữa hai cấu hình đa dạng về đặc trưng, chia fold và họ mô hình: nhánh tám trụ cột C68 và nhánh bốn trụ cột tái huấn luyện gồm GBDT, mạng nơ-ron RealMLP và mô hình cộng tính EBM. So với nhánh C68, NB24 đảo chiều lợi thế giữa công khai (0.95239 so với 0.95163) và riêng tư (0.94828 so với 0.94868), trong khi NB37 cập nhật vượt NB24 trên cả hai tập với 0.94893 riêng tư và 0.95240 công khai (mốc 08/12 đạt 0.94882 riêng tư cùng 0.95178 công khai). Tuy nhiên, khoảng tin cậy 95 phần trăm trên holdout ghép cặp giữa bản 50/50 với C68 vẫn chứa giá trị không và kiểm định toàn quy trình đang tiếp tục.
+\end{abstract}
+
+\begin{IEEEkeywords}
+\textbf{\textit{phát hiện gian lận thẻ tín dụng; dữ liệu bảng mất cân bằng; tổ hợp đa họ mô hình; phối hợp không gian logit; đánh giá ngoài mẫu và phân kỳ bảng xếp hạng.}}
+\end{IEEEkeywords}
+
+
+\IEEEpeerreviewmaketitle
+
+
+\section{Mở đầu}
+Phát hiện gian lận thẻ tín dụng là bài toán phân loại nhị phân có chi phí sai sót bất đối xứng cao giữa việc bỏ sót giao dịch gian lận và cảnh báo nhầm khách hàng hợp lệ \cite{dalpozzolo2018credit}. Trong khuôn khổ cuộc thi Kaggle Playground Series mùa 6 tập 11 (S6E11 -- \emph{Predicting Credit Card Fraud}) \cite{kaggle2026s6e11}, mô hình phải xếp hạng gần một triệu giao dịch bằng diện tích dưới đường cong ROC (Receiver Operating Characteristic -- Area Under the Curve, ROC-AUC) \cite{fawcett2006roc}, trong đó tỷ lệ giao dịch gian lận chỉ chiếm 1.6700\% ($11{,}689 / 699{,}960$) trên tập huấn luyện. Bên cạnh các giao dịch bất thường có nhiều cờ cảnh báo, dữ liệu bảng tổng hợp còn tồn tại dấu vết lượng tử hóa ở phần lẻ thập phân và một nhóm giao dịch gian lận không kích hoạt bất kỳ cờ rủi ro nhị phân nào, gây ra phần lớn tổn thất xếp hạng của các mô hình đơn lẻ.
+
+Một thách thức phương pháp luận lớn trong các cuộc thi học máy là hiện tượng thiên lệch lựa chọn mô hình và phân kỳ xếp hạng giữa tập công khai (Public Leaderboard -- Public LB) và tập riêng tư (Private Leaderboard -- Private LB) \cite{cawley2010overfitting,blum2015ladder}. Thực tế phát triển hệ thống qua 41 bài nộp trên tài khoản nhóm \texttt{INT3405E\_4\_Group05} (đạt hạng chung cuộc $929 / 3{,}768$ đội) ghi nhận sự đảo chiều lợi thế rõ rệt giữa cấu hình hậu-xếp chồng NB24 và nhánh C68: NB24 đạt đỉnh Public LB là $0.95239$ (cao hơn C68 $0.95163$), nhưng trên Private LB đạt $0.94828$ (thấp hơn C68 $0.94868$). Trong khi đó, cấu hình phối hợp đa họ NB37 ở mốc kiểm toán ngày 08/12 đạt $0.94882$ Private trên Public $0.95178$, còn bản NB37 cập nhật ngày 11/12 đạt điểm cao hơn NB24 trên cả hai tập đánh giá ($0.95240$ Public LB và $0.94893$ Private LB). Dù vậy, đây là các quan sát hậu nghiệm trên hai tập chia khác nhau, chưa cô lập nhân quả toàn phần giữa sai số chọn mô hình, biến động chia tập và khác biệt kiến trúc.
+
+Trên cơ sở đó, nghiên cứu này phân tích chi tiết cấu hình tổ hợp hai nhánh đa dạng ở thí nghiệm trung tâm NB37 (\texttt{37\_Rebuild\_MLDL\_Blend\_Champion68}), kết hợp trên không gian logit giữa hệ tổ hợp 8 trụ cột C68 (đạt 0.94868 Private LB) và hệ tổ hợp 4 trụ cột tái huấn luyện $M_{\mathrm{rebuilt}}$ (gồm cây tăng cường độ dốc, mạng nơ-ron dạng bảng RealMLP và mô hình cộng tính tổng quát không mã hóa đích). Về phạm vi thuật toán, pipeline dự đoán chỉ sử dụng các mô hình dữ liệu bảng được huấn luyện cho bài toán (không dùng mô hình ngôn ngữ lớn, nhúng tiền huấn luyện hay nhãn giả ngoài bộ dữ liệu).
+
+Những đóng góp thực nghiệm chính của bài báo trên bộ dữ liệu S6E11 gồm bốn điểm sau:
+\begin{enumerate}
+\item Phân tích định lượng cấu trúc dữ liệu bảng tổng hợp S6E11, chỉ ra các quy luật lượng tử hóa thập phân, các điểm khối biên và hiện tượng gian lận ẩn cờ ở hai phép đo nội bộ tách biệt ($47.16\%$ tổn thất AUC theo mask 8 điều kiện của C68 và $67.1\%$ lỗi xếp hạng nội fold theo mask 6 cờ của $M_{\mathrm{rebuilt}}$).
+\item Trình bày chi tiết công thức thực nghiệm và giải phẫu kiến trúc phối hợp trên không gian logit giữa hai hệ tổ hợp đa họ C68 và $M_{\mathrm{rebuilt}}$ (kết hợp mã hóa đích Empirical Bayes phân cấp, phần dư tự giám sát, mạng nơ-ron RealMLP và mô hình cộng tính EBM), làm rõ vai trò của từng tầng meta và bộ cộng hưởng tỷ lệ cố định.
+\item Tổng hợp kết quả cắt bỏ (ablation), đối chứng âm và sàng lọc giả thuyết đơn yếu tố trên hơn 45 notebook thực nghiệm bằng hệ quy đổi đơn vị thống nhất ($1\text{ ppm} = 10^{-6}$, $1\text{ bp} = 10^{-4}$), nêu rõ cả thành phần thất bại lẫn những kết quả trung tính sau hiệu chỉnh kiểm định bội.
+\item Cung cấp đối chiếu minh bạch giữa CV, Public LB, Private LB, khoảng tin cậy DeLong có điều kiện trên tập holdout ghép cặp $H$, chỉ số Average Precision / Recall@2\%, cùng đầy đủ giới hạn về lồng ghép tập ngoài mẫu (OOF) và khả năng tái lập.
+\end{enumerate}
+
+\section{Các nghiên cứu liên quan}
+
+\subsection{Cây tăng cường độ dốc và mô hình cộng tính trên dữ liệu bảng}
+Trên dữ liệu bảng kích thước vừa và lớn, các thuật toán cây tăng cường độ dốc (Gradient Boosted Decision Trees -- GBDT) như XGBoost \cite{chen2016xgboost}, LightGBM \cite{ke2017lightgbm} và CatBoost \cite{prokhorenkova2018catboost} vẫn giữ vai trò nòng cốt nhờ khả năng xử lý tự nhiên các biến dị phương sai, ngưỡng cắt sắc và tính bất biến với biến đơn điệu. Trong khi LightGBM sử dụng chiến lược mở rộng theo lá (leaf-wise) và Histogram hiệu quả, CatBoost tạo các cây đối xứng (oblivious trees) kết hợp thống kê đích có thứ tự (Ordered Target Statistics) giúp giảm hiện tượng trượt dự đoán. Song song với GBDT, mô hình cộng tính tổng quát kèm tương tác đôi ($\mathrm{GA}^2\mathrm{M}$) \cite{lou2013accurate} và hiện thực Explainable Boosting Machine (EBM) trong bộ công cụ InterpretML \cite{nori2019interpretml} học riêng từng hàm hình dạng mượt cho mỗi biến và một số cặp tương tác bằng vòng lặp boosting tốc độ học thấp, tạo độ đa dạng hình học cao so với cây quyết định sâu.
+
+\subsection{Học sâu cho dữ liệu bảng}
+Nghiên cứu thực nghiệm của Grinsztajn và cộng sự \cite{grinsztajn2022tree} cho thấy các mô hình cây vẫn vượt trội mạng nơ-ron truyền thẳng chuẩn trên dữ liệu bảng nhờ khả năng chống nhiễu trước các biến không thông tin, giữ được cấu trúc ý nghĩa theo từng cột đặc trưng và học tốt các hàm mục tiêu không trơn; ngược lại, tính bất biến khi xoay hệ tọa độ (\emph{rotational invariance}) của mô hình học sâu dạng MLP chuẩn có thể trở thành bất lợi khi hướng gốc của từng cột mang ý nghĩa phân tách. Để khắc phục, Gorishniy và cộng sự \cite{gorishniy2022embeddings} đề xuất các lớp nhúng số học tuần hoàn (Periodic Linear Embeddings -- PLR) giúp mạng nơ-ron biểu diễn các ngưỡng biến thiên nhanh tương tự cây quyết định. Trên nền tảng đó, RealMLP \cite{holzmuller2024realmlp} chuẩn hóa mạnh bước tiền xử lý (smooth clipping, robust scaling, làm mượt nhãn theo lịch trình $\sqrt{\cos}$) cùng siêu tham số mặc định tối ưu sẵn, đồng thời đã khảo sát cả khả năng kết hợp cùng GBDT nhằm bù đắp nhược điểm cục bộ của từng họ mô hình. Gần đây hơn, TabM \cite{gorishniy2025tabm} khai thác cơ chế tổ hợp hiệu quả tham số kiểu BatchEnsemble ngay trong một mạng MLP duy nhất; trong cài đặt cụ thể của nhánh C68, mô hình TabM còn áp dụng trung bình trọng số ngẫu nhiên (Stochastic Weight Averaging -- SWA) \cite{izmailov2018swa} ở 3 epoch cuối nhằm ổn định dự đoán.
+
+\subsection{Xếp chồng, phối hợp dự đoán và xử lý mất cân bằng}
+Kỹ thuật xếp chồng (stacking) \cite{wolpert1992stacked} sử dụng dự đoán ngoài mẫu (Out-of-Fold -- OOF) của các mô hình nền làm đầu vào cho tầng học thứ hai (meta-learner) để giảm phương sai và độ chệch. Với đầu ra xác suất phục vụ xếp hạng hoặc kết hợp tuyến tính trên log-odds, hiệu chuẩn Platt (logistic calibration) \cite{platt1999probabilistic} giúp đồng bộ thang đo giữa các họ mô hình có độ sắc nét khác nhau. Với các đặc trưng danh định và khóa rời rạc có số lượng giá trị lớn, mã hóa đích làm trơn theo Empirical Bayes (m-estimate smoothing) \cite{micci2001preprocessing} là kỹ thuật chuẩn để tránh quá khớp. Ngoài ra, đối với bài toán mất cân bằng lớp cao, hàm mất mát Focal Loss \cite{lin2017focal} cho phép điều chỉnh trọng số tập trung vào các mẫu khó gần biên quyết định thay vì bị chi phối bởi số lượng áp đảo của mẫu âm dễ.
+
+\subsection{Kiểm định thống kê ROC-AUC và phân kỳ bảng xếp hạng}
+Để so sánh hai mô hình tương quan trên cùng tập đối tượng theo thước đo ROC-AUC \cite{fawcett2006roc}, kiểm định phi tham số DeLong \cite{delong1988comparing} cùng thuật toán nhanh $O(N \log N)$ của Sun và Xu \cite{sun2014fast} ước lượng phương sai hiệu số AUC trên tập dự đoán đã khớp (lưu ý rằng khoảng tin cậy thu được mang tính có điều kiện trên vector điểm cố định, chưa bao gồm bất định do tái huấn luyện hoặc chọn mô hình). Khi sàng lọc nhiều giả thuyết đồng thời trên cùng tập kiểm định, thủ tục Holm step-down \cite{holm1979simple} kiểm soát tỷ lệ sai lầm toàn cục (FWER) với mức độ ít bảo thủ hơn hoặc bằng Bonferroni thô. Về phương diện đánh giá lặp lại, Cawley và Talbot \cite{cawley2010overfitting} chỉ ra thiên lệch lạc quan khi tối ưu chọn mô hình trên cùng tập xác nhận (đòi hỏi kiểm định lồng nhau chặt chẽ), còn Blum và Hardt \cite{blum2015ladder} phân tích rủi ro quá khớp thích nghi lên bảng xếp hạng khi phản hồi điểm số liên tục.
+
+\section{Dữ liệu và tiền xử lý}
+
+\subsection{Hồ sơ dữ liệu và kiểm định tính toàn vẹn}
+Bộ dữ liệu chính thức của Kaggle S6E11 \cite{kaggle2026s6e11} gồm tệp huấn luyện \texttt{train.csv} có $N_{\mathrm{train}} = 699,960$ giao dịch (\texttt{id} từ $0$ đến $699,959$) và tệp kiểm tra \texttt{test.csv} có $N_{\mathrm{test}} = 299,984$ giao dịch (\texttt{id} từ $699,960$ đến $999,943$), khớp 100\% về số lượng và thứ tự với \texttt{sample\_submission.csv}. Không có bất kỳ giá trị khuyết hay giá trị âm nào trong toàn bộ $999,944$ dòng dữ liệu, và không tồn tại hai dòng trùng khớp hoàn toàn cả $24$ cột đầu vào (dù ghi nhận $40,375$ dòng trùng tổ hợp hồ sơ thẻ $5$ cột). Phân bố nhãn dương tính (\texttt{is\_fraud} = 1) có $11,689$ mẫu, tương ứng tỷ lệ $1.6700\%$ (tỷ lệ âm/dương xấp xỉ $58.88 : 1$).
+
+Kiểm định phân phối giữa tập huấn luyện và tập kiểm tra bằng Adversarial Validation 3-fold trên 24 đặc trưng gốc (cấu hình phân loại cụ thể không được ghi chi tiết trong báo cáo EDA lưu trữ) cho $\mathrm{ROC\text{-}AUC} = 0.50160$, không phát hiện dấu hiệu trôi phân phối rõ rệt dưới phép kiểm này. Tương tự, kiểm định $\chi^2$ theo $10$ phân vị của biến \texttt{id} cho giá trị $p = 0.4054$ và tự tương quan bậc 1 đạt $r = -0.00089$; do đó \texttt{id} không cho thấy tín hiệu thứ tự đáng kể và bị loại bỏ hoàn toàn theo thiết kế pipeline cùng mọi đặc trưng trễ (lag/rolling). Cần nhấn mạnh rằng S6E11 là bộ dữ liệu bảng tổng hợp phục vụ benchmark; do đó ROC-AUC cao \cite{fawcett2006roc} không mặc nhiên chứng minh hiệu quả triển khai thực tế khi phân phối trôi theo thời gian, độ chuẩn xác hiệu chuẩn (calibration) hay chi phí cảnh báo sai (false positive) \cite{dalpozzolo2018credit}.
+
+Bảng~\ref{tab:data_summary} tóm tắt hồ sơ $24$ đặc trưng gốc phân theo $4$ nhóm kiểu dữ liệu cùng các bất thường phân phối đáng chú ý phát hiện trong giai đoạn phân tích khám phá (EDA).
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.15}
+\caption{Hồ sơ 24 đặc trưng đầu vào của bộ dữ liệu S6E11 (699,960 dòng train)}
+\label{tab:data_summary}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}lcc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Nhóm biến} & \textbf{Số lượng} & \textbf{AUC / Tỷ suất} & \textbf{Đặc điểm nổi bật} \\
+\midrule
+Thực 2 số lẻ & 4 cột & 0.5039--0.5682 & \texttt{amount\_\allowbreak usd} (skew $+7.00$), \texttt{account\_\allowbreak balance\_\allowbreak usd} (skew $+14.44$, 16.04\% test có tần suất $<15$), \texttt{hours\_\allowbreak since\_\allowbreak last\_\allowbreak txn}, \texttt{distance\_\allowbreak from\_\allowbreak home\_\allowbreak km}. \\
+Thực 1 số lẻ & 2 cột & 0.7108--0.7489 & \texttt{merchant\_\allowbreak risk\_\allowbreak score} ($<13.1$: 12,736 mẫu 0\% fraud; trần 100.0: 12.50\%); \texttt{velocity\_\allowbreak score} (6.93\% bằng 0.0 chỉ 0.039\% fraud). \\
+Số nguyên & 7 cột & 0.4998--0.7081 & \texttt{cvv\_\allowbreak retry\_\allowbreak count} (mức 2: 41.73\%, mức 3: 36.00\% fraud), \texttt{customer\_\allowbreak age} (18..81, dồn trần 81), \texttt{card\_\allowbreak age\_\allowbreak months} ($\ge 25$), \texttt{txn\_\allowbreak count\_\allowbreak last\_\allowbreak 24h}, \texttt{prior\_\allowbreak disputes}, \texttt{day\_\allowbreak of\_\allowbreak week}, \texttt{time\_\allowbreak of\_\allowbreak day\_\allowbreak hour}. \\
+Danh định & 5 cột & -- & \texttt{merchant\_\allowbreak category} (12 mức), \texttt{device\_\allowbreak type} (8), \texttt{card\_\allowbreak type} (5 mạng thẻ), \texttt{auth\_\allowbreak method} (5), \texttt{channel} (5). \\
+Cờ nhị phân & 6 cột & $2.83\times$--$9.88\times$ & \texttt{ip\_\allowbreak country\_\allowbreak mismatch} (16.50\% fraud), \texttt{is\_\allowbreak ai\_\allowbreak generated\_\allowbreak scam\_\allowbreak attempt} (15.22\%), \texttt{billing\_\allowbreak shipping\_\allowbreak mismatch} (12.99\%), \texttt{is\_\allowbreak foreign\_\allowbreak transaction} (12.57\%), \texttt{used\_\allowbreak vpn} (6.55\%), \texttt{is\_\allowbreak new\_\allowbreak merchant} (4.73\%). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Phát hiện EDA định hướng kỹ thuật đặc trưng}
+Phân tích sâu phần dư sau các mô hình tuyến tính và cây cơ sở cho thấy bốn đặc tính cấu trúc quan trọng của dữ liệu S6E11:
+\begin{enumerate}
+\item \emph{Dấu vết lượng tử hóa thập phân}: Các chữ số sau dấu phẩy (\texttt{cents}, \texttt{tenths}, \texttt{hundredths}) và chữ số dẫn đầu (\texttt{lead1}, \texttt{lead2}, \texttt{mod100}, \texttt{mod1000}) mang tín hiệu phân biệt mạnh. Chẳng hạn trên \texttt{amount\_usd}, đuôi \texttt{.49} có tỷ lệ gian lận $2.49\%$ so với $1.46\%$ ở đuôi \texttt{.99}. Đáng chú ý, \texttt{cents\_distance\_from\_home\_km} vẫn giữ tín hiệu phần dư ý nghĩa ($\chi^2 = 162.10$, $p = 6.54 \times 10^{-5}$) sau mô hình Grandmaster gốc vì bản gốc bỏ qua khóa chính xác của khoảng cách.
+\item \emph{Điểm khối biên và mâu thuẫn vật lý}: Biến \texttt{velocity\_score} có $48,499$ giao dịch nằm đúng tại $0.0$ với tỷ lệ gian lận rất thấp ($0.039\%$), khác biệt hoàn toàn với các số nguyên dương $10.0, 20.0$ (tỷ lệ gian lận khoảng $2.5\%$). Ngoài ra, các tổ hợp phi vật lý như giao dịch tại quầy vật lý (\texttt{POS}/\texttt{ATM}) nhưng lại lệch địa chỉ giao hàng (\texttt{billing\_shipping\_mismatch = 1}, $18.07\%$ gian lận) hoặc giao dịch nước ngoài ở khoảng cách dưới $10\text{ km}$ ($13.00\%$ gian lận) là các mỏ tín hiệu tương tác bậc hai quan trọng.
+\item \emph{Chế độ gian lận ẩn cờ ở hai phép đo nội bộ khác nhau}: Trong chẩn đoán OOF của C68, khi lọc nhóm giao dịch sạch theo 8 điều kiện (\texttt{clean\_regime}: tất cả $6$ cờ nhị phân bằng $0$ kèm \texttt{cvv\_retry\_count} $= 0$ và \texttt{prior\_disputes} $= 0$, gồm $433{,}210$ mẫu $= 61.89\%$ tập train với $1{,}562$ ca gian lận $= 0.36\%$), nhóm này chỉ chiếm $13.36\%$ số ca dương tính nhưng đóng góp $47.16\%$ trong tổng số $392.62$ triệu cặp đảo thứ tự Mann--Whitney trên $8.045$ tỷ cặp của C68 (tổn thất trung bình mỗi ca dương tính sạch là $0.17223$ so với $0.02976$ ở nhóm có cờ). Trong một phân tích chẩn đoán khác của $M_{\mathrm{rebuilt}}$ (chỉ đặt điều kiện $6$ cờ nhị phân bằng $0$), tập con này chiếm $33.1\%$ ca dương tính và $67.1\%$ lỗi xếp hạng nội fold của $M_{\mathrm{rebuilt}}$. Do khác bộ lọc (\texttt{mask}), khác mô hình dự đoán và khác công thức tính lỗi, hai tỷ lệ trên phản ánh hiện tượng cùng hướng trong từng nhánh chứ không gộp thành một tỷ lệ lỗi chung của NB37. Nhóm gian lận ẩn cờ chủ yếu phân biệt thông qua độ lệch đồng thời của \texttt{amount\_usd}, \texttt{velocity\_score}, \texttt{merchant\_risk\_score} và \texttt{customer\_age} so với phân bố ngữ cảnh ngành hàng.
+\end{enumerate}
+
+\subsection{Chiến lược chia fold và nguyên tắc kiểm soát rò rỉ dữ liệu}
+Để đảm bảo đánh giá khách quan \cite{cawley2010overfitting}, dự án tách bạch giữa tập huấn luyện chéo kiểm chứng (OOF) và tập huấn luyện lại toàn dữ liệu (full-data refit). Mọi phép biến đổi được khớp riêng trong phần huấn luyện của từng fold ngoài (\texttt{tr\_idx}), gồm cả nhóm biến đổi không dùng nhãn (thống kê z-score theo nhóm, nút phân vị, bộ hồi quy phụ dự đoán biến đặc trưng) lẫn nhóm phụ thuộc nhãn (Target Encoding, offset tuyến tính, hiệu chuẩn Platt và trọng số meta). Toàn bộ kết quả full-refit trên $100\%$ tập huấn luyện ($699,960$ dòng) chỉ phục vụ suy luận trên \texttt{test.csv} và tuyệt đối không được dùng để tự tính lại điểm OOF. Để kiểm tra thực nghiệm tính cô lập nhãn trên nhánh C68, báo cáo kiểm định nội bộ chạy $3$ lần hoán vị ngẫu nhiên nhãn $y$ trên một outer fold qua toàn bộ quy trình đặc trưng lồng nhau, GLM cross-fit và LightGBM phần dư; kết quả thu được ROC-AUC trung bình $0.505662 \pm 0.003330$ ($\max |z| = 1.57 < 1.96$ với sai số chuẩn lý thuyết $\mathrm{SE}_0 = 0.006021$), xác nhận không có dấu hiệu rò rỉ nhãn ở tầng cơ sở.
+
+Tuy nhiên, chúng tôi ghi nhận minh bạch hai giới hạn kiểm định hiện có ở cả hai nhánh C68 và $M_{\mathrm{rebuilt}}$: (1) khi khớp bộ xếp chồng tầng meta trên toàn ma trận OOF cơ sở, các dự đoán cơ sở của hàng huấn luyện meta đến từ mô hình đã thấy nhãn của fold xác nhận meta hiện tại (hệ quả tái sử dụng global base OOF, ký hiệu \texttt{CASE\_1} trong nhật ký kiểm toán); và (2) trong $M_{\mathrm{rebuilt}}$, bước mã hóa đích và offset tuyến tính được tạo trên toàn phần \texttt{tr\_idx} của fold ngoài trước khi tách $10\%$ làm tập dừng sớm cho XGBoost, tạo ra sự phụ thuộc gián tiếp ở mức độ chưa định lượng giữa số vòng dừng nội bộ và thống kê đích (trong khi nhãn của tập xác nhận ngoài \texttt{va\_idx} không tham gia trực tiếp vào quá trình khớp mô hình cơ sở).
+
+\section{Phương pháp}
+
+\begin{figure*}[!t]
+\centering
+\input{figures/fig_pipeline.tex}
+\caption{Kiến trúc tổng thể của hệ thống NB37 (\texttt{submission\_c68\_50\_m50.csv}), phối hợp trên không gian logit giữa nhánh tám trụ cột C68 (trái) và nhánh bốn trụ cột ML/DL tái huấn luyện $M_{\mathrm{rebuilt}}$ (phải). Trong nhánh B, \texttt{F01e} chỉ cấp offset cho \texttt{F02e}; OOF $0.951774$ thuộc riêng tầng legacy metaCV của $M_{\mathrm{rebuilt}}$.}
+\label{fig:pipeline}
+\end{figure*}
+
+Hình~\ref{fig:pipeline} minh họa tổng quan kiến trúc hai nhánh đa dạng của thí nghiệm trọng tâm NB37. Thiết kế này khai thác tín hiệu bổ trợ từ ba lớp khác biệt về cấu hình: (i) tập đặc trưng và bộ mã hóa khác nhau, (ii) chiến lược chia fold khác nhau (5-fold \texttt{seed=42} so với 10-fold \texttt{seed=2026}), và (iii) tập hợp họ thuật toán cùng tầng tổng hợp meta khác nhau.
+
+\subsection{Nhánh A: Hệ tổ hợp tám trụ cột C68}
+Nhánh C68 sử dụng chia tập phân tầng 5-fold (\texttt{seed=42}, hai encoder seed 42 và 137 điều khiển đồng thời cấu hình hình học nhỏ và lớn của cây). Trên mỗi tập \texttt{tr\_idx}, bộ trích xuất tạo năm khối đặc trưng hoàn toàn quy nạp:
+\begin{itemize}
+\item \emph{Chữ ký vị trí cơ số 10 và tương tác nhóm sạch}: tách \texttt{frac}, \texttt{d1}, \texttt{d2}, \texttt{imod10/100/1000}, tiền tố \texttt{slead1/2/3}, cờ \texttt{clean\_regime} và tích tương tác với vận tốc, rủi ro, log số tiền, cùng mã hóa chu kỳ $\sin/\cos$ theo giờ và thứ.
+\item \emph{Phần dư bất ngờ hành vi tự giám sát (Behavioral Surprise)}: huấn luyện $5$ mô hình Ridge ($\alpha = 100$) dự đoán \texttt{velocity\_\allowbreak score}, \texttt{merchant\_\allowbreak risk\_\allowbreak score}, và phép biến đổi $\log(1+x)$ của ba biến \texttt{amount\_\allowbreak usd}, \texttt{hours\_\allowbreak since\_\allowbreak last\_\allowbreak txn}, \texttt{account\_\allowbreak balance\_\allowbreak usd} từ các biến còn lại, rồi lấy phần dư $x_k - \hat{x}_k$.
+\item \emph{Z-score điều kiện theo nhóm}: $15$ đặc trưng chuẩn hóa z-score có làm trơn tiên nghiệm ($w_0 = 20$) trên 3 phân nhóm \texttt{merchant\_category}, \texttt{channel|auth\_method} và \texttt{txn\_band}.
+\item \emph{Đặc trưng cửa sổ nguyên tử (Atomic Window)}: tỷ lệ mật độ khối điểm tại $\pm 2$ và $\pm 10$ ticks (không dùng nhãn) cùng tỷ lệ gian lận trong cửa sổ bỏ tâm $[x-5, x+5] \setminus \{x\}$ tính bằng tìm kiếm nhị phân theo khối 5-fold nội bộ.
+\item \emph{Động cơ Empirical Bayes trừ khối chính xác (\texttt{SufficientStatTEEngine})}: dùng mảng đếm số nguyên \texttt{int32} tính chính xác thống kê leave-one-block-out và leave-two-blocks-out trên cả hai cấu hình $5$-block ($80\%$) và $8$-block ($87.5\%$), có nhân tỷ lệ làm trơn theo cỡ mẫu $n_{\mathrm{src}} / 448{,}000$, lùi phân cấp (hierarchical và Markov backoff) cho giá trị chưa gặp, gộp chéo trường cho \texttt{cents}/\texttt{imod100}, và $26$ khóa cặp rời rạc 2 chiều.
+\end{itemize}
+
+Từ các đặc trưng trên, C68 huấn luyện tám trụ cột thuộc năm họ mô hình: hai mô hình tuyến tính FP64 giải bằng thuật toán Newton--Cholesky trên GPU (\texttt{enh\_\allowbreak dense\_\allowbreak glm} với $C = 0.0035$ trên $5$-block TE và Dual Splines; \texttt{glm\_\allowbreak 8block\_\allowbreak c004} với $C = 0.0040$ trên $8$-block TE); ba mô hình cây phần dư sử dụng biên nền chéo của \texttt{enh\_\allowbreak dense\_\allowbreak glm} (\texttt{enh\_\allowbreak prunedte\_\allowbreak res\_\allowbreak cb} depth $4/5$, \texttt{enh\_\allowbreak prunedte\_\allowbreak res\_\allowbreak lgb} $4/6$ lá, và \texttt{cal\_\allowbreak zerote\_\allowbreak res\_\allowbreak xgb} $6$ lá không dùng TE với biên nền đã hiệu chuẩn Platt); hai mô hình cây độc lập không offset (\texttt{stand\_\allowbreak lgb\_\allowbreak ms} và \texttt{stand\_\allowbreak cb\_\allowbreak ms}); và mạng nơ-ron phần dư 16 đầu kiểu BatchEnsemble \texttt{ZeroInitResTabM16} dùng nhúng tuần hoàn $\sin/\cos$, lớp chuẩn hóa LayerNorm-SiLU và trung bình trọng số 3 epoch cuối (SWA). Về mặt kỹ thuật triển khai trên XGBoost $3.4.1$, báo cáo kiểm định phát hiện việc dùng \texttt{QuantileDMatrix} kèm \texttt{base\_margin} nhưng không chỉ định \texttt{base\_score=0.5} gây lệch hằng số $+0.38$ logit ở Fold $1$ và làm tụt $-439\text{ ppm}$ OOF ROC-AUC; lỗi này được loại bỏ hoàn toàn khi chuyển sang \texttt{xgb.DMatrix} và gán tường minh \texttt{base\_score=0.5}.
+
+Tại tầng tổng hợp của C68, mỗi trụ cột $m$ trước tiên được hiệu chuẩn Platt nội fold ($z_m^{\mathrm{cal}} = a_m z_m + b_m$, $C=10$). Gọi $z_0^{\mathrm{cal}}$ là log-odds đã hiệu chuẩn của trụ cột neo \texttt{enh\_\allowbreak dense\_\allowbreak glm}, bộ xếp chồng phần dư định tâm (Centered Residual Stacker) tìm tham số $\theta = (\theta_0, \beta_1, \dots, \beta_7)$ cực tiểu hóa mất mát nhị phân có điều chuẩn $\ell_2$ quanh phân bố tiên nghiệm $\theta_{\mathrm{prior}} = (1, 0, \dots, 0)$:
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{\mathrm{C68}}(\theta) &= \sum_{i \in \mathrm{tr}} \ell_{\mathrm{BCE}}(y_i, \hat{z}_i) + \frac{\lambda}{2} \|\theta - \theta_{\mathrm{prior}}\|_2^2, \\
+\hat{z}_i &= \underbrace{\Big(\theta_0 - \sum_{m=1}^{7} \beta_m\Big)}_{\alpha_0} z_{0,i}^{\mathrm{cal}} + \sum_{m=1}^{7} \beta_m z_{m,i}^{\mathrm{cal}},
+\end{aligned}
+\label{eq:c68_stack}
+\end{equation}
+với ràng buộc $\theta_0 \in [0.5, 1.5]$, $\beta_m \in [0, 1]$, và tham số $\lambda \in \{15, 30, 50\}$ được chọn qua $4$ inner folds (cả $5$ fold ngoài đều chọn $\lambda = 15$). Khai triển đại số $\alpha_0 = \theta_0 - \sum_{m=1}^{7} \beta_m$ giải thích trực tiếp vì sao hệ số rút gọn của trụ cột neo \texttt{enh\_\allowbreak dense\_\allowbreak glm} trong Bảng~\ref{tab:pillars} mang giá trị âm $\alpha_0 = -1.00634$: do tổng sáu nhánh dương đạt $\sum_{m=1}^{7}\beta_m = 2.00594 > \theta_0 = 0.99960$, hệ số $\alpha_0$ âm đóng vai trò khử thành phần nền tuyến tính bị cộng trùng nhiều lần giữa các nhánh phần dư chứ không phải gán trọng số nghịch đảo. Khi suy luận trên \texttt{test.csv}, từng trụ cột được trộn theo tỷ lệ $70\%$ mô hình refit $100\%$ dữ liệu ($1.25\times$ số vòng) và $30\%$ trung bình $5$ fold trên không gian logit trước khi đưa vào công thức~\eqref{eq:c68_stack}.
+
+\subsection{Nhánh B: Hệ tổ hợp bốn trụ cột ML/DL tái huấn luyện $M_{\mathrm{rebuilt}}$}
+Trong NB37, mã nguồn của thành viên nhóm được nhúng nguyên vẹn $14$ ô mã Python thực thi trên cấu hình 10-fold phân tầng (\texttt{seed=2026}), ba encoder seed $(11, 42, 137)$ cho GLM và XGBoost. Nhánh này tạo $102$ khóa số nguyên chỉ khớp từ tập huấn luyện ($24$ biến gốc, hơn $50$ khóa chữ số/độ chính xác đọc cả phần thập phân dạng chuỗi từ CSV, và $14$ cặp tương tác đã sàng lọc deviance), kết hợp với $5$-fold permutation M-estimate TE ($m = 20$ cho biến đơn, $m = 50$ cho cặp) và \texttt{gen\_encode} gộp chéo trường ($m_{\mathrm{pool}} = 50 \to m_{\mathrm{field}} = 2000$). Đặc biệt, tần suất quy nạp $\log(1 + \mathrm{KCNT})$ được lọc bỏ các khóa có dưới $8$ giá trị duy nhất khi đưa vào GLM nhằm loại trừ cộng tuyến với không gian one-hot/nhị phân (giảm chỉ số điều kiện ma trận Hessian từ $\kappa \approx 9.8 \times 10^{15}$ xuống mức ổn định cho hội tụ \texttt{newton-cholesky}). Bên cạnh đó, hai bộ hồi quy phụ \texttt{LGBMRegressor} 5-fold nội bộ dự đoán \texttt{velocity\_score} và $\log(1+\text{amount\_usd})$ cùng phần dư, kết hợp $6$ z-score độ lệch nhóm tạo nên $10$ đặc trưng phụ trợ (\texttt{AUX}).
+
+Từ nền tảng đặc trưng đó, $M_{\mathrm{rebuilt}}$ huấn luyện một mô hình tuyến tính phụ trợ \texttt{F01e\_GLM\_EncBag3} ($C = 0.05$, B-spline bậc 3 với 10 nút quantile và các nút gấp khúc hinge nội vùng ở phân vị $0.25, 0.50, 0.75$) để cấp \texttt{base\_margin} 3-fold nội bộ cho cây phần dư đầu tiên, và tạo bốn trụ cột cuối \texttt{CORE4}:
+\begin{enumerate}
+\item \texttt{F02e\_\allowbreak OffXGB\_\allowbreak EncBag3\_\allowbreak CUDA}: XGBoost phần dư tăng trưởng theo lá (\texttt{lossguide}, \texttt{max\_\allowbreak leaves=4}, \texttt{lr=0.025}, $\lambda_2 = 2.0$, trung bình $348.2$ vòng) sử dụng offset từ \texttt{F01e}.
+\item \texttt{F03a\_\allowbreak LiamXGB\_\allowbreak D2\_\allowbreak CUDA}: XGBoost độc lập không offset (\texttt{max\_\allowbreak depth=2}, \texttt{lr=0.03}, $\lambda_2 = 5.0$, trung bình $2430.3$ vòng) trên $254$ đặc trưng gồm raw, TE, \texttt{KCNT} và $10$ cột \texttt{AUX}.
+\item \texttt{F04c\_\allowbreak RealMLP\_\allowbreak YekenotV2\_\allowbreak GPU}: Mạng \texttt{RealMLP} (\texttt{TD\_\allowbreak Classifier}) kiến trúc $[512, 256, 128]$ kích hoạt SiLU, nhúng tuần hoàn PLR, đặc trưng phân loại lấy phần nguyên dưới (\texttt{floor catnum}), phân giỏ quantile ($7, 500, 1000$ bins), làm mượt nhãn $\sqrt{\cos}$ ($\epsilon = 0.01$), khóa cứng $3$ epochs và $n_{\mathrm{ens}} = 16$ thành phần để tránh rò rỉ nhãn dừng sớm.
+\item \texttt{F03b\_\allowbreak ZeroTE\_\allowbreak EBM\_\allowbreak 1024}: Mô hình cộng tính tổng quát \texttt{ExplainableBoostingClassifier} ($1{,}024$ bins, $30$ cặp tương tác, $4$ outer bags, \texttt{max\_\allowbreak leaves=3}) hoàn toàn không dùng mã hóa đích để phá vỡ cộng tuyến với GBDT.
+\end{enumerate}
+
+Ở tầng meta, $M_{\mathrm{rebuilt}}$ kết hợp hai bộ tổng hợp khác bản chất. Nhánh thứ nhất là phân rã phần dư không âm (\texttt{ResDecomp\_\allowbreak NonNeg}) định nghĩa theo (\ref{eq:m_resdecomp}), neo quanh $b_i = z_{\mathrm{F02e}, i}$ và giải bằng L-BFGS-B với điều chuẩn $\ell_2 = 10^{-4}$, $w_j \in [0, 2.5]$:
+\begin{equation}
+z_{\mathrm{RD}, i} = z_{\mathrm{F02e}, i} + \sum_{j \in \mathcal{C}_4 \setminus \{\mathrm{F02e}\}} w_j \big(z_{j,i} - z_{\mathrm{F02e}, i}\big),
+\label{eq:m_resdecomp}
+\end{equation}
+trong đó lưu ý trọng số hiệu dụng của neo \texttt{F02e} bằng $1 - \sum_{j \ne \mathrm{F02e}} w_j \approx 0.481806$ (dù hệ số in ra của hiệu $z_{\mathrm{F02e}} - b = 0$ bằng $0$). Nhánh thứ hai là hồi quy logistic trên hạng phân vị ECDF quy nạp (\texttt{Inductive ECDF rlogit}), biến đổi xác suất đầu ra $p_{j,q}$ của mỗi trụ cột dựa hoàn toàn trên phân phối thực nghiệm của tập \texttt{tr\_i} gồm $n$ mẫu qua (\ref{eq:ecdf_rlogit}):
+\begin{equation}
+\begin{aligned}
+r_{j,q} &= \tfrac{1}{2}\big(\mathrm{left}_j(p_{j,q}) + \mathrm{right}_j(p_{j,q})\big), \\
+u_{j,q} &= \operatorname{clip}\!\left(\frac{r_{j,q} + 0.5}{n + 1.0},\, 10^{-6},\, 1 - 10^{-6}\right),
+\end{aligned}
+\label{eq:ecdf_rlogit}
+\end{equation}
+rồi đưa các giá trị $\operatorname{logit}(u_{j,q})$ vào \texttt{LogisticRegression(C=0.01)}. Sau đó, dự đoán cuối của $M_{\mathrm{rebuilt}}$ trải qua hai bước phối $50/50$ nối tiếp trên không gian logit theo (\ref{eq:m_blend}):
+\begin{equation}
+\begin{aligned}
+z_{\mathrm{meta}} &= 0.5\,z_{\mathrm{RD}} + 0.5\,z_{\mathrm{rlogit}}, \\
+z_{M} &= 0.5\,z_{M,\mathrm{CV10}} + 0.5\,z_{M,\mathrm{Refit}(1.11\times)},
+\end{aligned}
+\label{eq:m_blend}
+\end{equation}
+trong đó nhánh full-refit huấn luyện lại trên $100\%$ tập train với số vòng XGBoost nhân hệ số $10/9 \approx 1.111\times$.
+
+\subsection{Phối hợp ngoài cùng trên không gian logit}
+Sau khi thu được hai vector xác suất $p_{\mathrm{C68}}$ và $p_{M}$ trên cùng tập \texttt{test.csv} ($299,984$ ID đã kiểm tra thứ tự và khóa băm), NB37 áp dụng phép phối tuyến tính trên log-odds với ngưỡng cắt ổn định số $\varepsilon = 10^{-12}$:
+\begin{equation}
+\begin{aligned}
+\tilde{p}_{k} &= \operatorname{clip}(p_{k}, \varepsilon, 1-\varepsilon), \quad k \in \{\mathrm{C68}, M\}, \\
+p_{\mathrm{blend}}(w) &= \sigma\!\big(w\,\operatorname{logit}(\tilde{p}_{\mathrm{C68}}) + (1 - w)\,\operatorname{logit}(\tilde{p}_{M})\big),
+\end{aligned}
+\label{eq:outer_blend}
+\end{equation}
+với hai tỷ lệ khóa trước là $w = 0.75$ (\texttt{submission\_\allowbreak c68\_\allowbreak 75\_\allowbreak m25.csv}) và $w = 0.50$ (\texttt{submission\_\allowbreak c68\_\allowbreak 50\_\allowbreak m50.csv}), trong khi tệp \texttt{submission.csv} mặc định trong thư mục xuất của NB37 vẫn giữ nguyên đầu ra C68. Với $\mathrm{odds}(p) = p/(1-p)$ (phân biệt với \emph{odds ratio} hay \emph{likelihood ratio}), phương trình~\eqref{eq:outer_blend} khi $w = 0.50$ tương ứng về mặt đại số với trung bình nhân $\mathrm{odds}_{\mathrm{blend}} = \sqrt{\mathrm{odds}_{\mathrm{C68}} \cdot \mathrm{odds}_{M}}$ và không đòi hỏi hai hệ phải độc lập thống kê. Cần phân biệt rõ ba tỷ lệ $50/50$ ở các tầng khác nhau trong cùng pipeline: (1) giữa hai bộ meta nội bộ của $M$, (2) giữa \texttt{CV10} và \texttt{Full-Refit} trong $M$, và (3) giữa hai đầu ra cuối $\mathrm{C68}$ và $M_{\mathrm{rebuilt}}$ ở phương trình~\eqref{eq:outer_blend} (khác với tỷ lệ nội bộ $70/30$ của C68). Tỷ lệ $w \in \{0.75, 0.50\}$ được khóa trước thay vì dò lưới để giảm rủi ro điều chỉnh quá mức lên tập kiểm tra công khai.
+
+\section{Thực nghiệm}
+
+\subsection{Thiết lập thực nghiệm, quy ước đơn vị và giao thức kiểm toán}
+Trong toàn bài báo, các chênh lệch tuyệt đối $\Delta\mathrm{ROC\text{-}AUC}$ được báo cáo thống nhất theo hai đơn vị: $1\text{ ppm} = 10^{-6}$ AUC và $1\text{ bp} = 10^{-4}\text{ AUC} = 100\text{ ppm}$ (không phải tỷ lệ phần trăm tương đối).
+
+Thí nghiệm NB37 được thực thi trên Kaggle với GPU NVIDIA Tesla T4 ($4$ luồng CPU, Python $3.13.16$, CUDA $13.0$, PyTorch $2.11.0\text{+cu130}$, XGBoost $3.4.1$, LightGBM $4.6.0$, scikit-learn $1.6.1$, \texttt{pytabkit} $1.8.0$, \texttt{interpret} $0.7.8$). Thời gian $13{,}784.854\text{ s}$ ($3\text{ giờ } 49\text{ phút } 45\text{ giây}$, $51$ đơn vị chính, $81$ tệp bộ đệm) là chi phí tái huấn luyện riêng nhánh $M_{\mathrm{rebuilt}}$; đầu vào C68 được nạp từ CSV tính sẵn trước đó trên GPU RTX 4060 Laptop trong $6{,}433.76\text{ s}$ ($5{,}062.24\text{ s}$ CV và $1{,}154.78\text{ s}$ refit).
+
+Toàn bộ tệp CSV đầu ra của NB37 cùng các thí nghiệm bổ trợ (NB35, NB39--NB44) trải qua kiểm toán tự động không huấn luyện lại mô hình: kiểm tra mã băm SHA-256 của dữ liệu gốc, tính duy nhất và thứ tự $299{,}984$ ID, tính lại ROC-AUC bằng công thức Mann--Whitney xử lý đồng hạng (khi có nhãn train/holdout), và xác minh đẳng thức trung bình nhân $\mathrm{odds}$ cho phương trình~\eqref{eq:outer_blend} (sai số tối đa $4.44 \times 10^{-16}$ cho $75/25$ và $3.33 \times 10^{-16}$ cho $50/50$). Phép kiểm toán này xác nhận danh tính byte, schema và công thức ghép, nhưng không tự tính lại điểm Leaderboard khi thiếu nhãn tập \texttt{test.csv}. Với mọi thí nghiệm sàng lọc sau NB37, các ngưỡng chấp nhận (gate) về hiệu số AUC gộp, hiệu số trung bình theo fold, số fold thắng và ngưỡng fold xấu nhất đều được khóa trước khi chạy.
+
+\subsection{Lịch sử tiến hóa các nhánh trong dự án}
+Quá trình phát triển của dự án S6E11 đi qua bốn giai đoạn lớn: (i) chuỗi nền tảng V3--V7 xây dựng nền Grandmaster 10-fold (\texttt{GM7}) và các mốc cố định; (ii) chuỗi hậu-xếp chồng trên \texttt{GM7} (NB10--NB15) sử dụng cấu trúc $85\%$ Offset-XGB + $10\%$ LGB 4 lá + $5\%$ SplineDesign cùng full-refit; (iii) nhánh 6 thành phần Layer-2 kết hợp làm trơn ngữ cảnh cục bộ (GLM Champion, gói Final95237 và NB19--NB28); và (iv) nhánh đa họ ML/DL hướng tới Private LB (Ultimate C61, C68, M62, NB37 và chuỗi kiểm chứng NB38--NB44). Bảng~\ref{tab:evolution} tóm tắt các cột mốc tiêu biểu, tách riêng phạm vi OOF của $M_{\mathrm{rebuilt}}$ với hai dòng phối hợp ngoài cùng của NB37.
+
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.12}
+\caption{Lịch sử tiến hóa các cột mốc chính trong dự án Kaggle S6E11}
+\label{tab:evolution}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X c c c >{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+\textbf{Phiên bản / NB} & \textbf{Ý tưởng \& cấu trúc chính} & \textbf{Giao thức CV} & \textbf{OOF AUC} & \textbf{Public LB} & \textbf{Private LB / Trạng thái} \\
+\midrule
+V3 Baseline & 10 mô hình (GLM/LGB/XGB/CAT), Platt + logit & 5-fold s42 & 0.951077 & 0.95092 & Priv 0.94830 (API 58486891) \\
+V5.1 Full Refit & Refit 10 mô hình V3 trên 100\% train ($1.10\times$) & Full refit & -- & 0.95123 & Priv 0.94843 (API; 20\% Mốc B) \\
+Mốc A (GM gốc) & 7 mô hình (4 họ) + \texttt{ResDecomp\_NonNeg} & 10-fold s2026 & 0.951267 & 0.95154 & Priv 0.94780 (API; V7.2: 0.951279) \\
+Mốc B (NB00) & $\sigma(0.8\,\mathrm{logit}(A) + 0.2\,\mathrm{logit}(\mathrm{V5.1}))$ & Blend test & -- & 0.95162 & Priv 0.94807 (API 58780052) \\
+\midrule
+NB10 (PreprocV2) & Đổi tiền xử lý trực tiếp vào lõi 7 mô hình GM & 10-fold + Refit & -- & 0.95156 & Loại ($<$ Mốc B, bẫy offset) \\
+NB11-D (85/10/5) & Post-Stack GM7: 85\% OffXGB + 10\% LGB + 5\% Spline & 10-fold (CASE\_1) & 0.951289 & 0.95195 & Giữ làm mốc nhánh Post-Stack \\
+NB12 (MultiSeed3) & 3 seeds trên NB11-D (loại RD/depth=2/OptMeta) & 10-fold (CASE\_1) & 0.951287 & 0.95195 & Giữ mỏ neo 3-seed; loại RD (0.95187) \\
+NB13-03b & Thêm 13 cột không giám sát \texttt{FEv2\_Unsup} + Cat5 & 10-fold (CASE\_1) & 0.951459 & 0.95200 & Vượt 0.95200 (+50 ppm); loại \texttt{Hier6} ($p=0.993$) \\
+NB14 (OffCAT/Focal) & Thêm CatBoost Ordered TS \& FocalLGB ở tầng 2 & 10-fold (CASE\_1) & 0.951386 & 0.95183 & Loại (FocalLGB đạt 0.95192) \\
+\midrule
+GLM Champion L2 & 6 nhánh (24/24/14/20/2/16) & Outer3 s2027 & 0.950753 & 0.95219 & Priv 0.94828 (API 59043395) \\
+Final95237 Exp. & AtomicSupport V2 + TripleSmooth (L2=160) & Outer3 s2027 & 0.950871 & 0.95237 & Priv 0.94829 (API 59132777) \\
+NB24 LocalRisk & 4 đặc trưng LocalTargetRisk + 20 basis smoother & Outer3 s2027 & 0.950898 & \textbf{0.95239} & \textbf{Priv 0.94828} (hạng \#929/3,768) \\
+\midrule
+Ultimate C61 & 4 trụ cột thuần ML, 70\% refit + 30\% fold avg & 5-fold s42 & 0.951172 & 0.95158 & Private 0.94861 \\
+NB35 (100/0 Refit) & Đổi 70/30 sang 100\% full refit trên C61 & 5-fold + Refit & 0.951161 & 0.95167 & Private 0.94858 ($-30\text{ ppm}$ vs 70/30) \\
+C68 (Cải tiến) & 8 trụ cột ML/DL + GPU Newton-Cholesky & 5-fold s42 & 0.951198 & 0.95163 & Private 0.94868 (đầu vào NB37) \\
+M62 (Gốc cũ) & 4 trụ cột CORE4 + F01e offset (mất CSV cũ) & 10-fold s2026 & 0.951767 & 0.95157 & Private 0.94862 \\
+$M_{\mathrm{rebuilt}}$ (NB37) & Tái tạo nhánh M trên Kaggle T4 (50\% RD + 50\% rlogit) & 10-fold s2026 & 0.951774* & 0.95158*** & Priv 0.94862*** (API 59532145) \\
+NB37 (75/25) & Logit blend 75\% C68 + 25\% $M_{\mathrm{rebuilt}}$ & Chưa có whole OOF & -- & Chưa báo & Private 0.94880 ($+120\text{ ppm}$ vs C68) \\
+\textbf{NB37 (50/50)} & \textbf{Logit blend 50\% C68 + 50\% $M_{\mathrm{rebuilt}}$} & \textbf{Chưa có whole OOF} & -- & \textbf{0.95178*** / 0.95240**} & \textbf{0.94882 (08/12) / 0.94893**} \\
+\bottomrule
+\end{tabularx}
+\par\vspace{0.3em}
+\raggedright\scriptsize *OOF $0.95177367$ ($0.951774$) thuộc riêng tầng legacy metaCV của $M_{\mathrm{rebuilt}}$; cả hai dòng blend NB37 đều chưa có whole-pipeline outer OOF. **Điểm $0.94893$ Private ($+250\text{ ppm}$ so với C68) và $0.95240$ Public là kết quả cập nhật mới nhất được chủ dự án xác nhận ngày 11/12/2026 (chưa gán kèm tệp CSV/SHA mới); mốc 08/12 đối chứng SHA \texttt{fe29192b...} ghi nhận Private $0.94882$ ($+140\text{ ppm}$ so với C68). ***Điểm Private của V3/V5.1/A/B/L2/TripleSmooth và điểm Public/Private cụm 08/12 ($0.95178$ cho $50/50$, ref API \texttt{59530682}; $0.95158 / 0.94862$ cho \texttt{mldl\_rebuilt}, ref API \texttt{59532145}) trích từ nhật ký Kaggle API tài khoản \texttt{INT3405E\_4\_Group05}. Ghi chú tham khảo ngoài: notebook \texttt{Stacking Recovery} tự báo OOF $0.952753$ / Public $0.95309$ / Private $0.94985$ nhưng dùng 348 nguồn công khai cùng 20 lần nộp trễ và thiếu tệp kiểm chứng trong repo.
+\end{table*}
+
+\subsection{Kết quả từng thành phần và độ đa dạng trong Champion NB37}
+Bảng~\ref{tab:pillars} trình bày chi tiết hiệu năng ngoài mẫu của từng mô hình thành phần trong hai nhánh cấu thành NB37. Ở nhánh C68, trụ cột đơn lẻ mạnh nhất là \texttt{enh\_prunedte\_res\_lgb} (OOF AUC $0.951067$), vượt nhẹ các mô hình GLM ($0.950800$--$0.950806$), trong khi hệ thống meta-stacker nâng AUC gộp lên $0.951198$ (trung bình fold $0.951297$, LogLoss $0.043990$). Đáng chú ý, \texttt{enh\_res\_tabm16} đạt $0.950721$ khi đứng riêng nhưng nhận trọng số production làm tròn bằng $0.00000$ trong mô hình phần dư sau khi đã có $7$ trụ cột tuyến tính và cây.
+
+Ngược lại, trong nhánh $M_{\mathrm{rebuilt}}$, cả bốn trụ cột \texttt{CORE4} đều nhận trọng số dương rõ rệt ở cả hai bộ meta. Dù \texttt{F03b\_ZeroTE\_EBM\_1024} ($0.949451$) và \texttt{F04c\_RealMLP\_YekenotV2} ($0.950597$) có AUC đơn lẻ thấp hơn hai mô hình XGBoost ($0.951340$ và $0.951131$), việc kết hợp cả bốn trụ cột đưa meta \texttt{ResDecomp\_NonNeg} lên $0.951767$, meta \texttt{Inductive ECDF rlogit} lên $0.951769$, và bản phối $50/50$ giữa hai meta đạt $0.951774$ (chính xác $0.95177367$, trung bình $10$ fold $0.95178598$, LogLoss $0.043800$, Brier $0.010633$).
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.12}
+\caption{Hiệu năng OOF, chỉ số LOFO/LOPO và trọng số của các trụ cột trong C68 (5-fold) và $M_{\mathrm{rebuilt}}$ (10-fold)}
+\label{tab:pillars}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Thành phần} & \textbf{OOF AUC} & \textbf{LogLoss} & \textbf{LOFO/LOPO} & \textbf{Hệ số meta*} \\
+\midrule
+\multicolumn{5}{l}{\textit{Nhánh A -- C68 (5-fold SKF42, N = 699,960)}} \\
+\texttt{enh\_dense\_glm} & 0.950800 & 0.044192 & (Neo) & $-$1.00634 \\
+\texttt{glm\_8block\_c004} & 0.950806 & 0.044187 & +1 ppm & +0.24680 \\
+\texttt{enh\_prunedte\_res\_cb} & 0.950948 & 0.044103 & +54 ppm & +0.63412 \\
+\texttt{enh\_prunedte\_res\_lgb} & \textbf{0.951067} & \textbf{0.044071} & +29 ppm & +0.53216 \\
+\texttt{cal\_zerote\_res\_xgb} & 0.950889 & 0.044134 & $-$14 ppm & +0.20176 \\
+\texttt{stand\_lgb\_ms} & 0.950637 & 0.044227 & \textbf{+121 ppm} & +0.28693 \\
+\texttt{stand\_cb\_ms} & 0.949367 & 0.044426 & $-$5 ppm & +0.10417 \\
+\texttt{enh\_res\_tabm16} & 0.950721 & 0.044294 & 0 ppm & 0.00000 \\
+\textbf{C68 Nested Stack} & \textbf{0.951198} & \textbf{0.043990} & 4/5 folds & $\lambda=15$ \\
+\midrule
+\multicolumn{5}{l}{\textit{Nhánh B -- $M_{\mathrm{rebuilt}}$ (10-fold SKF2026, N = 699,960)}} \\
+\texttt{F01e\_GLM\_EncBag3}** & 0.951297 & 0.043977 & (Offset) & -- \\
+\texttt{F02e\_OffXGB\_EncBag3} & \textbf{0.951340} & \textbf{0.043937} & \textbf{+195 ppm} & 0.48181*** \\
+\texttt{F03a\_LiamXGB\_D2} & 0.951131 & 0.044007 & +126 ppm & 0.29250 \\
+\texttt{F04c\_RealMLP\_TD} & 0.950597 & 0.044240 & +47 ppm & 0.11785 \\
+\texttt{F03b\_ZeroTE\_EBM} & 0.949451 & 0.044562 & +23 ppm & 0.10785 \\
+\textbf{$M_{\mathrm{rebuilt}}$ Meta 50/50} & \textbf{0.951774} & \textbf{0.043800} & -- & 50/50 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.25em}
+\raggedright\scriptsize *Ở C68 là hệ số tuyến tính khai triển trên logit đã hiệu chuẩn Platt; ở $M_{\mathrm{rebuilt}}$ là hệ số thuộc riêng nhánh \texttt{ResDecomp\_NonNeg} (không phải trọng số toàn cục của toàn champion NB37). **\texttt{F01e} chỉ dùng làm \texttt{base\_margin} cho \texttt{F02e}, không nằm trong CORE4. ***Trọng số hiệu dụng của \texttt{F02e} trong \texttt{ResDecomp\_NonNeg} tính bằng $1 - \sum_{j \ne \mathrm{F02e}} w_j$.
+\end{table}
+
+Hình~\ref{fig:fold_auc} minh họa biến thiên ROC-AUC trên từng fold trong $10$ fold của $M_{\mathrm{rebuilt}}$: tập hợp \texttt{Meta 50/50} vượt đồng thời toàn bộ $5$ mô hình thành phần ở $8/10$ fold (và thắng $9/10$ fold so với từng trụ cột mạnh nhất là \texttt{F02e} hay \texttt{F03a}, chỉ kém nhẹ \texttt{F03a} ở fold $6$ và \texttt{F02e} ở fold $9$), trong đó đạt $0.947057$ ở fold khó nhất (fold $7$) và $0.955399$ ở fold cao nhất (fold $4$). Lý do thực nghiệm của mức tăng $+434\text{ ppm}$ ($+0.000434$ AUC) so với trụ cột đơn lẻ tốt nhất \texttt{F02e} gắn liền với mức độ đa dạng xếp hạng trong ma trận tương quan Spearman $699,960$ dòng tại Hình~\ref{fig:oof_corr}. Trong khi \texttt{F01e} và \texttt{F02e} tương quan rất cao ($0.9994$), thì cây độc lập \texttt{F03a} giảm tương quan với \texttt{F02e} xuống $0.9869$, mạng nơ-ron \texttt{RealMLP} giảm còn $0.9814$, và mô hình cộng tính không mã hóa đích \texttt{ZeroTE-EBM} tạo khác biệt thứ hạng lớn nhất ($0.9691$ so với \texttt{F02e} và $0.9651$ so với \texttt{F03a}) --- điều này gợi ý tiềm năng bổ trợ để thử phối hợp, chứ bản thân tương quan dự đoán không chứng minh sai số độc lập.
+
+\begin{figure}[!t]
+\centering
+\input{figures/fig_fold_auc.tex}
+\caption{So sánh ROC-AUC qua 10 outer folds của các thành phần và tầng Meta 50/50 trong nhánh $M_{\mathrm{rebuilt}}$ trên 699,960 dòng OOF.}
+\label{fig:fold_auc}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\input{figures/fig_oof_corr.tex}
+\caption{Ma trận tương quan hạng Spearman 5$\times$5 trên dự đoán OOF (699,960 dòng) giữa 5 mô hình trong nhánh $M_{\mathrm{rebuilt}}$.}
+\label{fig:oof_corr}
+\end{figure}
+
+\subsection{Nghiên cứu cắt bỏ và các thử nghiệm đơn yếu tố}
+Chúng tôi phân tích tác động cắt bỏ theo ba lớp bằng chứng trong kho lưu trữ, được tổng hợp trực quan ở Hình~\ref{fig:ablation_contrib} và chi tiết tại Bảng~\ref{tab:ablations}:
+
+\begin{enumerate}
+\item \emph{Cắt bỏ từng trụ cột nội bộ (LOFO / LOPO)}: Trong C68 (Hình~\ref{fig:ablation_contrib}a), loại bỏ cây độc lập \texttt{stand\_\allowbreak lgb\_\allowbreak ms} gây sụt giảm mạnh nhất ($-121\text{ ppm}$, thắng $4/5$ folds), lớn gấp đôi việc bỏ \texttt{enh\_\allowbreak prunedte\_\allowbreak res\_\allowbreak cb} ($-54\text{ ppm}$), khẳng định vai trò bổ trợ của mô hình không phụ thuộc offset tuyến tính. Trong $M_{\mathrm{rebuilt}}$, phép thử Leave-One-Family-Out (LOFO) bằng cách tái khớp tầng meta trên các ma trận OOF sẵn có ghi nhận mức đóng góp điều kiện: \texttt{F02e} ($+195\text{ ppm}$, $7/10$ folds, $p_{\mathrm{gốc}} = 0.00176$, $p_{\mathrm{Holm}} = 0.00705$), \texttt{F03a} ($+126\text{ ppm}$, $7/10$ folds, $p_{\mathrm{gốc}} = 0.00949$, $p_{\mathrm{Holm}} = 0.02847$), \texttt{RealMLP F04c} ($+47\text{ ppm}$, $8/10$ folds, $p_{\mathrm{gốc}} = 0.04518$, $p_{\mathrm{Holm}} = 0.09036$), và \texttt{EBM F03b} ($+23\text{ ppm}$, $5/10$ folds, $p_{\mathrm{gốc}} = p_{\mathrm{Holm}} = 0.347$). Sau hiệu chỉnh Holm minh họa cho đúng $4$ kiểm định LOFO được báo cáo, chỉ \texttt{F02e} và \texttt{F03a} giữ $p_{\mathrm{Holm}} < 0.05$; do đó \texttt{RealMLP} được ghi nhận là có tín hiệu bổ trợ trong chẩn đoán nội bộ của công thức này thay vì khẳng định ý nghĩa thống kê tổng quát. Cần lưu ý phép hiệu chỉnh $4$-test này cũng chưa hiệu chỉnh cho toàn bộ chuỗi khám phá trên 45 notebook hay phụ thuộc tầng global-base-OOF/metaCV, và không tách được đóng góp trên tập Private LB của từng họ mô hình.
+\item \emph{Cắt bỏ đặc trưng và biến thể tầng 2 trên \texttt{GM7} (NB12--NB15)}: Mở rộng từ $1$ lên $3$ hạt giống ở \texttt{NB12} giúp nhánh \texttt{LGB\_ms3} tăng $+99.2\text{ ppm}$ ($0.950810 \to 0.950910$, $8/10$ folds, $p = 0.0198$) và giữ vững Public LB $0.95195$ với độ ổn định gấp $3$ lần. Trái lại, thêm $32$ cột mật độ mượt (\texttt{RobustDensity}) hoặc dùng \texttt{OptMeta} dù nâng OOF lên $0.951414$ và $0.951506$ nhưng làm giảm Public LB xuống $0.95187$ ($-80\text{ ppm} = -0.8\text{ bp}$) và $0.95183$ ($-120\text{ ppm} = -1.2\text{ bp}$). Tương tự ở \texttt{NB13}, bổ sung $13$ cột không giám sát \texttt{FEv2\_Unsup} đã đồng bộ kỳ vọng Stage A/B (\texttt{RelRMSE = 0}) đưa OOF lên $0.951459$ và đẩy Public LB lên $0.95200$ ($+50\text{ ppm} = +0.5\text{ bp}$), còn $6$ cột mã hóa đích phân cấp \texttt{Hier6} chỉ là nhiễu ($+0.5\text{ ppm}$, $p = 0.993$). Ở \texttt{NB14}, thay thế cây phần dư bằng CatBoost hoặc dùng hàm mất mát Beta-Focal ($\gamma = 1.25$) trên LightGBM tuy cải thiện OOF $+15.1\text{ ppm}$ ($9/10$ folds, $p = 0.00325$) nhưng đều giảm nhẹ điểm trên Public LB ($0.95183$ và $0.95192$, tức $-30\text{ ppm} = -0.3\text{ bp}$ với FocalLGB).
+\item \emph{Chuỗi kiểm định đơn yếu tố hậu-champion (NB39--NB43)}: Sau khi chốt NB37, năm thí nghiệm đơn yếu tố độc lập đã được thực thi toàn phần và bị loại bỏ bởi cổng kiểm định (Hình~\ref{fig:ablation_contrib}b). Cụ thể: (i) học trọng số phối $\alpha_M$ bằng hồi quy logistic có điều chuẩn trên tập holdout NB39 làm giảm $-36.58\text{ ppm}$ so với cố định $50/50$ ($1/5$ fold thắng); (ii) hiệu chuẩn Platt biên huấn luyện của \texttt{F02e} (NB40) chỉ tăng $+2.50\text{ ppm}$ ở nhánh đơn lẻ (dưới ngưỡng $15\text{ ppm}$); (iii) tăng số thành phần \texttt{RealMLP} từ $16$ lên $32$ (NB41) giúp riêng \texttt{F04c} tăng $+16.05\text{ ppm}$ nhưng biến động mạnh ($5/10$ folds, tệ nhất $-194.0\text{ ppm}$) và làm giảm nhẹ meta $M$ ($-2.47\text{ ppm}$); (iv) đổi $10$ cột chữ số trong \texttt{EBM} từ liên tục sang danh định theo cấu hình đã thử (NB42) gây sụt mạnh $-422.71\text{ ppm}$ ($1/10$ fold); và (v) thêm cờ \texttt{is\_clean} vào \texttt{F03a} (NB43) làm giảm $-165.56\text{ ppm}$ ngay cả trong phân nhóm giao dịch sạch ($-195.80\text{ ppm}$), gợi ý giả thuyết cơ chế rằng biến dẫn xuất này trùng thông tin với $6$ cờ gốc và có thể làm nhiễu đường lấy mẫu cột (dù chưa có phép đối chứng cô lập riêng hạt giống RNG cho \texttt{colsample\_bytree}).
+\end{enumerate}
+
+\begin{figure*}[!t]
+\centering
+\input{figures/fig_ablation_contrib.tex}
+\caption{Phân tích cắt bỏ: (a) Đóng góp biên khi giữ từng trụ cột trong $M_{\mathrm{rebuilt}}$ (LOFO) và C68 (LOPO); (b) Chênh lệch ROC-AUC lên hệ tổng hợp hoặc holdout $H$ ở năm thí nghiệm hậu-champion NB39--NB43.}
+\label{fig:ablation_contrib}
+\end{figure*}
+
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{1.12}
+\caption{Kết quả các thí nghiệm cắt bỏ và sàng lọc đơn yếu tố chính (quy đổi thống nhất $1\text{ ppm} = 10^{-6}$ AUC, $1\text{ bp} = 100\text{ ppm}$)}
+\label{tab:ablations}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}p{4.3cm} c@{}}
+\toprule
+\textbf{NB} & \textbf{Thay đổi cô lập} & \textbf{$\Delta$ Primary (ppm)} & \textbf{$\Delta$ Hệ / LB (so đúng đối chứng)} & \textbf{Quyết định} \\
+\midrule
+NB12 & \texttt{RD\_Only} (depth=2, 32 cột) & +125.0 (OOF) & LB 0.95187 ($-$80 ppm / $-$0.8 bp vs 0.95195) & Bỏ \\
+NB12 & \texttt{OptMeta\_5Way} & +217.0 (OOF) & LB 0.95183 ($-$120 ppm / $-$1.2 bp vs 0.95195) & Bỏ \\
+NB13 & +13 \texttt{FEv2\_Unsup} (\texttt{03b}) & +170.1 (OOF) & LB \textbf{0.95200} (+50 ppm / +0.5 bp vs 0.95195) & Giữ \\
+NB13 & +\texttt{Hier6} trên LGB & +0.5 ($p=0.993$) & Nhiễu, không đổi & Bỏ \\
+NB14 & \texttt{FocalLGB\_Stand} ($\gamma=1.25$) & +15.1 ($9/10$) & LB 0.95192 ($-$30 ppm / $-$0.3 bp vs 0.95195) & Bỏ \\
+NB32 & Native CatBoost (\texttt{H33}) trên C61 & $-$1.85 ($4$ folds) & Thua $2/2$ fold xác nhận & Bỏ \\
+NB35 & C61 $100\%$ refit (thay $70/30$) & $-$21.77 (2 folds) & Pub +80 / Priv $-$30 ppm vs rerun (Pub +90 vs C61 gốc) & Bỏ \\
+\midrule
+NB39 & Học $\alpha_M$ bằng BCE trên $H$ & $-$36.58 ($1/5$) & Holdout $H$ ($N=186{,}656$) & Bỏ \\
+NB40 & Platt training margin \texttt{F02e} & +2.50 ($6/10$) & $M$: +0.70 ppm & Bỏ \\
+NB41 & Tăng \texttt{RealMLP} $n_{\mathrm{ens}}$ 16$\to$32 & +16.05 ($5/10$) & $M$: $-$2.47 ppm & Bỏ \\
+NB42 & Đổi 10 cột digit EBM $\to$ nominal & $-$422.71 ($1/10$) & $M$: $-$6.15 ppm & Bỏ \\
+NB43 & Thêm cột \texttt{is\_clean} vào \texttt{F03a} & $-$165.56 ($3/10$) & $M$: $-$17.68 ppm & Bỏ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Đối chiếu holdout ghép cặp, chỉ số PR/Recall, độ đa dạng và phân kỳ Leaderboard}
+Do chưa có đủ vector C68 cùng phả hệ ở một giao thức outer validation khớp hoàn toàn với $M_{\mathrm{rebuilt}}$, bằng chứng ghép cặp trực tiếp trên dữ liệu có nhãn hiện có cho công thức~\eqref{eq:outer_blend} đến từ tập holdout lịch sử $H$ ($186{,}656$ dòng, $3{,}117$ ca dương tính) trong thí nghiệm NB38/NB39, khi cả hai cấu hình được huấn luyện đồng bộ trên $373{,}312$ dòng $P$. Trên $H$, hai đầu vào có tương quan Spearman $0.992493$, đạt ROC-AUC lần lượt $0.949973$ (C68) và $0.949870$ ($M$). Đường cong quét tỷ lệ $w_{\mathrm{C68}} \in [0, 1]$ ở Hình~\ref{fig:holdout_curve} mô tả trực quan dạng lõm quanh vùng cân bằng: tỷ lệ $50/50$ đạt $0.950116$ ($+142.2\text{ ppm}$ so với C68 và $+246.0\text{ ppm}$ so với $M$), tỷ lệ $75/25$ đạt $0.950099$, còn trọng số học bằng BCE trên holdout NB39 đạt $0.950079$.
+
+Tuy nhiên, phép kiểm định paired DeLong trên cùng holdout lịch sử $H$ cho thấy mức độ bất định cần thận trọng: với khoảng tin cậy $95\%$ có điều kiện trên vector dự đoán đã khớp, chênh lệch $50/50 - \mathrm{C68}$ là $+142.24\text{ ppm}$ ($\mathrm{CI}_{95\%} = [-89.65;\, +374.12]\text{ ppm}$), chênh lệch $50/50 - 75/25$ là $+17.11\text{ ppm}$ ($\mathrm{CI}_{95\%} = [-97.51;\, +131.72]\text{ ppm}$), và chỉ chênh lệch $50/50 - M$ đạt $+246.02\text{ ppm}$ ($\mathrm{CI}_{95\%} = [+25.02;\, +467.02]\text{ ppm}$) nằm hoàn toàn trên $0$. Vì $H$ đã được quan sát ở NB39, hai khoảng tin cậy đầu chứa $0$, $5$ phần chia của $H$ không phải $5$ lần tái huấn luyện độc lập và các CI này chưa bao gồm phương sai tái huấn luyện hay hiệu chỉnh lựa chọn mô hình, Hình~\ref{fig:holdout_curve} đóng vai trò bằng chứng hỗ trợ mô tả cho giả thuyết bổ trợ hơn là xác nhận độc lập một tỷ lệ tối ưu toàn cục.
+
+Để đánh giá thêm khía cạnh thực dụng dưới điều kiện mất cân bằng $1.67\%$, chúng tôi tính bổ sung không tái huấn luyện hai chỉ số gồm Average Precision (AP, tổng hợp toàn đường precision--recall theo chuẩn gộp ngưỡng) và Recall@2\% (đo ngân sách đầu bảng $3{,}733$ giao dịch trên $H$). Trên cùng holdout $H$ ($186{,}656$ dòng, $3{,}117$ ca dương tính), các chỉ số (AP / số ca dương tính trong top $3{,}733$ / Recall@2\%) lần lượt là $0.528235$ / $1{,}723$ ca / $55.28\%$ cho C68, $0.530869$ / $1{,}731$ ca / $55.53\%$ cho $M$, $0.529105$ / $1{,}728$ ca / $55.44\%$ cho $75/25$, và $0.529452$ / $1{,}728$ ca / $55.44\%$ cho $50/50$. Đáng chú ý là như một quan sát mô tả trên $H$ (chưa có khoảng tin cậy cho AP/Recall), mặc dù $M$ có ROC-AUC thấp hơn C68 và thấp hơn bản phối $50/50$, riêng $M$ lại phát hiện nhiều hơn $50/50$ đúng $3$ ca gian lận trong top $3{,}733$ (hơn $+0.096$ điểm phần trăm Recall@2\% và $+0.001417$ AP) --- cho thấy tối ưu ROC-AUC không tự động dẫn đầu mọi chỉ số AP và vùng đầu bảng (top-$k$ recall). Trong một phạm vi OOF khác không so sánh chéo giao thức trực tiếp với $H$, OOF nội bộ của $M_{\mathrm{rebuilt}}$ ($699{,}960$ dòng) đạt $\mathrm{AP} = 0.538272$ và $\mathrm{Recall@2\%} = 55.73\%$ ($6{,}514$ ca trong top $13{,}999$), còn $5$-fold C68 đạt $\mathrm{AP} = 0.535174$.
+
+Trên tập kiểm tra \texttt{test.csv} ($299{,}984$ giao dịch), Bảng~\ref{tab:lb_diversity} xác nhận đầu ra của C68 và $M_{\mathrm{rebuilt}}$ có độ khác biệt lớn hơn hẳn nâng cấp nội bộ C68 so với C61 (Spearman $0.993594$ so với $0.999423$; thay đổi $337$ ID mỗi phía trong top-$2\%$ gồm $6{,}000$ ID). Phép phối $50/50$ thay đổi $164$ ID mỗi phía trong top-$2\%$ so với C68. Tại mốc kiểm toán ngày 08/12/2026 (SHA \texttt{fe29192b...}, mã API \texttt{59530682}), bản $50/50$ đạt Private LB $0.94882$ trên Public $0.95178$ ($+140\text{ ppm}$ Private và $+150\text{ ppm}$ Public so với C68; $+1{,}020\text{ ppm}$ Private so với Mốc A $0.94780$ và $+750\text{ ppm}$ so với Mốc B $0.94807$), còn bản $75/25$ đạt $0.94880$ Private. Theo điểm cập nhật được chủ dự án xác nhận ngày 11/12/2026, NB37 đạt Private LB $0.94893$ ($+250\text{ ppm}$ so với C68, $+650\text{ ppm}$ so với NB24, $+110\text{ ppm}$ so với mốc 08/12) và Public LB $0.95240$ ($+10\text{ ppm}$ so với NB24).
+
+\begin{figure}[!t]
+\centering
+\input{figures/fig_holdout_curve.tex}
+\caption{Đường cong mô tả ROC-AUC trên tập holdout lịch sử $H$ ($N = 186{,}656$) của NB39 theo trọng số $w_{\mathrm{C68}}$. So sánh $50/50$ với C68 cho $\Delta = +142.2\text{ ppm}$ ($\mathrm{CI}_{95\%} = [-89.7;\, +374.1]\text{ ppm}$).}
+\label{fig:holdout_curve}
+\end{figure}
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.12}
+\caption{Độ đa dạng trên \texttt{test.csv} (299,984 dòng) và đối chiếu điểm Leaderboard của các ứng viên chính}
+\label{tab:lb_diversity}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Mô hình (SHA-8)} & \textbf{Spearman} & \textbf{Logit RMSE} & \textbf{$\Delta$Top-2\%} & \textbf{Public} & \textbf{Private} \\
+\midrule
+NB24 (\texttt{aa8c00df}) & -- & -- & -- & \textbf{0.95239} & 0.94828 \\
+C61 (\texttt{ab2e0550}) & 0.999423 & 0.07625 & 101 ID & 0.95158 & 0.94861 \\
+C68 (\texttt{8dc97054}) & 1.000000 & 0.00000 & 0 ID & 0.95163 & 0.94868 \\
+$M_{\mathrm{rebuilt}}$ (\texttt{dfc7168c}) & 0.993594 & 0.33945 & 337 ID & 0.95158** & 0.94862** \\
+NB37 75/25 (\texttt{d1d00d85}) & 0.999556 & 0.08486 & 87 ID & Chưa báo & 0.94880 \\
+NB37 50/50 (\texttt{fe29192b}) & 0.998284 & 0.16973 & 164 ID & 0.95178** & \textbf{0.94882} \\
+NB37 Cập nhật (11/12)* & -- & -- & -- & \textbf{0.95240} & \textbf{0.94893} \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.25em}
+\raggedright\scriptsize *Điểm $0.94893$ Private / $0.95240$ Public do chủ dự án xác nhận ngày 11/12/2026 (chưa gán kèm tệp CSV/SHA mới); mốc 08/12 đối chứng tệp \texttt{fe29192b...} là $0.94882$. **Điểm trích từ nhật ký Kaggle API tài khoản \texttt{INT3405E\_4\_Group05} (\texttt{59532145} cho \texttt{mldl\_rebuilt}; \texttt{59530682} cho \texttt{c68\_50\_m50}).
+\end{table}
+
+Hình~\ref{fig:public_private} trực quan hóa độ lệch hiệu năng $\Delta\mathrm{ROC\text{-}AUC}$ (ppm) lấy C68 làm mốc $0$ trên cả Public LB và Private LB. So với C68, NB24 có lợi thế $+760\text{ ppm}$ ($+7.6\text{ bp}$) trên Public LB nhưng thấp hơn $-400\text{ ppm}$ ($-4.0\text{ bp}$) trên Private LB, cho thấy thứ hạng tương đối giữa hai cấu hình này đảo chiều theo tập đánh giá; nếu so với mốc API 08/12 của NB37 $50/50$ ($0.95178$ / $0.94882$), NB24 cũng đảo chiều từ $+610\text{ ppm}$ Public sang $-540\text{ ppm}$ Private. Trong khi đó, NB37 cập nhật (11/12) đạt điểm cao hơn NB24 trên cả hai tập đánh giá ($+10\text{ ppm}$ Public và $+650\text{ ppm}$ Private). Hơn nữa, mô phỏng 400 cặp chia phân tầng ngẫu nhiên $60{,}000$ Public / $240{,}000$ Private từ OOF $699{,}960$ dòng trong báo cáo kiểm định của C68 cho độ lệch chuẩn $\mathrm{std}(\mathrm{AUC}_{\mathrm{Pub}} - \mathrm{AUC}_{\mathrm{Priv}}) = 0.003712$ (xác suất $|\Delta| \ge 0.0030$ lên tới $40.75\%$), lý giải về mặt phương sai mẫu hữu hạn Mann--Whitney $U$ vì sao chênh lệch $0.0030$--$0.0041$ giữa hai lát cắt vẫn xuất hiện ngay cả khi không có trôi phân phối. Một phân kỳ cùng chiều ở quy mô nhỏ cũng xuất hiện tại NB35 khi so với đúng bản chạy lại $70/30$ ($0.95159$ Public / $0.94861$ Private): $100\%$ full-refit tăng $+80\text{ ppm}$ ($+0.8\text{ bp}$) trên Public LB nhưng giảm $-30\text{ ppm}$ ($-0.3\text{ bp}$) trên Private LB (chênh $+90\text{ ppm}$ Public nếu so với file C61 lịch sử $0.95158$).
+
+\begin{figure*}[!t]
+\centering
+\input{figures/fig_public_private.tex}
+\caption{Chênh lệch $\Delta\mathrm{ROC\text{-}AUC}$ (ppm) lấy mốc 0 tại C68 trên Public LB (a, gốc 0.95163) và Private LB (b, gốc 0.94868), minh họa sự đảo chiều lợi thế của NB24 so với C68 giữa Public và Private, trong khi NB37 cập nhật cao hơn NB24 trên cả hai tập đánh giá (*dấu sao chỉ điểm cập nhật 11/12/2026 do chủ dự án xác nhận).}
+\label{fig:public_private}
+\end{figure*}
+
+\section{Thảo luận}
+
+\subsection{Những yếu tố hiệu quả}
+Thứ nhất, \emph{đa dạng hóa cấu hình giữa hai nhánh mô hình} tạo ra nguồn tín hiệu bổ trợ rõ nét hơn so với tinh chỉnh cục bộ trong cùng một hệ sinh thái. Khi C68 và $M_{\mathrm{rebuilt}}$ khác nhau đồng thời ở bộ đặc trưng, phép chia fold (5-fold so với 10-fold), họ thuật toán (bổ sung RealMLP và Zero-TE EBM trong CORE4) và phương pháp tổng hợp meta, việc lấy trung bình trên log-odds cải thiện cả holdout $H$ lẫn điểm Private LB được báo cáo. Thứ hai, \emph{giữ các mô hình cộng tính không mã hóa đích và mạng nơ-ron dạng bảng cố định epoch} (\texttt{F03b\_ZeroTE\_EBM} và \texttt{F04c\_RealMLP}) tạo khác biệt thứ hạng Spearman xuống $0.965$--$0.981$ so với GBDT mà không gây rò rỉ tập dừng sớm; kết quả LOFO cũng ghi nhận tín hiệu bổ trợ nội bộ $+47\text{ ppm}$ cho \texttt{RealMLP} và $+23\text{ ppm}$ cho \texttt{EBM} dù đóng góp hậu hiệu chỉnh chưa đủ để khẳng định ý nghĩa thống kê tổng quát. Thứ ba, \emph{phối tuyến tính hai bộ meta khác bản chất} (phân rã phần dư hiệu chuẩn và hồi quy logistic trên hạng phân vị ECDF) trong $M_{\mathrm{rebuilt}}$ đạt $0.951774$ (nhỉnh hơn từng bộ meta đơn lẻ $0.951767$ và $0.951769$). Thứ tư, \emph{trộn lai giữa CV fold-average và full-data refit} ($70/30$ ở C68 và $50/50$ ở $M$) giúp tận dụng toàn bộ $100\%$ mẫu huấn luyện cho các khóa hiếm mà không mất tác dụng điều chuẩn của fold-average.
+
+\subsection{Những yếu tố không hiệu quả và bài học rút ra}
+Ngược lại, chuỗi thực nghiệm cho thấy bốn rủi ro cần tránh trong bài toán dữ liệu bảng tổng hợp S6E11:
+\begin{itemize}
+\item \emph{Làm giàu quá mức biên nền cho cây phần dư (Offset Trap)}: Các thử nghiệm \texttt{V4.4}, \texttt{NB10} và việc tăng số inner fold từ $3$ lên $5$ ở \texttt{V7.3} cho thấy khi mô hình GLM nền hấp thụ quá nhiều tương tác hoặc quá sát nhãn huấn luyện, phần dư còn lại bị thu hẹp và cây boosting theo sau kém ổn định hơn, làm giảm chất lượng ensemble chung.
+\item \emph{Thất bại trong việc mở rộng kết quả Public sang tập ẩn}: Nhiều biến thể như $456$ mức cent thưa (\texttt{Amount Hole} ở NB11-E), $32$ cột mật độ cục bộ (\texttt{NB12}), hàm mục tiêu Focal (\texttt{NB14}), hay các biến thể làm trơn đích cục bộ (\texttt{NB24}) cải thiện OOF hoặc Public LB nhưng không giữ được thứ hạng trên tập kiểm tra độc lập hơn (Public LB của NB11-E/NB12/NB14 hoặc Private LB của NB24). Tương tự, chuyển hoàn toàn sang $100\%$ refit ở \texttt{NB35} tăng nhẹ Public $+80\text{ ppm}$ nhưng giảm Private $-30\text{ ppm}$ so với đối chứng $70/30$ cùng lần chạy.
+\item \emph{Thay đổi biểu diễn bị loại theo cấu hình đã thử}: Trong phạm vi thiết lập tại \texttt{NB42} và \texttt{NB43}, ép $10$ cột chữ số của \texttt{EBM} thành danh định và thêm cột \texttt{is\_clean} vào \texttt{F03a} đều làm sụt điểm rõ rệt ($-422.71\text{ ppm}$ và $-165.56\text{ ppm}$). Tuy nhiên các phép thử đơn yếu tố này bác bỏ đúng cấu hình đã kiểm, chưa chứng minh mọi cách rời rạc hóa hay tách phân khúc đều bất lợi.
+\item \emph{Học trọng số theo BCE trên holdout $H$ kém tỷ lệ cố định trong \texttt{NB39}}: Kết quả $-36.58\text{ ppm}$ của \texttt{NB39} bác bỏ cách học $\alpha_M$ bằng logistic regression có điều chuẩn trên $H$, chứ chưa loại trừ hoàn toàn các phương pháp tối ưu log-loss khác hoặc khẳng định hàm xếp hạng cặp chắc chắn sẽ tăng Private LB.
+\end{itemize}
+
+\subsection{Hạn chế của nghiên cứu}
+Để đảm bảo tính trung thực khoa học, chúng tôi ghi nhận sáu hạn chế còn tồn tại:
+\begin{enumerate}
+\item \emph{Thiếu OOF ghép cặp toàn quy trình của NB37}: Khác biệt giữa $5$-fold của C68 và $10$-fold của $M_{\mathrm{rebuilt}}$ tự nó không ngăn cản việc ghép theo ID; nguyên nhân chính là kho lưu trữ chưa có đủ vector dự đoán C68 cùng phả hệ ở một giao thức outer validation khớp hoàn toàn (phân tách sạch tiền xử lý, mô hình nền, meta và refit) với $M_{\mathrm{rebuilt}}$. Giá trị $0.951774$ chỉ thuộc tầng legacy metaCV của riêng $M_{\mathrm{rebuilt}}$. Ở thí nghiệm xác nhận chéo \texttt{NB44}, tính đến hết phiên $4$ giờ mới chỉ hoàn tất C68 ($12/12$ bundle units) và ghi nhận $25/51$ đơn vị chính đã commit của nhánh $M$ (tổng $37/63$ đơn vị chính của outer fold $0$), do đó độ phủ ghép cặp bằng $0$.
+\item \emph{Giới hạn lồng ghép ở tầng meta (\texttt{CASE\_1})}: Cả hai nhánh C68 và $M_{\mathrm{rebuilt}}$ đều tái sử dụng ma trận OOF cơ sở toàn cục khi huấn luyện meta-stacker, dẫn đến phụ thuộc với nhãn xác nhận meta; ngoài ra trong $M_{\mathrm{rebuilt}}$, bước dừng sớm nội bộ của XGBoost chia $10\%$ sau khi đã tính TE và offset với mức độ ảnh hưởng chưa được định lượng (dù nhãn \texttt{va\_idx} ngoài không trực tiếp vào bước khớp mô hình cơ sở).
+\item \emph{Bất định thống kê và khả năng tách nguyên nhân của học sâu}: Trên holdout lịch sử $H$, khoảng tin cậy $95\%$ có điều kiện giữa $50/50$ và C68 vẫn chứa $0$ ($[-89.7;\, +374.1]\text{ ppm}$), còn phép LOFO của \texttt{RealMLP} chuyển từ $p_{\mathrm{gốc}} = 0.04518$ lên $p_{\mathrm{Holm}} = 0.09036$ sau hiệu chỉnh 4 kiểm định. Trong C68, trọng số production của \texttt{ZeroInitResTabM16} làm tròn bằng $0.00000$; do đó mức chênh Private LB $+140\text{ ppm}$ ($08/12$) hay $+250\text{ ppm}$ ($11/12$) là hiệu ứng tổng hợp của toàn bộ khác biệt kiến trúc, đặc trưng và chia tập giữa hai nhánh, không quy nhân quả riêng cho thành phần học sâu.
+\item \emph{Phân biệt nguồn chứng cứ kiểm toán và nhật ký Kaggle API}: Hồ sơ kiểm toán tệp cứng ngày 08/12 gắn cụ thể với tệp \texttt{submission\_c68\_50\_m50.csv} (SHA \texttt{fe29192b...}, Private $0.94882$); các điểm Public $0.95178$ cùng Private của các mốc nền $V3/V5.1/A/B/L2$ trích từ nhật ký Kaggle API tài khoản \texttt{INT3405E\_4\_Group05} (không thể tự tính lại nếu thiếu nhãn \texttt{test.csv}); còn điểm cập nhật $0.94893$ Private / $0.95240$ Public ngày 11/12 do chủ dự án xác nhận trực tiếp nhưng chưa gắn tệp CSV/SHA đối chứng mới.
+\item \emph{Chưa xác lập tính tối ưu toàn cục của tỷ lệ $50/50$ và cảnh báo thích nghi}: Với ba tỷ lệ rời rạc trên Private ($0\%$, $25\%$, $50\%$ nhánh $M$), chưa thể chứng minh $50/50$ là cực đại toàn cục. Ngoài ra, một khi đã quan sát các điểm Public/Private để phân tích, tập này không còn nguyên vẹn để tiếp tục dò chọn tỷ lệ mới cho cùng thế hệ mô hình \cite{blum2015ladder}.
+\item \emph{Giới hạn ngoại suy của dữ liệu tổng hợp}: S6E11 là dữ liệu mô phỏng tĩnh; ROC-AUC cao chưa kiểm chứng được hiệu năng trên dữ liệu giao dịch thật, độ trôi khái niệm theo thời gian, chi phí cảnh báo sai theo ngưỡng hay yêu cầu hiệu chuẩn xác suất nghiêm ngặt (đặc biệt khi riêng nhánh $M$ đạt AP/Recall@2\% nhỉnh hơn nhẹ bản phối $50/50$ trên holdout $H$).
+\end{enumerate}
+
+\section{Kết luận và hướng phát triển}
+Bài báo đã trình bày thiết kế thực nghiệm, quá trình phát triển qua 45 notebook và phân tích có đối chứng hệ thống phát hiện gian lận thẻ tín dụng trên bộ dữ liệu tổng hợp Kaggle S6E11 xoay quanh cấu hình trung tâm NB37. Bằng cách phối hợp trên không gian logit theo tỷ lệ $50/50$ hai cấu hình đa dạng về đặc trưng, sơ đồ fold và họ thuật toán --- nhánh 8 trụ cột C68 và nhánh 4 trụ cột tái huấn luyện gồm GBDT, RealMLP và Zero-TE EBM --- điểm Private LB báo cáo đạt $0.94882$ theo kiểm toán tệp nộp ngày 08/12 ($+140\text{ ppm}$ so với C68 $0.94868$) và đạt $0.94893$ Private cùng $0.95240$ Public theo xác nhận mới nhất ngày 11/12. So với C68, NB24 đảo chiều lợi thế giữa Public ($0.95239$ so với $0.95163$) và Private ($0.94828$ so với $0.94868$), trong khi NB37 cập nhật vượt NB24 trên cả hai tập ($+10\text{ ppm}$ Public và $+650\text{ ppm}$ Private). Tuy nhiên, kết quả trên tập holdout lịch sử ghép cặp cho thấy khoảng tin cậy $95\%$ giữa $50/50$ và C68 vẫn chứa $0$, và phép đánh giá ngoài mẫu toàn quy trình vẫn cần hoàn tất.
+
+Trong hướng phát triển tiếp theo, có ba trọng tâm nghiên cứu mở ra từ các giới hạn đã chỉ ra: (1) hoàn tất kiểm định lồng ghép chuẩn outer validation tại \texttt{NB44} để thu được bộ dự đoán ghép cặp đồng bộ hoàn toàn về phả hệ giữa C68 và $M_{\mathrm{rebuilt}}$; (2) khảo sát các hàm mục tiêu tối ưu trọng số phối hợp hướng tới cận trên mượt của chỉ số xếp hạng (pairwise ranking loss) kèm đánh giá thêm AP và Recall theo ngân sách kiểm tra thực tế; và (3) thiết kế các biểu diễn đặc trưng nhắm riêng vào nhóm giao dịch gian lận ẩn cờ vốn chiếm tỷ trọng lớn trong phần sai số xếp hạng nội bộ còn lại của cả hai nhánh.
+
+\section*{Cảm tạ}
+Các tác giả xin trân trọng cảm ơn sự hướng dẫn của giảng viên học phần Học máy (\texttt{2627I\_INT3405E\_4}) tại Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội cùng cộng đồng và nền tảng Kaggle Playground Series S6E11 đã cung cấp bộ dữ liệu và hạ tầng tính toán GPU phục vụ thực nghiệm.
+
+\balance
+
+\begin{thebibliography}{22}
+
+\bibitem{dalpozzolo2018credit}
+A.~Dal~Pozzolo, G.~Boracchi, O.~Caelen, C.~Alippi, and G.~Bontempi, ``Credit card fraud detection: A realistic modeling and a novel learning strategy,'' \emph{IEEE Trans. Neural Netw. Learn. Syst.}, vol. 29, no. 8, pp. 3784--3797, Aug. 2018.
+
+\bibitem{kaggle2026s6e11}
+Y.~Yan, W.~Reade, and E.~Park, ``Predicting Credit Card Fraud: Kaggle Playground Series, Season 6, Episode 11,'' Kaggle Competition, 2026. [Online]. Available: https://www.kaggle.com/competitions/playground-series-s6e11
+
+\bibitem{fawcett2006roc}
+T.~Fawcett, ``An introduction to ROC analysis,'' \emph{Pattern Recognit. Lett.}, vol. 27, no. 8, pp. 861--874, 2006.
+
+\bibitem{cawley2010overfitting}
+G.~C. Cawley and N.~L.~C. Talbot, ``On over-fitting in model selection and subsequent selection bias in performance evaluation,'' \emph{J. Mach. Learn. Res.}, vol. 11, pp. 2079--2107, 2010.
+
+\bibitem{chen2016xgboost}
+T.~Chen and C.~Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discov. Data Min. (KDD)}, San Francisco, CA, USA, 2016, pp. 785--794.
+
+\bibitem{ke2017lightgbm}
+G.~Ke, Q.~Meng, T.~Finley, T.~Wang, W.~Chen, W.~Ma, Q.~Ye, and T.-Y. Liu, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 30, 2017, pp. 3146--3154.
+
+\bibitem{prokhorenkova2018catboost}
+L.~Prokhorenkova, G.~Gusev, A.~Vorobev, A.~V. Dorogush, and A.~Gulin, ``CatBoost: Unbiased boosting with categorical features,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 31, 2018, pp. 6638--6648.
+
+\bibitem{lou2013accurate}
+Y.~Lou, R.~Caruana, J.~Gehrke, and G.~Hooker, ``Accurate intelligible models with pairwise interactions,'' in \emph{Proc. 19th ACM SIGKDD Int. Conf. Knowl. Discov. Data Min. (KDD)}, Chicago, IL, USA, 2013, pp. 623--631.
+
+\bibitem{nori2019interpretml}
+H.~Nori, S.~Jenkins, P.~Koch, and R.~Caruana, ``InterpretML: A unified framework for machine learning interpretability,'' \emph{arXiv preprint arXiv:1909.09223}, 2019.
+
+\bibitem{grinsztajn2022tree}
+L.~Grinsztajn, E.~Oyallon, and G.~Varoquaux, ``Why do tree-based models still outperform deep learning on typical tabular data?'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 35, 2022, pp. 507--520.
+
+\bibitem{gorishniy2022embeddings}
+Y.~Gorishniy, I.~Rubachev, and A.~Babenko, ``On embeddings for numerical features in tabular deep learning,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 35, 2022, pp. 24991--25004.
+
+\bibitem{holzmuller2024realmlp}
+D.~Holzm{\"u}ller, L.~Grinsztajn, and I.~Steinwart, ``Better by default: Strong pre-tuned MLPs and boosted trees on tabular data,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 37, 2024.
+
+\bibitem{gorishniy2025tabm}
+Y.~Gorishniy, A.~Kotelnikov, and A.~Babenko, ``TabM: Advancing tabular deep learning with parameter-efficient ensembling,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2025.
+
+\bibitem{izmailov2018swa}
+P.~Izmailov, D.~Podoprikhin, T.~Garipov, D.~Vetrov, and A.~G. Wilson, ``Averaging weights leads to wider optima and better generalization,'' in \emph{Proc. Conf. Uncertainty Artif. Intell. (UAI)}, 2018, pp. 876--885.
+
+\bibitem{wolpert1992stacked}
+D.~H. Wolpert, ``Stacked generalization,'' \emph{Neural Networks}, vol. 5, no. 2, pp. 241--259, 1992.
+
+\bibitem{platt1999probabilistic}
+J.~C. Platt, ``Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods,'' in \emph{Advances in Large Margin Classifiers}, MIT Press, 1999, pp. 61--74.
+
+\bibitem{micci2001preprocessing}
+D.~Micci-Barreca, ``A preprocessing scheme for high-cardinality categorical attributes in classification and prediction problems,'' \emph{ACM SIGKDD Explor. Newsl.}, vol. 3, no. 1, pp. 27--32, 2001.
+
+\bibitem{lin2017focal}
+T.-Y. Lin, P.~Goyal, R.~Girshick, K.~He, and P.~Doll{\'a}r, ``Focal loss for dense object detection,'' in \emph{Proc. IEEE Int. Conf. Comput. Vis. (ICCV)}, Venice, Italy, 2017, pp. 2980--2988.
+
+\bibitem{delong1988comparing}
+E.~R. DeLong, D.~M. DeLong, and D.~L. Clarke-Pearson, ``Comparing the areas under two or more correlated receiver operating characteristic curves: A nonparametric approach,'' \emph{Biometrics}, vol. 44, no. 3, pp. 837--845, 1988.
+
+\bibitem{sun2014fast}
+X.~Sun and W.~Xu, ``Fast implementation of DeLong's algorithm for comparing the areas under correlated receiver operating characteristic curves,'' \emph{IEEE Signal Process. Lett.}, vol. 21, no. 11, pp. 1389--1393, Nov. 2014.
+
+\bibitem{holm1979simple}
+S.~Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Stat.}, vol. 6, no. 2, pp. 65--70, 1979.
+
+\bibitem{blum2015ladder}
+A.~Blum and M.~Hardt, ``The Ladder: A reliable leaderboard for machine learning competitions,'' in \emph{Proc. 32nd Int. Conf. Mach. Learn. (ICML)}, Lille, France, PMLR 37, 2015, pp. 1006--1014.
+
+\end{thebibliography}
+
+\end{document}

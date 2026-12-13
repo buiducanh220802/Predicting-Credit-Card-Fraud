@@ -1,0 +1,50 @@
+NB40/NB41 — ĐĂNG KÝ TRƯỚC KHI CHẠY — 09/12/2026
+
+Người dùng yêu cầu hai notebook trước, nếu kết quả ổn mới kết hợp. Yêu cầu
+này cho phép bàn giao hai notebook, thay mặc định một notebook của AGENTS.
+Hai thay đổi có thể cùng tồn tại nhưng chưa biết tương tác có cộng được.
+Root là người duy nhất sửa notebook; một reviewer độc lập chỉ đọc.
+
+NB40/H50_MARGIN: raw cross-fitted GLM training margin -> Platt-calibrated
+margin cho residual XGB F02e. Query margins gốc. ES Platt fit trên fit_m;
+final Platt trên outer-fit. Không đổi TE/tree/seeds/round-policy.
+NB41/H51_NN32: chỉ RealMLP n_ens16 ->32, giữ epochs3 và tham số khác.
+
+Protocol mỗi notebook: SKF10 seed2026 như M gốc, control/candidate của đúng
+pillar đều train mới cùng môi trường và cùng ID/fold/seed. Các pillar khác
+cố định từ NB37 nguyên gốc. Dùng cache GLM/AUX pinhash ở NB40, không fit lại
+GLM. Không dùng NB38/P-H caches, không train complete nested recipes.
+
+Primary metric: changed-pillar pooled/per-fold ROC-AUC, AP/logloss phụ.
+Secondary: replay M legacy metaCV như source. Global baseOOF không thành
+fully nested OOF; không có C68/champion50/50 OOF, không khẳng định vượt0.94882.
+ES teacher/TE source có phụ thuộc giữa training rows; không gọi ES là độc
+lập hoàn toàn. Outer-held labels loại khỏi fitting của pillar được thử.
+Castfloat32 chung trước so sánh cả hai arm; preserve source seed averaging.
+
+Gate sàng lọc khóa trước: đủ10fold, primary pooled>=15ppm, meanfold>=10ppm,
+ít nhất6/10fold dương, worst>=-100ppm; secondary M delta>=0. Đây là gate
+nghiên cứu, không kiểm định thống kê hoặc tự promote. Không chọn từ smoke,
+private hoặc partial. Nếu không đạt, giữ reference, không đổi gate để cứu.
+Không đổi đồng thời hai module và không tạo notebook kết hợp lúc này.
+
+FULL chi phí: NB40=120XGBfits+60Plattfits nhỏ (2arms×10fold×3seed×ES/refit),
+NB41=20RealMLPfit calls (10fold×2arms, lần lượt16/32members), khôngproduction.
+Khóa10800s/run; kiểm trước fit và dự báo sau fold đầu bằng1.5×fold chậm nhất.
+Vượt ngân sách COST_STOP_NO_DECISION, lưu numeric checkpoint; không tự tăng
+thời gian. Runtime chưa đo; không suy từ smoke. Root không chạyFULL local.
+
+Output results.zip gồm OOF/metric/runtime/checkpoints; submission.csv vẫn
+exact champion50/50. Chưa candidate test vì sàng lọc riêng trước; production
+và kiểm định blend là bước sau khi có bằng chứng. Hai notebook độc lập.
+
+Local smoke2048train/512test từsmoke_inputs,CPU2threads,1seed42,2fold,<300s.
+NB40 trainXGB/calibration thật, teacher GLM surrogate và AUX/background proxy.
+NB41 preprocessing thật, NN outputs tổng hợp do thiếutorch/pytabkit local;
+RealMLP16/32training NOT_RUN. Không gọi proxy là kiểm thử thuật toán NN.
+
+Cập nhật vận hành theo yêu cầu người dùng sau bàn giao
+  Người dùng đặt18000s và gặp cap10800s do code. Đã bỏ cap cứng, mặc định
+  FULL18000s; nhận giá trị số dương hữu hạn, localcap285s vẫn giữ. Không đổi
+  model/fold/seed/gate hoặc số fit. Dự báo chi phí/deadline dùng ngân sách
+  được cấu hình. Đây là sửa vận hành, không phải thí nghiệm chất lượng mới.

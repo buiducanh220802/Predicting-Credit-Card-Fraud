@@ -1,0 +1,64 @@
+NB38 — KIỂM ĐỊNH BỔ SUNG OUTER FOLD 0 — 08/12/2026
+
+CẬP NHẬT 09/12/2026: HƯỚNG NÀY ĐÃ DỪNG.
+  Người dùng báo lần chạy bị hủy sau12h. Không đề xuất chạy lại/resume
+  theo hướng dẫn cũ bên dưới. Xem reports/48_NB38_Cost_Decision_20261209.txt.
+  NB39 không qua gate; giữ đối chứng50/50 Privateuser0.94882.
+
+Notebook: notebooks/38_Regularized_C68_M_Blend_Nested.ipynb
+SHA256 07ca32053708b50e493866cc20edee8e5f6400cd984ae34d8a5b6d47b84a2393
+Engine e0c02f1fc371bad33d879cbe873fc808a3efed6da1670e6e178a9962d38e43c3
+Đây là notebook GPU bổ sung, tách biệt NB39 CPU sàng lọc trọng số chính.
+
+Input/cấu hình
+  Official competition train/test/sample.
+  3CSVNB37: submission_c68_50_m50.csv,submission_c68_original.csv,
+  submission_mldl_rebuilt.csv. Giữexactbytes/hash nhưNB37.
+  Latest results_nb38 (1).zip đã audit,153770330bytes,
+  SHA d703af6fae9b64d4e51503a15717e8d0a1c07da91c887aac2752a5940442f69e.
+  Gắn ZIP làmInput và điền NB38_RESUME_PATH bằng đường dẫn thật.
+  GPU T4x2,cùngpackages/GPU của cache: sklearn1.6.1,torch2.11.0+cu130,
+  xgb3.4.1,lgb4.6.0,catboost1.2.10,pytabkit1.8.0,interpret0.7.8,
+  numpy2.1.3,pandas2.3.3,scipy1.16.3,matplotlib3.10.0,packaging26.3,
+  threadpoolctl3.7.0; Python3.13.16,TeslaT4,CUDA13.0 đã ghi trongartifact.
+  Dùngconfig MODE=AUTO,STAGE=OUTER0,MAX_NEW_UNITS=None,MAX_RUN_HOURS=None.
+  Không đổi code/hyperparameter/penalty/folds. Nếu autodiscovery nhiềufolder,
+  điền COMPETITION_PATH official. RunAll.
+
+Công việc
+  Giữ canonical5outerSKF42 nhưng chỉouter0:559968fit/139992held.
+  Giữ3innerfolds trong outer-fit; original C68/M complete recipes không đổi.
+  8jobs/252units trongstage; từcheckpointcòn180units theo lịch:
+  C68inner1 còn3,Minner1 51,C68inner2 12,Minner2 51,C68outerfit12,Mouterfit51.
+  Khôngdừng60units/8h theo mặcđịnh;runtime180units chưa đo vàKagglecóthểngắt.
+  Checkpointnativeghi ngaytừngsave; progress+ZIPrefreshsautừngjob. Nếu setbudget
+  dương và chạmgiới hạn, PARTIALđược lưu rồi raiseStageIncomplete,khôngsuccessfulgiả.
+  WholeOutput có thể cứu latestnativecache sauhardkill; ZIP là snapshotđónggói.
+
+Kết quả và quyết định
+  OUTER0_COMPLETE,stage_complete=true,experiment_complete=false: stageđãxong.
+  continue_recommended=true chỉkhi đủ139992heldrows,pairedAUCfinite,
+  deltaAUC learned-fixed50/50>=0.000020. Đây là continuation screen,không phải
+  full5foldpromotion hoặc đảm bảoPrivate. Không thay ngưỡng sau khi xem điểm.
+  Dừngsauouter0,khôngtựchạyouter1..4. Alpha học tronginnerOOF,khôngfitouterheld.
+  Notebookkhôngxuấtcandidate sauonefold. Defaultsubmission giữexact50/50.94882.
+  CSV trongjobs làtrain-heldID,khôngnộp. Đây kiểmđịnh rulehọcweight,không chấmtest.
+
+Đem về
+  /kaggle/working/nb38_regularized_blend/nb38_metrics.zip
+  run_summary.json,outer0_summary.json (nằm trongmetrics).
+  Giữ results_nb38.zip/wholeOutput để tiếp tục nếu cần.
+  ERROR: gửiworker.log củajob được nêu,traceback cũng hiệntail60lines+exitcode.
+
+Local verification
+  31/31behavioraltests PASS. Freshprocesssmoke EXIT0,5.196s,2048train/512test,
+  CPU2threads,fixtureseed42,canonical2outer/2inner executeouter0only.
+  6syntheticfeature-onlyendpointjobs;coverage1024;1scalarfit;2referenceCSV;
+  nocandidate,gateunevaluable,zerooriginallearnerfit.
+  Freshreadback sourcebyte/modelAST/CSV/OOF/folds/ZIPCRC+hash PASS.
+  AuthenticreceivedZIP import PASS:2querycommits+9nativepayloads/cachehits,
+  budgetincrement0,originalfit0; data/env/protocolchanges rejected.
+  NumericalworkerAST preserved except operationalNativeStore.guard.
+  FULLGPU/realouter0metric NOT_RUN locally;no newindependentreviewclaimed.
+  Evidence outputs/38_regularized_blend/verification.json,
+  outer0_resume_verification.json,green_outer0_final.log,smoke_final.log.

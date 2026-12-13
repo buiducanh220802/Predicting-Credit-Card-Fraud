@@ -1,0 +1,109 @@
+NB42 — KẾT QUẢ FULL VÀ NHẬN XÉT — 09/12/2026
+
+Kết luận
+  NB42 đã chạy hoàn tất đúng, SCREEN_COMPLETE_RETAIN_REFERENCE, đủ10fold,
+  699960train rows/11689positive,299984test IDs. Loại cấu hình đổi CẢ10digit
+  (4cents+6tenths) sangnominal. Chỉ1/10fold thắng,9/10giảm. Khôngproduction,
+  khôngxácnhậnseed thêm cho cấu hình đangfailgate, giữexactchampion50/50.
+  Không nới gate hoặcquétbiếnthểđểcứu kếtquả. Chưa cóPrivate/candidate mới.
+
+Input/kết quả nhận
+  outputs_kaggle/results_42.zip,117379895bytes; folderwrapper córesults.zip
+  bêntrong. Outer31/inner30members; tấtcảfilechung trùngnguyênbyte.
+  SHA256 f175f5c126adc0e9d0671300214645d2dcf1c61439f466495f889cfdc143f2ab.
+  Protocol43b81c2e1096ebed8f40f10e8747c1e0e8d2707421035cbce44ac5e2ce6f449e,
+  khớp bản NB42 cócontrol_reproducibility đã bàn giao.
+
+Metric chính EBM OOF, control/candidate cùngID/fold/seed
+  Control continuous10digits AUC 0.9494505287370854
+  Candidate nominal10digits AUC 0.9490278212694299
+  Delta                       -0.0004227074676555 (-422.707468ppm)
+  Meanfold delta              -415.807539ppm
+  Fold thắng                 1/10
+  Worstfold                  fold2,-0.0009140520840472 (-914.052084ppm)
+  Logloss                    0.044561942916187716 ->0.044705313039830046
+  AP                         0.5266583622433948 ->0.5247975992713931
+
+Secondary M legacy metaCV (không phải championOOF)
+  Control AUC                0.9517736700701537
+  Candidate AUC              0.9517675215590257
+  Delta                      -0.0000061485111280 (-6.148511ppm)
+  Logloss                    0.04380008229761916 ->0.043802994747586865
+  AP                         0.5382720478505802 ->0.5382408524247149
+  M gồm nhiều thành phần; mấtAUC củaEBM riêng lớn hơn mức giảm củaM.
+  Không suy điểmPrivate C68/M hoặc cộngdelta với các thí nghiệmkhác.
+
+Gate khóa trước
+  Đủ10fold PASS; pooled>=15ppm FAIL;macro>=10ppm FAIL;>=6wins FAIL;
+  worst>=-100ppm FAIL;Msecondarydelta>=0 FAIL. Tấtcả5điềukiệnhiệuquả fail.
+  screen_positive=False/champion_promotion=False đúngprotocol.
+  Gate phụ M vốn lỏng cũng khôngđạt; không có căn cứpromote từ Mlegacy.
+
+Tái lập control: điểm mạnh của bằng chứng lần này
+  Tính lại độc lập từ actual sourceNB37F03b_oof.npy đãpinSHA vànewcontrolOOF:
+  - Cả699960predictions trùng saufloat32policy.
+  - PooledAUCsource=control=0.9494505287370854;delta0.
+  - Spearman1;probMAE0;maxabsdiff0.
+  - Python3.13.16 vàknownpackageversions numpy2.1.3,pandas2.3.3,scipy1.16.3,
+    sklearn1.6.1,interpret-core0.7.8,threadpoolctl3.7.0 khớp;threads4khớp.
+  - Joblibhiệntại1.6.0; nguồnkhôngbáoversion nênkhôngsuy nókhớp.
+  Controlkhôngcódrift trênvectorđãđo. Nhưvậy khôngcó bằngchứng quy mức
+  giảm nàycho tái tạo sai control/môi trường theochẩn đoántáiphập.
+  Điều này khôngđolườngtoànbộnhiễuseed, nhưngkếtquảfailrõvà9/10foldgiảm
+  khôngkíchhoạt bước xácnhậnseed đãđịnh chỉkhi screenpositive.
+
+Kiểu biến và chạy thuậttoán
+  Đủ20numericunits,20diagnosticentries,20fitlabels riêngbiệt.
+  Mỗiunit seed42+fold,4outerbags,2stages,34mainterms và30pairinteractions.
+  Actualfeature_types_in_/binrepresentations xácnhậncontrolgiữ10digits
+  continuous,candidateđổiđúngindices24..33 sangnominal. BOOL/CAT11nominal
+  giữ nguyên. OOF từnumericp caches khớpCSV từngfold/arm saufloat32.
+  Không phải môhìnhfake/thiếupackage hoặc lỗi giảđịnhschema củasmoke.
+
+Thời gian/chi phí
+  Elapsed2421.223944s, khoảng40phút21giây,20realEBMfitcalls/80outerbagfits,
+  thêm40secondarymeta fittingcalls. DùngCPU4,interpret-core0.7.8;18000sbudget.
+  Tổngfitseconds:control1165.203333s,candidate1157.156240s, gầnnhưnhau.
+  Không thấycandidatechậm hơn đángkể ởlần này. Khôngtimeout/partial/coststop;
+  không cần chạy tiếp để hoàn tất thí nghiệm.
+
+Perfold primary delta ppm (fold0..9)
+  [-784.857,-609.697,-914.052,-511.691,-292.473,-611.431,-133.833,
+   -298.109,-203.042,+201.109]. Số chính xác trong independent_fold_metrics.csv.
+
+Giải thích và giới hạn
+  Giảthuyết “IDkhôngcóthứtự nênnominalsẽtốt hơn” khôngđược ủnghộ bởi
+  phép thử này. Mãcontinuous vẫn có thể được EBM học hiệu ứng theo nhóm;
+  nominal thayđổihìnhhọc học/regularization/chọntươngtác và khôngbảođảmAUC.
+  Chưa thể quy riêng mức giảm cho4cents(100nhóm) hay6tenths(10nhóm): hai
+  phần đổi cùng nhau. Biến thểchỉ6tenthsnominal vẫnCHƯATHỬ, khôngđượccoi
+  làđãloạihayđãtốt. Khôngtựchạy biếnthể đó nếuchưa cógiảthuyết vàprotocolriêng.
+  Primary làbaseOOF;Msecondarytái dùngglobalbaseOOF,chưafullynested; chưa
+  cómatchedC68/championOOF hoặcactualPrivate mới.
+
+Submission
+  submission.csv vàsubmission_reference_50_50.csv đều EXACTchampion cũ:
+  fe29192b34fa6608220e579f154eb0677fe521fcb02a25e6568abe466a5c97f0,
+  299984uniqueID,đúngsampleorder/schema/range. ĐiểmPrivate0.94882 làuser
+  báo trướcđây, khôngphảiđiểmNB42. Không cócandidate mới cầnsubmit.
+
+Audit độc lập
+  outputs/42_ebm_digit_types/audit_received_results.py EXIT0,
+  320checksPASS,5.602s,0modelfits/0optimizerfitslocal.
+  CRCtoànbộouter/inner,memberSHA/loose-innerparity/protocol/context/data/
+  ID/y/fold/memberprovenance,20unitnumeric/schema/type/seed/bag/termchecks,
+  cache-toOOFreconstruction,pooled/perfoldAUC/AP/LL tínhlại bằngauditmetric
+  Mann-Whitney average-ties/APgroupedties,gatevàcontrolreprostatskhớp;
+  submissionCSVnguyênbytechampion. Không thựcthi code từZIP/pickle.
+  Reviewer độc lập đọc riêngsummary/fold/diagnostics nhấttríkếtluận,
+  không fit model hoặcduplicatefullvectoraudit.
+
+Bằngchứng
+  outputs/42_ebm_digit_types/received_20261209/{audit_result.json,
+  independent_fold_metrics.csv,fit_costs_by_unit.csv,archive_inventory.json,
+  run_summary.json,fold_metrics.csv,feature_matrix.json,model_diagnostics.json,
+  checkpoint_manifest.json,fit_times.json,progress.json}.
+  Log outputs/42_ebm_digit_types/audit_received_results.log.
+  Rawoutputs/OOF/caches vẫnnguyêntrong outputs_kaggle/results_42.zip.
+  Không sửa notebook hoặcbaselineCSV/không tạoNB43 tronglượt nhậnxét này.
+  KhôngKaggleAPI/CLI/browser/submit hoặcFULLtraininglocal.

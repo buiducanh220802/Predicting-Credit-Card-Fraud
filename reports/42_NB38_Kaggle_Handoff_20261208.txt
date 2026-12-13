@@ -1,0 +1,144 @@
+NB38 — HƯỚNG DẪN KAGGLE VÀ BẰNG CHỨNG LOCAL — 08/12/2026
+
+CẬP NHẬT MỚI NHẤT
+  NB38 hiện chỉdefaultOUTER0,không còn60unitforcedstop; xem
+  reports/45_NB38_Outer0_Kaggle_Handoff_20261208.txt.
+  NB39 lànotebookCPUriêng cho sànglọcholdout,phươngánchính; xem
+  reports/46_NB39_Cached_Holdout_Kaggle_Handoff_20261208.txt.
+  Phần dưới làhandoffphiênbảntrước,giữ đểtruylineagecache.
+
+Notebook duy nhất
+  notebooks/38_Regularized_C68_M_Blend_Nested.ipynb
+  SHA256 5e91489a912740f80ee75b5b6f431460cf3a4499d297243ffcb2b98b12229491
+  Engine 0941282a7280996608936e48faeab6f973e4444cbfd33f83ca5f0c9e3f60ba05
+  11 cells / 5 Python cells; mọi code chạy Kaggle được nhúng.
+
+Cập nhật NB38.1 — lỗi Probabilities outside (0,1)
+  Đã sửa guard output C68/M sang hữu hạn[0,1] đúngAGENTS; vẫn chặn NaN/Inf,
+  ngoài[0,1] và C68 pre-sigmoidlogits không hữu hạn. Không clip predictions.
+  Thêm boundarydiagnostics và exitcode+workerlogtail trong notebooktraceback.
+  Giữ Output/ZIP phiên lỗi, import notebook mới vào PHIÊN KAGGLE MỚI, gắn
+  output cũ làmInput và đặt NB38_RESUME_PATH. Chỉ legacyenginecd125b4d...604571
+  được migrate metadata khi data/env/protocol/endpoints/scope giữ nguyên;
+  native payloads được kiểmSHA/schema, không sửa số. Nếu cache đầy đủ, các fit
+  đó được tái dùng. Actualcache chưa nhận nên chưa khẳng định số thực còn đủ.
+  Chi tiết reports/42_NB38_Probability_Boundary_Fix_20261208.txt.
+
+Đúng một thay đổi
+  Học alpha là trọng số M trong blend logit; alpha nằm [0,1].
+  Loss = mean BCE + 0.5*0.001*(alpha-0.5)^2.
+  Penalty cố định; không quét private/public, không chỉnh model/features/epochs.
+  Tạo validation là hạ tầng đo; learned combiner mới là yếu tố thí nghiệm.
+
+Input bắt buộc
+  1. Official train.csv/test.csv/sample_submission.csv của playground-series-s6e11.
+  2. Ba CSV thật đã nhận từ NB37 (CSV phải hiện trực tiếp trong Input, không chỉ
+     nằm trong ZIP chưa giải nén):
+     submission_c68_50_m50.csv — đối chứng private người dùng báo0.94882
+       SHA fe29192b34fa6608220e579f154eb0677fe521fcb02a25e6568abe466a5c97f0
+     submission_c68_original.csv — C68
+       SHA 8dc97054271df775f4b0ea266934ef8f75de319aac8b348c2956610cfa2e60bb
+     submission_mldl_rebuilt.csv — private riêng CHƯA BIẾT
+       SHA dfc7168c1b18f95121ba93772e57aa72f9f0b1ee17d3f6cd71c0118a4ea0bf75
+     Các bản local nằm outputs/37_mldl_blend/received_20261208/.
+     submission.csv của NB37 là C68, không phải đối chứng50/50.
+  3. Khi resume: một whole Output hoặc results_nb38.zip mới nhất của CHÍNH NB38.
+     Điền NB38_RESUME_PATH. Không dùng nb38_metrics.zip để resume. Không dùng
+     NB37 native caches làm OOF của validation mới.
+
+Cấu hình
+  GPU T4x2, Internet nếu cần cài package thiếu. Dùng mộtGPU/child, capthreads4.
+  NumPy,pandas,SciPy,scikit-learn>=1.6,torch,xgboost>=2.1,lightgbm>=4.5,
+  catboost,pytabkit>=1.6,interpret>=0.6,matplotlib,packaging,threadpoolctl.
+  Chỉ package thiếu được cài; dưới minimum thì cập nhật/restart rõ ràng.
+  Giữ MODE=AUTO. Chỉ sửa cell2 cấu hình paths/budget, rồi Run All.
+  Nếu tự dò official data thấy nhiều scopeCSV của Output cũ, điền rõ
+  COMPETITION_PATH là folder official competition, không chọn scope của job.
+
+Validation và chi phí
+  Outer5SKF42 đúng canonical historicalfold; mỗi outer-fit có inner3SKF
+  (seed20261208+outer). Mỗi scope train cả recipe hoàn chỉnh C68 và M.
+  Fit alpha bằng inner-held predictions; so learned/fixed50/50 trên outer-held.
+  Query CSV không có nhãn; giữ lexical decimal strings gốc. Model/TE/calibration/
+  meta/round decisions không thấy outer-held labels.
+  Source recipes không đổi; legacy metaCV chỉ làm fit bên trong scope, không
+  được gọi là OOF đánh giá NB38. Validation control là tái dựng theo recipe,
+  không tự mang điểm private0.94882 của CSV lịch sử.
+  Tổng dự kiến20pairs/40recipejobs: C68 240bundles + M1020mainunits =1260.
+  Đây là thí nghiệm nhiều phiên; chưa đo runtimeT4. Không hứa chạy xong một phiên.
+  Default60newunits/8h kiểm TRƯỚC unit tiếp theo; một unit đang chạy có thể lâu.
+  M full-refit là một unit chứa nhiều model.
+
+Resume
+  Output root /kaggle/working/nb38_regularized_blend/.
+  PARTIAL là trạng thái bình thường khi hết budget; giữ whole Output hoặc
+  results_nb38.zip rồi gắn lại cho lần sau. Giữ notebook/data/package/GPU giống nhau.
+  Native caches ghi atomic + SHA + scope context; hoàn thành query vector và
+  receipt rồi mới compact native caches của job đó để tiết kiệm dung lượng.
+  Hard kill: whole Output được đọc từ run_context, job context/query receipt và
+  native manifests mới nhất, không cần recovery_index mới. Mutable logs không
+  được tin như cache. ZIP chỉ là snapshot đóng gói gần nhất.
+  Lượt mới đổi ZIP cũ thành previous_results_nb38.zip/previous_nb38_metrics.zip;
+  current_run.json và run_summary.json xác định trạng thái hiện tại.
+
+Gate đã khóa trước FULL
+  Đủ5folds; pooled delta>=20ppm; macro>=10ppm; >=3/5folds dương;
+  worst delta>=-50ppm. Thiếufold hoặc trượtgate không xuất candidate.
+  Không đổi penalty/seed/weight để cứu kết quả. Các folds/labels là dữ liệu lịch
+  sử đã dùng trong nghiên cứu; gate không chứng minh private sẽ tăng.
+
+Sau khi hoàn tất
+  Alpha cuối fit trên toàn outer endpoint bank; áp lên đúng CSV C68/M đã nhận.
+  Không train lại production. Chỉ sau gatepass mới xuất:
+    submission_learned_weight.csv — candidate thử nghiệm, private CHƯA BIẾT
+    production_weight.json / candidate_commit.json — alpha,gate,SHA
+  submission.csv và submission_reference_50_50.csv luôn sao chép nguyên byte
+  đối chứng50/50private0.94882. Không tự thay default thành candidate.
+  Chủ dự án tự chọn và submit. OOF/public tăng không đồng nghĩa private tăng.
+
+Đem về sau mỗi phiên
+  nb38_metrics.zip và run_summary.json.
+  Nếu ERROR, thêm jobs/<scope>_<recipe>/worker.log được nêu trong traceback.
+  Giữ whole Output/results_nb38.zip riêng để resume; metrics không có đủ caches.
+  Khi có điểm mới, báo đúng filename+SHA+public/private, không chỉ nói submission.
+
+Local đã thực sự chạy
+  Bundled Python3.12, CPU2threads; 2048train/512test từ smoke_inputs;
+  haiouter/haiinnerfolds, fixtureseed42, 12endpoint jobs tổng hợp chỉ dùng features.
+  Original C68/M learner fits =0. GPU algorithms / real FULL replay NOT_RUN.
+  Real scalar optimizer fits=3; synthetic AUC không dùng chọn mô hình.
+  Fresh process command:
+    <bundled-python> notebooks/run_smoke.py notebooks/38_Regularized_C68_M_Blend_Nested.ipynb --timeout 300
+  EXIT0,5.036seconds sau bản sửa biên. Full smoke transcript giữ trong notebook.
+  <bundled-python> -m unittest discover -s outputs/38_regularized_blend -p test_nb38.py
+  26/26PASS,2.408seconds sau bản sửa. Logs green_boundary_guard.log,
+  red_boundary_guard.log; kiểm tra21cũ được giữ trong lịch sử.
+  <bundled-python> outputs/38_regularized_blend/verify_delivery.py
+  EXIT0: đọc lại3CSV schema/unique/fullsample/order/finite/[0,1]; full2048OOF
+  technical coverage; recompute fold metrics;12scope receipts; recovery+metrics
+  ZIP CRC/indexSHA; exact original C68/M/reference vàA/V5.1SHA; source12C68/14M
+  code cells nguyên byte và model/helper AST của adapter. Odds-formula independent
+  blend error5.551115123125783e-17. LocalFULLguard PASS.
+  Chỉ PASS các nhánh trên; không có training FULL, Kaggle account/API/CLI/browser.
+
+Review và sửa lỗi có kiểm chứng
+  Reader review phát hiện lexical decimals, stale candidate restore, cleanup
+  nhánh cachehit và metrics/recovery index. Fresh finalreview phát hiện IPython
+  guard, hard-kill loose recovery, cache precision M và publication failure.
+  Đã tái hiện các lỗi substantive bằng regression RED rồi sửa GREEN, fullsuite21.
+  Giữ dtype native M tại savepoints, không thay model calculations. Controller
+  được explicit module compile để IPython per-statement không gây false reject.
+  Publication rollback khi receipt thất bại; ERROR summary/current status rõ ràng.
+  Reviewer không chạy GPU và không xác nhận các bản sửa bằng FULL. Không có
+  independent GPU/FULL PASS hay cam kết điểm private.
+  Bản sửa xác suất biên NB38.1 được root tự rà và thêm regressionRED→GREEN,
+  không có review độc lập mới. Builder chứng minh trainingworker giữ nguyên
+  byte và mọi adaptedcell ngoàiC68cell22/Mcell19 không đổi. Migration chỉ kiểm
+  fixture numeric loosefolder+ZIP local, chưa đọc cacheGPU thật của lần lỗi.
+
+Bằng chứng
+  outputs/38_regularized_blend/verification.json
+  outputs/38_regularized_blend/delivery_verification.log
+  outputs/38_regularized_blend/smoke_final.log
+  reports/42_NB38_Implementation_Plan_20261208.md
+  reports/experiment_log.md — H42/NB38.

@@ -1,0 +1,47 @@
+H33 remaining-fold validation handoff — 2026-12-06
+
+Notebook: notebooks/32_H33_Confirmation.ipynb
+SHA256: c55d6702446c3a9fb8bc81434a512f1fed80ba87164347484b3f95e9a315feea
+
+The two-fold selected H33 gain6.615ppm is small and below the original20ppm gate.
+The notebook freezes H33 and evaluates outer2/3/4 with paired control, same seeds,
+folds, regularization, rounds and70/30 hybrid. Existing outer0/1 scores are imported
+from the exact previously reviewed NB31 prediction NPZ by SHA256.
+
+Full inputs: official competition CSVs, original h30_result, NB31 h31_audit.
+Later runs: keep those and add the latest h33_validation Output or recovery ZIP.
+Use T4x2 and original Python/container/packages. Only GPU0 is used.
+An environment/runtime mismatch stops before training; no silent cold replacement
+of an existing cached role with different features/query order is allowed.
+
+Default12 NEW scope/seed groups per run and8hour between-group guard. At most
+one fresh fold worth of new work, with compatible cached groups adding coverage.
+PARTIAL is an expected checkpoint; rerun the same notebook with latest Output.
+The guard does not interrupt a long group and is not a hard execution-time promise.
+
+Bring back h33_validation/h33_metrics.zip after each run. Keep
+h33_validation/results_h33_validation.zip (or all Output) for the next run.
+No submission/refit model is produced at this validation stage.
+
+Original gate preserved: full pooled>=20ppm, meanfold>=10ppm,>=3/5wins,
+worst>=-50ppm. Additional remaining3 gate: positive pooled/mean,>=2/3wins,
+worst>=-50ppm. Public scores are not inputs. Segment/shift/conditionalAUC
+uncertainty diagnostics do not tune weights. Intervals ignore training overlap,
+fitting and selection; they cannot guarantee a better hidden Private score.
+All historical labels were previously used; no untouched holdout is claimed.
+No matched original A/B/C OOF comparison is available in this experiment.
+
+Verification actually run:
+- Fresh CPU smoke 11.834s,2048train/512test,2outer/2meta,seed42,threads2.
+- Actual algorithm fits:18denseGLM,12CatBoost,12LightGBM,0quantile.
+- Both OOF vectors match original CPU control/H33 within2e-12; full unique IDs,
+  labels/folds/order and CSV readback checked. SMOKE gates disabled.
+- Six embedded original definition cells byte-identical; independent namespace
+  verifies live definitions against freshly compiled pinned source. Compiler
+  inheritance is disabled; original cache identity is a separate compatibility tag.
+-16 scoped no-fit regressions PASS (gates/budgets,paireduncertainty,StoreZIP/root
+  isolation,keytampering,known-role feature mismatch,selectedrealCPUcache,
+  completedfold IDs/labels and originalvector parity). ZIP CRC PASS.
+
+Not run: actual remaining3 Kaggle folds, GPU/environment cache recovery, FULL
+wall time, new Public/Private score. Next step is user's manual Kaggle execution.

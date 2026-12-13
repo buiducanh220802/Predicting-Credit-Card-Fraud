@@ -1,0 +1,43 @@
+H35 — user-requested full-refit-only submission probe — 2026-12-07
+
+Champion already trains its production models on100%train. The meaningful
+contrast is100%ofrefitpredictions vs70%refit+30%foldaverage, not adding another
+full-data training stage to a pipeline that lacked one.
+
+Exactly one experimental change: final per-pillar hybrid refit weight0.70->1.00.
+Freeze champion's four selected pillars and original base-model/encoder settings,
+five folds/seed42, encoder/modelseeds42/137, fullrefitseeds942/1037, refitscale1.25,
+and original production calibration/stacking objective. No H33 native categories.
+Original seven-pillar bundle still computes its original learners; keep four known
+champion outputs rather than rerunning model selection. Both CSVs use the same
+fitted models, OOF meta training, calibrations and weights, so their contrast is
+only the hybrid weight. Full original champion reconstruction is not guaranteed
+across hardware/packageversions/GPU nondeterminism; emit rerun70/30 plus original
+champion bytes and prediction-parity diagnostics to distinguish these effects.
+
+Cheap retrospective check already run on cached outer2/3 control models:
+100/0 deltaAUC -38.1997ppm,-11.6271ppm; pooled-21.7720ppm vs70/30.
+Same savedmetaweights andfolds,0fits. Those folds were already viewed for H33;
+this is not a fresh holdout. This evidence does not favor the candidate, and
+does not prove that hiddenPrivate is worse. Treat actual submission as an
+experimental probe, not a validated improvement. Do not relax H33's failed gate.
+
+Input: official competition train/test/sample plus original championCSV
+SHAab2e05509bcc4436c94e7dbc764525a64d302bf7be12eb0cea41c70f7e12d211.
+No originalnotebook/Drive/network runtime dependency; source embedded in notebook.
+KaggleT4x2, oneGPUused byoriginalcode. Requirednumpy/pandas/scipy/sklearn/LGB/CB/XGB;
+torchusedfororiginalFP64GPUmodels. CPUlocalsmoke2048train512test,one42,2folds,
+4boostrounds,16GLMiterations,threads2,max300seconds. NooriginalFULLlocalexecution.
+
+Outputs: submission_full_refit_only.csv, submission_hybrid70_rerun.csv,
+submission_original_champion.csv, and defaultsubmission.csv copiesoriginalbytes.
+RawbaseOOF andlegacycrossvalidatedstackpredictions are exported withIDs/folds.
+The original globalbaseOOF reuse inmetaCV is retained and labeled notfullynested;
+its score isnot an unbiased validation of the production100/0vs70/30contrast.
+Only actual Kaggle Private scores for these CSVs answer the private-score question.
+
+Checkpoint original per-seed/per-fold and full-refit querypredictions atomically.
+Owncacheidentityincludes sourcehash/datafeature/ID/y/querycontracts/environment.
+Default12newbundles (10CV+2refit fromscratch),8hourguard before nextbundle;
+no hardruntimeguarantee within a long individualfit. Resume same notebook using
+latest Output. Final export once allneededOOF/test predictions complete.

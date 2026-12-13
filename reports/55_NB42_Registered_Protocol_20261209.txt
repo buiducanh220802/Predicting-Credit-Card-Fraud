@@ -1,0 +1,31 @@
+NB42 — H52_EBM_DIGIT_NOMINAL — ĐĂNG KÝ TRƯỚC TRAINING
+
+User đã yêu cầu tạo NB42. Root sole notebookwriter; reviewer chỉ đọc.
+Giả thuyết/đúng một thay đổi: feature_types10digit cuối của M/F03b EBM
+continuous->nominal. Giữ exact34colmatrix,mappings,modelparams,fold,seeds,
+backgroundNB37gốc vàmeta recipe. Xem đề xuất reports/54_Next_Direction_EBM_Digit_Types_20261209.txt.
+Không dùng calmarginNB40/NN32NB41, không thaydigitvalues hayretunecategoryparams.
+
+Control/candidate đều train mới trên cùngSKF10/2026,seed42+fold,CPU4threads,
+interpret-core0.7.8;20fitcalls×4outerbags=80bagfits. BackgroundF02e,F03a,
+F04c dùngcacheNB37 kiểmSHA/ID/y/folds; heldlabels loại khỏi EBMfit/ES/selection.
+Primary pooled/perfold EBM OOFROC-AUC; LL/APphụ. SecondaryMlegacyglobalbaseOOF
+metaCV chưafullynested; không có matched C68/championOOF hoặc Private mới.
+
+Gate khóa trước: đủ10fold,primarypooled>=15ppm,macro>=10ppm,>=6/10wins,
+worst>=-100ppm,secondaryMdelta>=0. Nếu không đạt thì giữreference; khôngnới
+gate hoặc chọn từsmoke/private/partial. Bác bỏ giả thuyết cải thiện ở cấu
+hình này khipairedOOF không đủ độ lớn/ổn định; type/diag sai thì sửa kỹ thuật.
+
+Lưu actualfeaturetypes,bincount/representation,selectedterms,rounds/bags và
+unitseed trong numeric NPZ;allow_pickleFalse. Resume kiểmcontext/types/schema.
+Ngân sáchFULL18000s do user đã chọn, nhận số dương hữu hạn; prefitguard và
+projection1.5×whollyfreshfold×remaining; perarmatomiccheckpoint. Khôngproduction.
+Outputresults.zip; submission vẫnexact50/50/privateuser.94882.
+
+Local chỉsmoke_inputs2048train/512test,CPU2threads,seed42,2fold,24rounds,
+outerbags2/interactions3/bins32/16 chung cảarms,<=300s/freshprocess. EBMthật;
+3backgroundmetapillars tổng hợp đánh dấu rõ, khôngqualityselection.
+Đã cài interpret-core0.7.8 riêng outputs/42_ebm_digit_types/deps (15.6MBwheel,
+no-deps) để chạy thuật toán thật;0fits ở thời điểm đăng ký. SandboxDNS lỗi,
+network escalation được auto-review cho phép; không cài vào hệ thống.

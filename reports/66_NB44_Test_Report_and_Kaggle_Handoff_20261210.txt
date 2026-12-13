@@ -1,0 +1,185 @@
+NB44 — BÁO CÁO KIỂM THỬ VÀ BÀN GIAO VALIDATION — 10/12/2026
+
+CẬP NHẬT SAU LẦN FULL CHẠM4GIỜ: đọc report67_NB44_BudgetStop_Diagnosis_and_Fix_20261210.txt.
+Notebook hiện tại SHA1cab4160...3858bf1, engine4dae78...74907a6 giữ nguyên
+để tương thíchcache. Expectedbudgetpause córeport/recovery đượcverify sẽ
+kếtthúcSESSIONPAUSED vớiPARTIAL,không némBudgetStop raPapermill. CácSHA/
+timing của bàngiao đầu bên dưới là lịch sử, khôngSHAfile hiện hành.
+Chưa nhậnoutputFULL đểbiết tiếnđộ; cần audit trước khi khuyên chạy thêm.
+
+KẾT QUẢ BÀN GIAO
+
+Đã tạo đúng một notebook độc lập:
+notebooks/44_NB37_Fixed_Champion_Outer_Validation.ipynb
+SHA256 5ce98c58fd4723a4436f34e7c91730d9664e226ef3e7050a0ded1f2a294a729b
+Engine 4dae78c72ba830f2077fbfe05623d7aa71f82488c870ab9876b76c6dd74907a6
+
+Notebook đánh giá fixed C68/M50/50 bằng whole-recipe outer validation.
+Không học alpha, không sửa feature/hyperparameter, không tạo candidate.
+Giữ private champion0,94882 đúng CSVfe29192b...97f0; đây là điểm lịch sử
+người dùng báo. Chưa có điểm private hoặc outerOOF FULL mới trong lượt này.
+
+Thiết kế đầy đủ: reports/65_NB44_Validation_Design_20261210.txt.
+Plan: reports/65_NB44_Implementation_Plan_20261210.txt.
+Source/test/evidence: outputs/44_fixed_champion_validation/.
+
+VALIDATION MỚI GIẢI QUYẾT GÌ
+
+CanonicalSKF5shuffle42, mỗi outerfold559968fit/139992held. Với mỗi fold,
+chạy complete C68 và M trong outer-fit; chỉ sau query receipts hoàn tất
+controller mới ghép nhãn held và chấm. Nhãn outer-held không có trong
+scope test.csv của child. InternalCV/TE/ES/Platt/lambda/meta/full-refit
+đều chỉ dùng outer-fit. Internal quirks của champion được giữ nguyên.
+
+Chính outer wrapper tạo ranh giới đánh giá. Không relabel legacyMmetaOOF
+0,9517736692 thành championOOF. C68 từng tính OOF nhưng thiếu vector cuối
+tương thích vẫn là giới hạn của dữ liệu cũ, không bị che bằng file mới.
+
+Hai comparisons đã khóa: primary meanfold delta50-C68; secondary mô tả
+50-M và50-75. Xuất pooledAUC/LL/Brier/meanfold/từngfold/wins/worst và
+pairedDeLong95%CI cho POOLED delta. CI không phải CI của primarymeanfold,
+không gồm training/refit/selection uncertainty hoặc dependence do các
+outertrain sets chồng nhau. Historicalfolds/data không là holdout mới tinh.
+Outerfit80%train cũng không phải OOF của exact full-data CSV đã nộp.
+Hai mốc A/B lịch sử vẫn giữ nguyên; chưa có endpoint outer tương thích
+của chúng trong phép thử này, nên không dùng report để khẳng định đã
+vượt A/B trên matchedOOF hoặc private.
+
+CHI PHÍ VÀ CÁCH CHẠY KAGGLE
+
+Mỗi outerfold2recipejobs =12C68bundleunits +51Mmainunits =63nativeunits.
+Cả5fold10jobs/315units, giảm75% so1260units của NB38. Nativeunit có thể
+gồm nhiều estimatorfits/bags/encoderreplicas, không gọi63estimatorfits.
+Không có cache canonicalouter hợp lệ để tái dùng từ NB38 đã nhận; các
+jobs cũ fit373312/query186656 khác IDs/scope mới.
+
+1. Import notebook44 vào Kaggle. Gắn competitionplayground-series-s6e11.
+2. Gắn FULL Output NB37 hoặc Dataset chứa results_nb37.zip. Notebook chỉ
+   đọc ba CSV theo đúng tên và SHA, không thực thi code từ ZIP:
+     submission_c68_original.csv
+     submission_mldl_rebuilt.csv
+     submission_c68_50_m50.csv
+   Có thể gắn ba CSV rời và điền C68_PATH/M_PATH/REFERENCE_PATH. Nếu nhiều
+   train.csv khiến tìm input không rõ, điền COMPETITION_PATH trực tiếp.
+3. Chọn GPU TeslaT4, InternetON nếu thiếu packages. CPUthreads4. Source
+   dùng GPU0, không tuyên bố chạy phân tán cả hai GPU. Phiên bản packages
+   được ghi vào context và phải khớp khi resume. Không cần tài khoản/token
+   Kaggle ở local, không cần Downloads/repo để FULL notebook chạy độc lập.
+4. Giữ MODE=AUTO,FOLD_TO_RUN=0,MAX_RUN_SECONDS=14400,MAX_NEW_UNITS=63.
+   SaveVersion/RunAll do người dùng tự làm.4h là cap gồm training worker,
+   không hứa đủ mộtfold. Notebook không tự chạy fold1..4.
+5. Khi PARTIAL_BUDGET_STOP: giữ results_nb44.zip mới nhất, gắn lại làm
+   input, điền NB44_RESUME_PATH và giữ cùngFOLD_TO_RUN. Resume chỉ nhận
+   NB44 context/source/data/environment chính xác, không nhận NB38 cache.
+   Budget là sốunits STARTED; report tách sốstarted/committed/reuse.
+6. Nếu kernel bị ngắt cứng trước khi ZIP được làm mới, ưu tiên gắn cả
+   Output folder mới nhất và trỏ NB44_RESUME_PATH đến root. Loader xác
+   minh atomic loose manifests/payloads mới hơn ZIP index, không nhập
+   worker.py hoặc CSV input chưa xác thực. Không bỏ budget để cứu lượt.
+7. Khi fold0 stage hoàn tất, report vẫn OUTER_FOLD_COMPLETE_FULL_INCOMPLETE.
+   Chỉ nếu chủ dự án quyết định tiếp: dùng latestresume, đổiFOLD_TO_RUN
+   lần lượt1,2,3,4. Đổifold/budget/path không đổi learner cache identity.
+   Mỗi run vẫn chỉ train mộtfold; cộng dồn verified query vectors cũ.
+8. Chỉ đủ5fold/699960coveredIDs mới FULL_OUTER_COMPLETE. Mỗi row cần đủ
+   C68 và M querycommit cùngscope; phần chưa có đểNaN, không fill từ
+   globalOOF hoặc full-refit/test outputs. Hoàn tất không phụ thuộc AUC.
+
+OUTPUT CẦN ĐEM VỀ
+
+/kaggle/working/nb44_fixed_validation/:
+  nb44_metrics.zip          gói nhỏ để đọc report/metrics, KHÔNG resume
+  results_nb44.zip          gói recovery cho cùngengine/context
+  validation_report.txt     báo cáo có status/coverage/metric/CI/giới hạn
+  validation_summary.json   structured status và các mức bằng chứng
+  outer_oof.csv             alltrainIDs,y,outerfold,covered,C68/M/75/50
+  fold_metrics.csv          mỗi fold đã đủ hai endpoint
+  fold_assignments.csv      canonical5fold manifest
+  jobs/*/context.json,query_commit.json,query.npz,timing.json,worker.log
+
+submission.csv và submission_reference_50_50.csv chỉ sao chép nguyênbyte
+championNB37, không phải file mới để submit. Bản50/50 chính xác:
+outputs/37_mldl_blend/received_20261208/submission_c68_50_m50.csv
+SHAfe29192b34fa6608220e579f154eb0677fe521fcb02a25e6568abe466a5c97f0.
+
+Sau querycommit hợp lệ, checkpoint numeric native có thể compact để
+giảm dung lượng; manifest/hash/schema vẫn giữ. Job chưa có querycommit
+giữ toàn bộ payload đã commit đểresume. Không xóa payload chỉ vì timeout.
+
+KIỂM THỬ ĐÃ CHẠY THẬT
+
+1. Behavior/regression:22testsPASS,5,646s.
+   - Canonical699960fold IDs khớp historicalSHA,2jobs/outer,khônginneralpha.
+   - Đổi heldlabels trên split CỐ ĐỊNH không đổi bytes của childinputs;
+     scope không nhãn query, lexeme số giữ nguyên, ID lặp/trùng bị chặn.
+   - Tie-aware AUC so cặp đếm tay, paired variance so brute-force matrix.
+   - Missing one query giữNaN; partial/error không thành FULL hoặc claim.
+   - Wrongscope/engine/IDorder/tamperedpayload bị từ chối; noPythonrestore.
+   - Loose committed cache sau ngắt cứng được khôi phục, corrupt bị chặn.
+   - Compaction chỉ sau validquery; nativeguard đếmattempt/reuse/commit.
+   - Deadline chạy trên childCPU thật; localFULL guard từ chối.
+   - Contextmismatch giữ nguyênbyte lastgoodZIP; workerERROR vẫn giữ
+     cumulativecoverage đã verify; preflight không báo budget phiên cũ.
+   - Smoke nhãn0.0 đọc đúng; logloss clip1e-12 đã khóa, không machineeps.
+
+2. Fresh notebookSMOKE process: EXIT0,runner5,403s.
+   Command bundledPython-Xutf8 notebooks/run_smoke.py
+     notebooks/44_NB37_Fixed_Champion_Outer_Validation.ipynb --timeout300
+   Đúng2048realtrain/512realtest từsmoke_inputs,CPU2threads,seed42,2folds.
+   Endpoints là SYNTHETIC feature-only fixtures, không dùng labels để
+   tạo predictions; originalGPULearners NOT_RUN. Điểm smoke không là
+   chất lượng mô hình, không dùng chọn candidate. Có lỗi0.0 ở smoke đầu,
+   đã tái hiện bằng regression rồi sửa; snapshot lỗi được giữ riêng.
+
+3. Fresh deliveryverifier:90checksPASS,1,108s,0fits.
+   Đọc notebook thực tế, liveprotocol tamperguard, compile26adaptedFULL
+   sourcecells(khôngexecute), pinned/exhaustiveadapterSHA,exportCSV/ID/
+   finite/range/oddsformula,2ZIPCRC/từngmemberhash. Replay4committedquery
+   với write_scope bị cấm vẫn thành công, bytes unchanged và0nativeunits.
+   SourceC68 pinwholeNotebook, sourceM khớp nguyên14cells nhúng trong
+   NB37wholeNotebook đã pin. Worker numericalAST bằng bản cũ sau khi bỏ
+   guard vận hành; adapterstoragefloat64 công bố, không đổi hyperparams.
+
+4. Fresh historicalaudit:23checksPASS,4,138s,0base/scalarfits.
+   Kiểm wholeSHA/CRC NB38/NB39,actualquerypayloadSHA/ID/predict parity,
+   officiallabels/P/Horderedhash, công thức fixedblend, independentreviewer
+   oracle AUC/DeLong. Không thực thi oldnotebook hoặc fit lại trênH.
+
+5. Hai reviewer chỉ đọc đã rà validity/source/fold/ID và statistics.
+   Các findings quan trọng nêu trên được tái hiện RED->GREEN, suite cuối
+   xanh. Không có deferredminor cần thay recipe. Không KaggleCLI/API/
+   browser/push/submit hoặc huấn luyệnFULL local.
+
+BẰNG CHỨNG HOLDOUT THẬT ĐÃ CÓ, KHÔNG GỌI LÀ OOF MỚI
+
+Nguồn là NB38jobso0_i0_c68/o0_i0_m fit P373312(53,33%train),heldH186656
+với3117positives. Hai COMPLETErecipes có internal production mixtures;
+H labels bị giữ ngoài fitting. Đây mạnh hơn việc ghép globalbaseOOF,
+nhưng H đã xem trongNB39 và chỉ một cặp mô hình nhỏ hơn production.
+
+Recipe                      AUC_H            Logloss(clip1e-12)
+C68(P)                      0,949973422326   0,044475756852
+M(P)                        0,949869638149   0,044287818944
+Fixed75/25                  0,950098551006   0,044367953823
+Fixed50/50                  0,950115658423   0,044295260923
+
+PairedDelta(ppm)             Delta            Conditional95%CI(ppm)
+50/50-C68                   +142,236         [-89,650;+374,123]
+50/50-75/25                 +17,107          [-97,508;+131,722]
+50/50-M                     +246,020         [+25,017;+467,023]
+
+Primary50-C68 vàsecondary50-75 CI chứa0. Không xác nhận gain tổng quát
+hoặc tỷ lệ tối ưu. CI soM cũng chưa hiệu chỉnh nhiều so sánh/selection;
+không dùng nó để cứu primary hoặc promote. Các5meta_foldH chỉ metric
+subsets của cùng cặp fittedrecipes, không5 independent modelrefits.
+Chi tiết: outputs/44_fixed_champion_validation/historical_holdout/summary.json.
+
+CHƯA CHẠY — KHÔNG GHI PASS
+
+- FULLGPUC68/M fits trong canonicalouter scopes và runtime thực tế.
+- OOF outer mới699960rows/pairedfold outcomes của champion fixed50/50.
+- Kill Linux process-group descendants: code dùng start_new_session và
+  killpg; localWindows chỉ kiểm directchild termination, chưa chạyLinux.
+- Private/public mới. Không thể bảo đảm private từ smoke/conditionalCI.
+
+Giữ đầy đủ giới hạn này trong mọi report sau; chỉ bổ sung kết quả FULL
+khi chủ dự án đem artifact thật về. Không thay nhãn smoke thành FULL.
