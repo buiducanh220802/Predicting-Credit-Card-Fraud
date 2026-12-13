@@ -56,8 +56,8 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .eggs/
-/build/
-/dist/
+build/
+dist/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -115,3 +115,6 @@ Desktop.ini
 *.vrb
 *.xdv
 /reports/**/latex_slides/*.pdf
+
+# Small chart tables required to compile the editable slides
+!/reports/explain_v1_v51/latex_slides/data/*.csv
