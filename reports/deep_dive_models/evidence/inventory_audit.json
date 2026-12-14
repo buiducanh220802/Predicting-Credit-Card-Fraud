@@ -1,0 +1,1530 @@
+{
+  "phase": "step1_inventory",
+  "status": "PASS",
+  "models_fit": 0,
+  "oof_auc_recomputed": false,
+  "elapsed_seconds": 3.483117800002219,
+  "python": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1210-742-0_26.1210.742.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+  "packages_available": {
+    "numpy": true,
+    "pandas": true,
+    "scipy": false,
+    "sklearn": false,
+    "lightgbm": false,
+    "xgboost": false,
+    "catboost": false
+  },
+  "claims": [
+    {
+      "fact": "V1 khai báo 5 outer folds",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "cell1": 3,
+      "cell_line": 39,
+      "token": "\"N_FOLDS\": 5",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "view_line": 40
+    },
+    {
+      "fact": "V1 khóa seed chia outer folds bằng 42",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "cell1": 3,
+      "cell_line": 38,
+      "token": "\"RANDOM_SEED\": 42",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "view_line": 39
+    },
+    {
+      "fact": "V1 XGBoost dùng ba seed 7, 42, 2026",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "cell1": 3,
+      "cell_line": 42,
+      "token": "\"XGB_SEEDS\": (7, 42, 2026)",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "view_line": 43
+    },
+    {
+      "fact": "GLM V1 dùng TargetEncoder sklearn smooth=50, cv=5",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "cell1": 13,
+      "cell_line": 65,
+      "token": "TargetEncoder(smooth=50.0, cv=5)",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "view_line": 394
+    },
+    {
+      "fact": "GLM V1 dùng LogisticRegression C=1, max_iter=500",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "cell1": 13,
+      "cell_line": 126,
+      "token": "LogisticRegression(max_iter=500, C=1.0)",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "view_line": 455
+    },
+    {
+      "fact": "Spline V1 được fit trước CV trên merchant risk của train+test",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "cell1": 7,
+      "cell_line": 77,
+      "token": "spline_all = spline_transformer.fit_transform(mrs_combined)",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "view_line": 223
+    },
+    {
+      "fact": "LightGBM V1 đặt số lá theo 2 mũ depth",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "cell1": 15,
+      "cell_line": 45,
+      "token": "num_leaves=2 ** CONFIG[\"TREE_DEPTH\"]",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "view_line": 519
+    },
+    {
+      "fact": "XGBoost V1 bỏ 10% outer train theo seed khi fit",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "cell1": 17,
+      "cell_line": 58,
+      "token": "test_size=0.1",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "view_line": 606
+    },
+    {
+      "fact": "XGBoost V1 xuất margin để lấy trung bình",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "cell1": 17,
+      "cell_line": 74,
+      "token": "booster.predict(dheld, output_margin=True)",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "view_line": 622
+    },
+    {
+      "fact": "V1 có trọng số rank blend 45/35/20",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "cell1": 21,
+      "cell_line": 15,
+      "token": "w_glm, w_xgb, w_lgb = 0.45, 0.35, 0.20",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "view_line": 680
+    },
+    {
+      "fact": "V1 dùng gate bootstrap để chọn tri-model hoặc fallback 50/50",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "cell1": 23,
+      "cell_line": 5,
+      "token": "if b_low_tri > 0.0 and p_val_tri < 0.05:",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "view_line": 723
+    },
+    {
+      "fact": "Output V1 là blend percentile rank",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "cell1": 25,
+      "cell_line": 5,
+      "token": "rankdata(test_glm) / n_test",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "view_line": 742
+    },
+    {
+      "fact": "Thành viên A3 V3 gọi recipe A1 với C=1",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 10,
+      "cell_line": 254,
+      "token": "run_or_load_glm(\"A3_GLM_Bag5\", \"A1\", 1.0",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 732
+    },
+    {
+      "fact": "A4 V3 gọi recipe A4 với C=0,5",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 10,
+      "cell_line": 255,
+      "token": "run_or_load_glm(\"A4_GLM_Lead2Slim_Bag5\", \"A4\", 0.5",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 733
+    },
+    {
+      "fact": "GLM V3 có spline cubic uniform 10 knots",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 10,
+      "cell_line": 145,
+      "token": "SplineTransformer(n_knots=10, degree=3, knots=\"uniform\"",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 623
+    },
+    {
+      "fact": "GLM V3 có spline cubic quantile 7 knots",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 10,
+      "cell_line": 149,
+      "token": "SplineTransformer(n_knots=7, degree=3, knots=\"quantile\"",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 627
+    },
+    {
+      "fact": "Margin train V3 được dựng qua inner folds",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 10,
+      "cell_line": 231,
+      "token": "for infold, (in_tr_rel, in_va_rel)",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 709
+    },
+    {
+      "fact": "B2 V3 là LightGBM 3 lá, 2800 vòng",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 12,
+      "cell_line": 143,
+      "token": "\"num_leaves\": 3, \"n_estimators\": 2800",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 882
+    },
+    {
+      "fact": "B3 V3 là LightGBM 4 lá, 2200 vòng",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 12,
+      "cell_line": 148,
+      "token": "\"num_leaves\": 4, \"n_estimators\": 2200",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 887
+    },
+    {
+      "fact": "B5 V3 dùng tập con seed của B6",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 12,
+      "cell_line": 131,
+      "token": "oof3 = np.mean([per_seed_oof[s] for s in seeds5 if s in seeds3]",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 870
+    },
+    {
+      "fact": "LightGBM offset cộng lại GLM margin khi dự đoán",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 12,
+      "cell_line": 124,
+      "token": "oof_s[va_i] = m_va + gbm.predict",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 863
+    },
+    {
+      "fact": "C0 V3 là XGBoost lossguide tối đa 3 lá",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 14,
+      "cell_line": 14,
+      "token": "\"grow_policy\": \"lossguide\", \"max_leaves\": 3",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 907
+    },
+    {
+      "fact": "C2 V3 truyền GLM margin vào DMatrix",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 14,
+      "cell_line": 76,
+      "token": "base_margin=m_tr[fit_rel]",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 969
+    },
+    {
+      "fact": "D1 V3 là CatBoost depth 3, lr 0,03",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 16,
+      "cell_line": 40,
+      "token": "iterations=iters, depth=3, learning_rate=0.03",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 1036
+    },
+    {
+      "fact": "D2 V3 truyền GLM baseline qua Pool",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 16,
+      "cell_line": 79,
+      "token": "cat_features=cat_feats, baseline=m_tr[fit_rel]",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 1075
+    },
+    {
+      "fact": "Simplex V3 dùng optimizer SLSQP của SciPy",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 18,
+      "cell_line": 41,
+      "token": "method=\"SLSQP\"",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 1142
+    },
+    {
+      "fact": "Fit simplex V3 còn tối ưu scale a và intercept b",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 18,
+      "cell_line": 30,
+      "token": "a, b = params[k], params[k + 1]",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 1131
+    },
+    {
+      "fact": "Hàm simplex V3 chỉ trả lại vector trọng số",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 18,
+      "cell_line": 43,
+      "token": "return w / np.sum(w)",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 1144
+    },
+    {
+      "fact": "V3 chọn cách ensemble theo OOF đã tính",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 18,
+      "cell_line": 92,
+      "token": "best_em = max(ens_results",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 1193
+    },
+    {
+      "fact": "Platt V3 là logistic regression một đầu vào C=10",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 20,
+      "cell_line": 6,
+      "token": "platt = LogisticRegression(C=10.0, max_iter=1000)",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 1270
+    },
+    {
+      "fact": "V3 yêu cầu slope calibration dương",
+      "file": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "cell1": 20,
+      "cell_line": 10,
+      "token": "assert PLATT_COEF > 0.0",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "view_line": 1274
+    },
+    {
+      "fact": "Notebook V5.1 mặc định chạy TASK refit",
+      "file": "D:\\Antigravity_S6E11\\references\\V5_01_Full_Refit.ipynb",
+      "cell1": 4,
+      "cell_line": 1,
+      "token": "TASK = 'refit'",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V51_code.py",
+      "view_line": 2
+    },
+    {
+      "fact": "Meta V5.1 đổi riêng B2/B3 từ probability sang logit",
+      "file": "D:\\Antigravity_S6E11\\references\\V5_01_Full_Refit.ipynb",
+      "cell1": 6,
+      "cell_line": 182,
+      "token": "if m in (\"B2\",\"B3\"): a=logit",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V51_code.py",
+      "view_line": 219
+    },
+    {
+      "fact": "Meta V5.1 fit weights từ OOF V3",
+      "file": "D:\\Antigravity_S6E11\\references\\V5_01_Full_Refit.ipynb",
+      "cell1": 6,
+      "cell_line": 190,
+      "token": "w=fit_simplex_logit_weights(x,y_all[tr])",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V51_code.py",
+      "view_line": 227
+    },
+    {
+      "fact": "V5.1 dùng cùng dạng Platt calibration",
+      "file": "D:\\Antigravity_S6E11\\references\\V5_01_Full_Refit.ipynb",
+      "cell1": 6,
+      "cell_line": 195,
+      "token": "cal=LogisticRegression(C=10.,max_iter=1000).fit",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V51_code.py",
+      "view_line": 232
+    },
+    {
+      "fact": "Margin full V5.1 dùng hai inner seeds khi FULL",
+      "file": "D:\\Antigravity_S6E11\\references\\V5_01_Full_Refit.ipynb",
+      "cell1": 11,
+      "cell_line": 13,
+      "token": "inner_seeds=(42,) if SMOKE else (42,2026)",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V51_code.py",
+      "view_line": 619
+    },
+    {
+      "fact": "Số vòng V5.1 bằng round của 1,10 nhân median pilot",
+      "file": "D:\\Antigravity_S6E11\\references\\V5_01_Full_Refit.ipynb",
+      "cell1": 13,
+      "cell_line": 6,
+      "token": "round(1.10*pilots[m].median())",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V51_code.py",
+      "view_line": 773
+    },
+    {
+      "fact": "V5.1 tái dùng prediction B6 để dựng B5",
+      "file": "D:\\Antigravity_S6E11\\references\\V5_01_Full_Refit.ipynb",
+      "cell1": 13,
+      "cell_line": 21,
+      "token": "pred[\"B5\"].append(values[\"B6\"])",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V51_code.py",
+      "view_line": 788
+    },
+    {
+      "fact": "V5.1 giữ nguyên OOF V3 và thay phần test bằng full refit",
+      "file": "D:\\Antigravity_S6E11\\references\\V5_01_Full_Refit.ipynb",
+      "cell1": 13,
+      "cell_line": 23,
+      "token": "changed={m:(bank[m][0],np.mean(pred[m],axis=0))",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V51_code.py",
+      "view_line": 790
+    },
+    {
+      "fact": "Nhánh refit V5.1 return trước all_variants",
+      "file": "D:\\Antigravity_S6E11\\references\\V5_01_Full_Refit.ipynb",
+      "cell1": 16,
+      "cell_line": 34,
+      "token": "full_refit(); return",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V51_code.py",
+      "view_line": 845
+    },
+    {
+      "fact": "D3 thực sự là HistGradientBoosting sklearn, không phải EBM interpret",
+      "file": "research_v3.zip!research_v3/scripts/exp_d_cat_ebm.py",
+      "cell1": null,
+      "cell_line": 262,
+      "token": "hgb = HistGradientBoostingClassifier(",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_d_cat_ebm.py",
+      "view_line": 262
+    },
+    {
+      "fact": "V3 research có logistic stacking thay thế simplex",
+      "file": "research_v3.zip!research_v3/scripts/exp_e_ensemble.py",
+      "cell1": null,
+      "cell_line": 180,
+      "token": "clf = LogisticRegression(C=C_lr, max_iter=1000)",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_e_ensemble.py",
+      "view_line": 180
+    },
+    {
+      "fact": "V3 research có greedy hill climbing trọng số",
+      "file": "research_v3.zip!research_v3/scripts/exp_e_ensemble.py",
+      "cell1": null,
+      "cell_line": 73,
+      "token": "def hill_climb_ranks(",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_e_ensemble.py",
+      "view_line": 73
+    },
+    {
+      "fact": "V3 research có Gaussian rank transform",
+      "file": "research_v3.zip!research_v3/scripts/exp_e_ensemble.py",
+      "cell1": null,
+      "cell_line": 64,
+      "token": "\"oof_g\": stats.norm.ppf",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_e_ensemble.py",
+      "view_line": 64
+    },
+    {
+      "fact": "Pruning research cho phép loại thành viên nếu delta ít nhất -3e-6",
+      "file": "research_v3.zip!research_v3/scripts/exp_e_ensemble.py",
+      "cell1": null,
+      "cell_line": 300,
+      "token": "if best_drop_delta >= -3e-6:",
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_e_ensemble.py",
+      "view_line": 300
+    }
+  ],
+  "checks": [
+    {
+      "name": "source snapshot:V1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source snapshot:V3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source snapshot:V51",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source snapshot:baseline00",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "pinned CSV:gm_test.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "pinned CSV:v51_refit_test.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V1:c3:V1 khai báo 5 outer folds",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V1:c3:V1 khóa seed chia outer folds bằng 42",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V1:c3:V1 XGBoost dùng ba seed 7, 42, 2026",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V1:c13:GLM V1 dùng TargetEncoder sklearn smooth=50, cv=5",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V1:c13:GLM V1 dùng LogisticRegression C=1, max_iter=500",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V1:c7:Spline V1 được fit trước CV trên merchant risk của train+test",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V1:c15:LightGBM V1 đặt số lá theo 2 mũ depth",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V1:c17:XGBoost V1 bỏ 10% outer train theo seed khi fit",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V1:c17:XGBoost V1 xuất margin để lấy trung bình",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V1:c21:V1 có trọng số rank blend 45/35/20",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V1:c23:V1 dùng gate bootstrap để chọn tri-model hoặc fallback 50/50",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V1:c25:Output V1 là blend percentile rank",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c10:Thành viên A3 V3 gọi recipe A1 với C=1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c10:A4 V3 gọi recipe A4 với C=0,5",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c10:GLM V3 có spline cubic uniform 10 knots",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c10:GLM V3 có spline cubic quantile 7 knots",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c10:Margin train V3 được dựng qua inner folds",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c12:B2 V3 là LightGBM 3 lá, 2800 vòng",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c12:B3 V3 là LightGBM 4 lá, 2200 vòng",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c12:B5 V3 dùng tập con seed của B6",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c12:LightGBM offset cộng lại GLM margin khi dự đoán",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c14:C0 V3 là XGBoost lossguide tối đa 3 lá",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c14:C2 V3 truyền GLM margin vào DMatrix",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c16:D1 V3 là CatBoost depth 3, lr 0,03",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c16:D2 V3 truyền GLM baseline qua Pool",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c18:Simplex V3 dùng optimizer SLSQP của SciPy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c18:Fit simplex V3 còn tối ưu scale a và intercept b",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c18:Hàm simplex V3 chỉ trả lại vector trọng số",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c18:V3 chọn cách ensemble theo OOF đã tính",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c20:Platt V3 là logistic regression một đầu vào C=10",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V3:c20:V3 yêu cầu slope calibration dương",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V51:c4:Notebook V5.1 mặc định chạy TASK refit",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V51:c6:Meta V5.1 đổi riêng B2/B3 từ probability sang logit",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V51:c6:Meta V5.1 fit weights từ OOF V3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V51:c6:V5.1 dùng cùng dạng Platt calibration",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V51:c11:Margin full V5.1 dùng hai inner seeds khi FULL",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V51:c13:Số vòng V5.1 bằng round của 1,10 nhân median pilot",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V51:c13:V5.1 tái dùng prediction B6 để dựng B5",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V51:c13:V5.1 giữ nguyên OOF V3 và thay phần test bằng full refit",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:V51:c16:Nhánh refit V5.1 return trước all_variants",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:exp_d_cat_ebm.py:D3 thực sự là HistGradientBoosting sklearn, không phải EBM interpret",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:exp_e_ensemble.py:V3 research có logistic stacking thay thế simplex",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:exp_e_ensemble.py:V3 research có greedy hill climbing trọng số",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:exp_e_ensemble.py:V3 research có Gaussian rank transform",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "code:exp_e_ensemble.py:Pruning research cho phép loại thành viên nếu delta ít nhất -3e-6",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manifest members = summary members",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "V3 code members = manifest members",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "V51 SHORT = V3 members",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:A3_GLM_Bag5_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:A3_GLM_Bag5_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:A3_GLM_Bag5_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:A3_GLM_Bag5_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:A4_GLM_Lead2Slim_Bag5_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:A4_GLM_Lead2Slim_Bag5_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:A4_GLM_Lead2Slim_Bag5_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:A4_GLM_Lead2Slim_Bag5_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:B2_LGB_Leaves3_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:B2_LGB_Leaves3_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank probability:B2_LGB_Leaves3_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:B2_LGB_Leaves3_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:B2_LGB_Leaves3_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank probability:B2_LGB_Leaves3_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:B3_LGB_Depth2_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:B3_LGB_Depth2_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank probability:B3_LGB_Depth2_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:B3_LGB_Depth2_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:B3_LGB_Depth2_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank probability:B3_LGB_Depth2_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:B5_LGB_GLMBoost_3Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:B5_LGB_GLMBoost_3Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:B5_LGB_GLMBoost_3Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:B5_LGB_GLMBoost_3Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:B6_LGB_GLMBoost_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:B6_LGB_GLMBoost_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:B6_LGB_GLMBoost_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:B6_LGB_GLMBoost_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:C0_XGB_Leaves3_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:C0_XGB_Leaves3_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:C0_XGB_Leaves3_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:C0_XGB_Leaves3_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:C2_XGB_GLMBoost_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:C2_XGB_GLMBoost_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:C2_XGB_GLMBoost_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:C2_XGB_GLMBoost_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:D1_CatBoost_Sym_3Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:D1_CatBoost_Sym_3Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:D1_CatBoost_Sym_3Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:D1_CatBoost_Sym_3Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:D2_CatBoost_GLMBoost_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:D2_CatBoost_GLMBoost_5Seed_oof.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:D2_CatBoost_GLMBoost_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank shape/finite:D2_CatBoost_GLMBoost_5Seed_test.npy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "bank SHA:clean_glm_margins_5fold.npz",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "clean margins has 15 fold arrays",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "clean margins all finite",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "17 research base variants recorded",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "D3 historical checkpoint exists",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "C1/D3 absent final members",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "research V3 CSV = release V2 CSV bytes",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "release GM CSV = pinned A bytes",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "CSV schema/ID/probability:V1 final CSV",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "CSV schema/ID/probability:V3 final CSV",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "V51 full CSV matches pin",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "CSV schema/ID/probability:V51 full CSV",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "V51 stored rounds = formula from five pilots",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "V51 run records full train and five seeds",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "five refit seed checkpoints",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "refit seed finite/shape:refit100_seed_248fe68ce9b859fca708fa42.npz",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "refit seed finite/shape:refit100_seed_6aa04a898b15b2227d9bc2c1.npz",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "refit seed finite/shape:refit100_seed_6ed509432996695875c0f62d.npz",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "refit seed finite/shape:refit100_seed_884472ae64d5f11b23064774.npz",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "refit seed finite/shape:refit100_seed_b0058ca0f6a4119a9f022913.npz",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "refit member seed counts",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "temporary smoke stays in report folder",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "smoke copy same bytes:notebooks/run_smoke.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "smoke copy same bytes:notebooks/00_GM80_V51_20.ipynb",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "smoke copy same bytes:smoke_inputs/gm_test.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "smoke copy same bytes:smoke_inputs/v51_refit_test.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "smoke copy same bytes:smoke_inputs/sample_submission.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "baseline00 fresh process EXIT0 and mode SMOKE",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "V51 fixture is shuffled",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "smoke CSV schema/ID/range:baseline_grandmaster",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "smoke CSV formula:baseline_grandmaster",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "smoke CSV schema/ID/range:submission",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "smoke CSV formula:submission",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "smoke CSV schema/ID/range:candidate_probability_80_20",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "smoke CSV formula:candidate_probability_80_20",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:D:\\Antigravity_S6E11\\AGENTS.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:D:\\Antigravity_S6E11\\START_HERE.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:D:\\Antigravity_S6E11\\reports\\V1_V3_V51_Canonical_Flow_20261213.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:D:\\Antigravity_S6E11\\notebooks\\run_smoke.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:D:\\Antigravity_S6E11\\S6E11_Final_Results_95.237.zip",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:C:\\Users\\ADMIN\\Downloads\\research_v3.zip",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:C:\\Users\\ADMIN\\Downloads\\S6E11_Three_Submitted_Solutions_Archive.zip",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:D:\\Antigravity_S6E11\\version\\Submit_V5\\Output\\V5.1.zip",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:D:\\Antigravity_S6E11\\references\\V5_01_Full_Refit.ipynb",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:D:\\Antigravity_S6E11\\notebooks\\00_GM80_V51_20.ipynb",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:D:\\Antigravity_S6E11\\kaggle_inputs\\gm_test.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged:D:\\Antigravity_S6E11\\kaggle_inputs\\v51_refit_test.csv",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "artifacts": {
+    "A3_GLM_Bag5_oof.npy": {
+      "shape": [
+        699960
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -19.59381103515625,
+      "max": 9.567691802978516
+    },
+    "A3_GLM_Bag5_test.npy": {
+      "shape": [
+        299984
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -18.220977783203125,
+      "max": 8.789888381958008
+    },
+    "A4_GLM_Lead2Slim_Bag5_oof.npy": {
+      "shape": [
+        699960
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -19.391883850097656,
+      "max": 9.32086181640625
+    },
+    "A4_GLM_Lead2Slim_Bag5_test.npy": {
+      "shape": [
+        299984
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -18.15458106994629,
+      "max": 8.615954399108887
+    },
+    "B2_LGB_Leaves3_5Seed_oof.npy": {
+      "shape": [
+        699960
+      ],
+      "dtype": "float32",
+      "scale_from_code": "probability",
+      "min": 2.5848908080661204e-07,
+      "max": 0.9997802972793579
+    },
+    "B2_LGB_Leaves3_5Seed_test.npy": {
+      "shape": [
+        299984
+      ],
+      "dtype": "float32",
+      "scale_from_code": "probability",
+      "min": 6.5846069219333e-07,
+      "max": 0.9993408918380737
+    },
+    "B3_LGB_Depth2_5Seed_oof.npy": {
+      "shape": [
+        699960
+      ],
+      "dtype": "float32",
+      "scale_from_code": "probability",
+      "min": 2.2885073747147544e-07,
+      "max": 0.9998148083686829
+    },
+    "B3_LGB_Depth2_5Seed_test.npy": {
+      "shape": [
+        299984
+      ],
+      "dtype": "float32",
+      "scale_from_code": "probability",
+      "min": 6.51216851110803e-07,
+      "max": 0.9994023442268372
+    },
+    "B5_LGB_GLMBoost_3Seed_oof.npy": {
+      "shape": [
+        699960
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -19.526630401611328,
+      "max": 9.522047996520996
+    },
+    "B5_LGB_GLMBoost_3Seed_test.npy": {
+      "shape": [
+        299984
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -18.28056526184082,
+      "max": 8.719586372375488
+    },
+    "B6_LGB_GLMBoost_5Seed_oof.npy": {
+      "shape": [
+        699960
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -19.502328872680664,
+      "max": 9.53048038482666
+    },
+    "B6_LGB_GLMBoost_5Seed_test.npy": {
+      "shape": [
+        299984
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -18.316600799560547,
+      "max": 8.690258979797363
+    },
+    "C0_XGB_Leaves3_5Seed_oof.npy": {
+      "shape": [
+        699960
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -14.733466148376465,
+      "max": 8.427712440490723
+    },
+    "C0_XGB_Leaves3_5Seed_test.npy": {
+      "shape": [
+        299984
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -13.700989723205566,
+      "max": 7.345554828643799
+    },
+    "C2_XGB_GLMBoost_5Seed_oof.npy": {
+      "shape": [
+        699960
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -19.512075424194336,
+      "max": 9.52869987487793
+    },
+    "C2_XGB_GLMBoost_5Seed_test.npy": {
+      "shape": [
+        299984
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -18.374954223632812,
+      "max": 8.697903633117676
+    },
+    "D1_CatBoost_Sym_3Seed_oof.npy": {
+      "shape": [
+        699960
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -13.343793869018555,
+      "max": 9.68740177154541
+    },
+    "D1_CatBoost_Sym_3Seed_test.npy": {
+      "shape": [
+        299984
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -12.95238208770752,
+      "max": 8.674509048461914
+    },
+    "D2_CatBoost_GLMBoost_5Seed_oof.npy": {
+      "shape": [
+        699960
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -19.62830352783203,
+      "max": 9.61116886138916
+    },
+    "D2_CatBoost_GLMBoost_5Seed_test.npy": {
+      "shape": [
+        299984
+      ],
+      "dtype": "float32",
+      "scale_from_code": "margin",
+      "min": -18.255748748779297,
+      "max": 8.762938499450684
+    },
+    "research_log": [
+      {
+        "exp_id": "A1_GLM_BaseInd",
+        "pooled_oof_auc_recorded": 0.9504559961316232,
+        "source_line": 1
+      },
+      {
+        "exp_id": "A2_GLM_Lead2Inter",
+        "pooled_oof_auc_recorded": 0.950405911980319,
+        "source_line": 2
+      },
+      {
+        "exp_id": "A3_GLM_Bag5",
+        "pooled_oof_auc_recorded": 0.9505778317645767,
+        "source_line": 3
+      },
+      {
+        "exp_id": "B0_LGB_E51e_Ctrl",
+        "pooled_oof_auc_recorded": 0.9504232561115864,
+        "source_line": 4
+      },
+      {
+        "exp_id": "B1_LGB_LeadCent",
+        "pooled_oof_auc_recorded": 0.9503887767935225,
+        "source_line": 5
+      },
+      {
+        "exp_id": "B2_LGB_Leaves3_5Seed",
+        "pooled_oof_auc_recorded": 0.9506692748642752,
+        "source_line": 6
+      },
+      {
+        "exp_id": "B3_LGB_Depth2_5Seed",
+        "pooled_oof_auc_recorded": 0.9506205244275304,
+        "source_line": 7
+      },
+      {
+        "exp_id": "B4_LGB_Depth3_3Seed",
+        "pooled_oof_auc_recorded": 0.950309890746915,
+        "source_line": 8
+      },
+      {
+        "exp_id": "B5_LGB_GLMBoost_3Seed",
+        "pooled_oof_auc_recorded": 0.9507831845286724,
+        "source_line": 9
+      },
+      {
+        "exp_id": "B6_LGB_GLMBoost_5Seed",
+        "pooled_oof_auc_recorded": 0.9508123604358217,
+        "source_line": 10
+      },
+      {
+        "exp_id": "A4_GLM_Lead2Slim_Bag5",
+        "pooled_oof_auc_recorded": 0.95062889277168,
+        "source_line": 11
+      },
+      {
+        "exp_id": "C0_XGB_Leaves3_5Seed",
+        "pooled_oof_auc_recorded": 0.9505243879701378,
+        "source_line": 12
+      },
+      {
+        "exp_id": "C1_XGB_Lossguide_5Seed",
+        "pooled_oof_auc_recorded": 0.9504215516169214,
+        "source_line": 13
+      },
+      {
+        "exp_id": "C2_XGB_GLMBoost_5Seed",
+        "pooled_oof_auc_recorded": 0.9508547314784194,
+        "source_line": 14
+      },
+      {
+        "exp_id": "D1_CatBoost_Sym_3Seed",
+        "pooled_oof_auc_recorded": 0.9498938236364746,
+        "source_line": 15
+      },
+      {
+        "exp_id": "D2_CatBoost_GLMBoost_5Seed",
+        "pooled_oof_auc_recorded": 0.9507547377519616,
+        "source_line": 16
+      },
+      {
+        "exp_id": "D3_HistGBDT_3Seed",
+        "pooled_oof_auc_recorded": 0.9501814249491597,
+        "source_line": 17
+      },
+      {
+        "exp_id": "V3_Final_Ensemble",
+        "pooled_oof_auc_recorded": 0.9510770826396684,
+        "source_line": 18
+      }
+    ],
+    "manifest_final_oof_auc_recorded": 0.9510770826396684,
+    "members": [
+      "A3_GLM_Bag5",
+      "A4_GLM_Lead2Slim_Bag5",
+      "B2_LGB_Leaves3_5Seed",
+      "B3_LGB_Depth2_5Seed",
+      "B5_LGB_GLMBoost_3Seed",
+      "B6_LGB_GLMBoost_5Seed",
+      "C0_XGB_Leaves3_5Seed",
+      "C2_XGB_GLMBoost_5Seed",
+      "D1_CatBoost_Sym_3Seed",
+      "D2_CatBoost_GLMBoost_5Seed"
+    ],
+    "V1_submission": {
+      "rows": 299984,
+      "columns": [
+        "id",
+        "is_fraud"
+      ],
+      "min": 1.9001013387380664e-05,
+      "max": 1.0,
+      "mean": 0.5000016667555603,
+      "sha256": "aa1fa985c92bf8c349950124bee03f6e09bc386fea0639bb5cc8a84c3c789542"
+    },
+    "V3_submission": {
+      "rows": 299984,
+      "columns": [
+        "id",
+        "is_fraud"
+      ],
+      "min": 1.38291747200468e-07,
+      "max": 0.9997558975437857,
+      "mean": 0.01659866053342513,
+      "sha256": "2cfae2ca1787437e9739e53cc0d57b7387e85f6eca3d68b78fe3e1e8f8c197bf"
+    },
+    "V51_submission": {
+      "rows": 299984,
+      "columns": [
+        "id",
+        "is_fraud"
+      ],
+      "min": 1.1734957189201362e-07,
+      "max": 0.9997972356428483,
+      "mean": 0.01666262952640811,
+      "sha256": "10bb0a14b8a9bb8788e11966e566cc2f5b0fd526d92f633d20b9bfb563ba8816"
+    },
+    "full_rounds": {
+      "C0": 2543,
+      "B6": 376,
+      "C2": 844,
+      "D1": 3611,
+      "D2": 1178
+    },
+    "refit_seed_array_counts": {
+      "A4": 5,
+      "B2": 5,
+      "B3": 5,
+      "B6": 5,
+      "C0": 5,
+      "C2": 5,
+      "D1": 3,
+      "D2": 5
+    },
+    "V51_has_own_oof_artifact": false
+  },
+  "smoke": {
+    "rows": 512,
+    "mode": "SMOKE",
+    "accelerator": "CPU",
+    "models_fit": 0,
+    "elapsed_seconds": 1.385477500007255,
+    "formula_max_abs_errors": {
+      "baseline_grandmaster": 0.0,
+      "submission": 5.551115123125783e-17,
+      "candidate_probability_80_20": 1.1102230246251565e-16
+    },
+    "runner_copied_byte_for_byte": true,
+    "notebook_copied_byte_for_byte": true,
+    "output_directory": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\smoke"
+  },
+  "protected_before_sha256": {
+    "D:\\Antigravity_S6E11\\AGENTS.md": "02496e302187568f2ea700460873bea8246d789dbfd296464e81ac5f310d8433",
+    "D:\\Antigravity_S6E11\\START_HERE.md": "a40536fcfeec2cce7366010505e0f6f83bf905738c11d786dc755fc87d48e800",
+    "D:\\Antigravity_S6E11\\reports\\V1_V3_V51_Canonical_Flow_20261213.md": "e08ba771f93a0fe4e62b232a31765901c99b1c35903344ae6198507f669f6976",
+    "D:\\Antigravity_S6E11\\notebooks\\run_smoke.py": "a097532b25ee1745922faf69b079193bb5dfd504f5c6ef72e744ff2d8415c34c",
+    "D:\\Antigravity_S6E11\\S6E11_Final_Results_95.237.zip": "e8f935cd43e6f63f031d26a281979ae63d02a34867938d131199d08b8d4c6192",
+    "C:\\Users\\ADMIN\\Downloads\\research_v3.zip": "135076790632625281cfcef0cdc81e3bf9032040515c43db4cad5f782f9d4fd5",
+    "C:\\Users\\ADMIN\\Downloads\\S6E11_Three_Submitted_Solutions_Archive.zip": "71fca37541aae33d2ea65e01fd46d7cef3d19efa443d0ae86d69044a3be7aa47",
+    "D:\\Antigravity_S6E11\\version\\Submit_V5\\Output\\V5.1.zip": "d6b65dc654bcc367e16dfb93fea2ba1a2d143ac7811fe4eca38c3b73f549d980",
+    "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb": "ba57311e6a35955b48ec10a3e063abe32b287db39cbfc082a3e9eca71db7c373",
+    "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb": "33647fae2a265a55b9d9a9c4b978dd29c5173a5b3c9a0c766749a74425d06544",
+    "D:\\Antigravity_S6E11\\references\\V5_01_Full_Refit.ipynb": "4260a0c925182ca39af7b347fca9c3a99755fbce927ed7b29ae3aa22920e87b0",
+    "D:\\Antigravity_S6E11\\notebooks\\00_GM80_V51_20.ipynb": "e1cffcb3c69b0a26032c868f78fbf7fe9def1f73d3bcc2f0ebb48d5733807deb",
+    "D:\\Antigravity_S6E11\\kaggle_inputs\\gm_test.csv": "de75abde42048336046c2400f320ff4deaab00f4194985479f919da2375e9a22",
+    "D:\\Antigravity_S6E11\\kaggle_inputs\\v51_refit_test.csv": "10bb0a14b8a9bb8788e11966e566cc2f5b0fd526d92f633d20b9bfb563ba8816"
+  }
+}

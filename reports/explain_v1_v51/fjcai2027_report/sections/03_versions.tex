@@ -1,0 +1,142 @@
+\section{Các phiên bản trên luồng canonical}
+
+\subsection{Frozen V1: phối thứ hạng của ba họ}
+
+\repo V1 đọc CSV, tạo raw/digit/TE/frequency và spline, rồi fit GLM, LightGBM và XGBoost.
+LightGBM dùng depth hai, bốn lá, 2\,000 vòng và learning rate 0,03. XGBoost dùng depth hai,
+3\,000 vòng cố định, learning rate 0,03, ba seed 7/42/2026 và lấy 90\% outer-train rows để
+fit mỗi seed. Không mô tả fit XGB này như train toàn outer train có early stopping
+~\cite{v1src}.
+
+\repo V1 đổi từng vector thành rank rồi phối theo
+\begin{equation}
+ s=0{,}45\,r_{\rm GLM}+0{,}35\,r_{\rm XGB}+0{,}20\,r_{\rm LGB}.
+\end{equation}
+Vì đầu ra là rank score, tên cột \texttt{is\_fraud} không làm nó tự thành xác suất hiệu
+chỉnh. Pooled OOF của GLM/LGB/XGB ba seed được ghi xấp xỉ
+0,9504425/0,9504212/0,9504396; rank blend cuối đạt \VOneAUC\ và public
+\PublicOne~\cite{v1src,v1readme,v3manifest}.
+
+\repo Hạn chế có thể chỉ vào code gồm spline fit toàn X trước CV; cache validity chủ yếu
+so chiều dài thay vì ID/fold/hash; TargetEncoder không truyền random\_state; và lựa chọn
+blend nhìn cùng prediction OOF. Stream lưu trong notebook cho thấy các nhánh chính đã
+load cache, không chứng minh một fresh scratch run ngay trong execution được giữ
+~\cite{v1src,lineage}. \inference V1 là đối chứng để xem thêm biểu diễn hoặc cách phối
+có bổ sung thông tin hay không; chưa có paired result đủ để dựng một baseline raw-only
+trước V1.
+
+\subsection{V3: mở rộng bank và học bộ phối}
+
+\repo V3 dùng V1 làm đối chứng nghiên cứu nhưng predictor cuối không cần prediction V1
+để infer. Bộ cuối gồm mười thành viên ở Bảng~\ref{tab:members}. B2/B3/C0/D1 là các nhánh
+độc lập; B5/B6/C2/D2 điều chỉnh trên nền GLM. A3 còn có vai trò gián tiếp qua offset
+~\cite{v3src,v3manifest}.
+
+\begin{table}[!t]
+\caption{Mười thành viên cuối của V3 và V5.1~\cite{v3manifest,v51src}.}
+\label{tab:members}
+\centering
+\begin{tabular}{@{}L{1.2cm}L{1.9cm}L{3.3cm}@{}}
+\toprule Mã & Họ & Vai trò\\\midrule
+A3, A4 & GLM & Độc lập, A3 tạo nền\\
+B2, B3 & LightGBM & Độc lập\\
+B5, B6 & LightGBM & Offset GLM\\
+C0 & XGBoost & Độc lập\\
+C2 & XGBoost & Offset GLM\\
+D1 & CatBoost & Độc lập\\
+D2 & CatBoost & Offset GLM\\\bottomrule
+\end{tabular}
+\end{table}
+
+\repo V3 chuyển từ rank blend cố định sang các candidate rule trên bank OOF, gồm equal
+rank, standardized logit và simplex. Code chọn method từ kết quả đánh giá trên bank này.
+Meta seed phụ 7 thay splitter meta, không retrain mọi base trên outer split mới.
+Pooled OOF cuối \VThreeAUC, cao hơn V1 một lượng \AUCdelta. Public tăng tới
+\PublicThree~\cite{v3src,v3manifest,v3readme}.
+
+\repo Thay đổi GLM, feature, offset và meta cùng xuất hiện trong quá trình V1 đến V3.
+Vì vậy mức tăng tổng không được chia tùy ý thành gain riêng của từng kỹ thuật. Bộ nghiên
+cứu cũng có ứng viên không được giữ; ví dụ B4 sâu hơn có AUC 0,9503099 so B2 0,9506693,
+và A2 nhiều feature hơn có 0,9504059 so A1 0,9504560 theo bảng ứng viên lịch sử
+~\cite{v3manifest}.
+
+\repo Mean weights trong Hình~\ref{fig:weights} là kết quả cách phối, không phải phần
+trăm đóng góp nhân quả vào AUC. B5 chia sẻ seed với B6; A3 cung cấp offset. Mười đầu ra
+không tương đương mười nguồn sai số độc lập. Muốn bỏ một thành viên cần một ablation
+đúng protocol thay vì chỉ nhìn weight~\cite{v3src,v3manifest}.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=6.0cm,xbar,bar width=6pt,
+ symbolic y coords={A3,A4,B2,B3,B5,B6,C0,C2,D1,D2},ytick=data,y dir=reverse,
+ xmin=0,xmax=21,xtick={0,5,10,15,20},xticklabel={\pgfmathprintnumber{\tick}\%},
+ xmajorgrids,axis lines*=left,enlarge y limits=.07,
+ nodes near coords={\pgfmathprintnumber[fixed,precision=2]{\pgfplotspointmeta}\%},
+ nodes near coords align={horizontal},every node near coord/.append style={font=\scriptsize},point meta=x]
+ \addplot[fill=ReportTeal,draw=none] table[x=weight_pct,y=member,col sep=comma]{data/weights.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Mean simplex weights của V3 sau chuẩn hóa logit. Weight phụ thuộc các cột cùng
+phối và thang score; chưa thay được ablation~\cite{v3manifest}.}
+\label{fig:weights}
+\end{figure}
+
+\subsection{V5.1: full refit của cùng hệ}
+
+\repo TASK refit trong V5.1 dùng bank OOF V3 và các CSV gốc, tạo margin train ngoài mẫu,
+fit lại A3/A4 và các cây trên toàn train rồi phối score test mới theo meta học từ bank cũ.
+Nhánh dispatcher có tên ranking, external hoặc EBM không có nghĩa những nhánh đó được gọi
+trong TASK refit~\cite{v51src}.
+
+\repo Đối với các cây dùng early stopping (ES), pilot chọn số vòng trong giao thức có
+validation; fit cuối dùng rounds khóa trước:
+\begin{equation}
+ R_m=\max\{1,\operatorname{round}(1{,}10\operatorname{median}(R_{m,\rm pilot}))\}.
+ \label{eq:rounds}
+\end{equation}
+B2/B3 giữ fixed rounds. Bảng~\ref{tab:rounds} ghi cấu hình thực có trong refit artifact.
+Độ biến động pilot C2 từ 74 đến 1\,284 vòng, D2 từ 31 đến 1\,553, cho thấy cần phân biệt
+recipe heuristic và một policy được chứng minh tối ưu~\cite{v51src,refitartifact}.
+
+\begin{table}[!t]
+\caption{Rounds và cấu trúc cây ở full refit V5.1~\cite{v51src,refitartifact}.}
+\label{tab:rounds}
+\centering
+\begin{tabular}{@{}lL{3.0cm}r@{}}
+\toprule Mã & Cấu trúc & Rounds\\\midrule
+B2 & Depth 2, 3 lá & 2\,800\\
+B3 & Depth 2, 4 lá & 2\,200\\
+B6/B5 & Depth 2, 4 lá & 376\\
+C0 & Lossguide, 3 lá & 2\,543\\
+C2 & Lossguide, 5 lá & 844\\
+D1 & Cat depth 3 & 3\,611\\
+D2 & Cat depth 3 & 1\,178\\\bottomrule
+\end{tabular}
+\end{table}
+
+\repo V5.1 giữ OOF của mỗi thành viên trong bank, thay phần test bằng prediction mới.
+B2/B3 trung bình probability rồi chuyển logit; các nhánh còn lại trung bình margin.
+Meta áp dụng công thức~(\ref{eq:meta}) theo các fold rồi calibration~(\ref{eq:platt}).
+Không dùng fitted train prediction của full model để giả làm OOF~\cite{v51src}.
+
+\background Fit trên toàn train dùng được nhiều nhãn hơn cho model cuối, trong khi fold
+averaging có lợi về giảm độ nhạy một fit. Sự đánh đổi cần được đo bằng protocol tương ứng;
+CV của architecture theo fold chưa tự đánh giá mọi lựa chọn CV/full-refit lúc inference.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[node distance=3mm,
+ stage/.style={draw=ReportLight,fill=ReportLight!35,align=center,text width=2.8cm,minimum height=1.0cm,font=\small},
+ arrow/.style={-{Stealth[length=1.7mm]},draw=ReportGray,line width=.6pt}]
+ \node[stage] (v1) at (0,0) {Frozen V1\\GLM, LGB, XGB\\Rank blend};
+ \node[stage] (v3) at (4.7,0) {V3 research\\Mở rộng feature/offset\\Simplex và Platt};
+ \node[stage] (v51) at (9.4,0) {V5.1 full refit\\Giữ bank OOF\\Tạo test mới};
+ \draw[arrow] (v1.east)--node[above,font=\scriptsize]{Mở rộng} (v3.west);
+ \draw[arrow] (v3.east)--node[above,font=\scriptsize]{Refit} (v51.west);
+\end{tikzpicture}
+\caption{Luồng canonical. Quan hệ V3 research với release V2 được kiểm bằng artifact;
+NB37/C68/M là nhánh khác. Mũi tên chỉ thay đổi pipeline, không khẳng định từng thay đổi đều
+đã được xác nhận gain độc lập~\cite{lineage,v1src,v3src,v51src}.}
+\label{fig:flow}
+\end{figure*}

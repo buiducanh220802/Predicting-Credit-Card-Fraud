@@ -1,0 +1,131 @@
+{
+  "source_kit": "D:\\Antigravity_S6E11\\reports\\explain_v1_v51\\06_presentation_kit.md",
+  "kit_sha256": "ee2856d368221aecff609f4d65e1e10c53357bbb6b8c92b9f96965ac52c6fccc",
+  "reference_pdf": "C:\\Users\\ADMIN\\Downloads\\draft.pdf",
+  "reference_sha256": "ce34cb3df8868d962a019dc233a32bad2fdbc0a82324d108286768a96f73c68c",
+  "source_pages": 22,
+  "output_frames": 15,
+  "cover_policy": "Slide 1 is also the research-question slide required by kit. No extra cover or appendix frames.",
+  "slides": [
+    {
+      "slide": 1,
+      "seconds": 25,
+      "kit_title": "Câu hỏi nghiên cứu: xếp hạng giao dịch có nguy cơ gian lận",
+      "kit_visual": "Sơ đồ giao dịch → điểm rủi ro",
+      "kit_note_and_sources": "Giải thích nhãn `is_fraud`; chưa nói chọn ngưỡng khóa thẻ. [Sự thật từ repo] `data/train.csv`, schema trong [02](02_data.md)",
+      "frame_label": "kit01"
+    },
+    {
+      "slide": 2,
+      "seconds": 35,
+      "kit_title": "Dữ liệu mất cân bằng",
+      "kit_visual": "Train/test, số nhãn dương/âm",
+      "kit_note_and_sources": "Train **699.960**, dương **11.689**; test **299.984**. Không dùng accuracy làm thành tích. [Sự thật từ repo] `_evidence/full/facts.json`, data_profiles, đọc từ `data/*.csv`",
+      "frame_label": "kit02"
+    },
+    {
+      "slide": 3,
+      "seconds": 35,
+      "kit_title": "ROC-AUC đo thứ tự, chưa đo chất lượng xác suất",
+      "kit_visual": "Ví dụ cặp dương/âm của [01](01_overview.md)",
+      "kit_note_and_sources": "[Kiến thức nền] Giải thích xác suất một hàng dương được xếp trên một hàng âm; public/private là hai tập nhãn ẩn khác nhau",
+      "frame_label": "kit03"
+    },
+    {
+      "slide": 4,
+      "seconds": 45,
+      "kit_title": "Luồng có bằng chứng: V1 → V3 → V5.1",
+      "kit_visual": "Mermaid của [01](01_overview.md)",
+      "kit_note_and_sources": "[Sự thật từ repo] V3 được đóng gói thành release V2; NB37 là nhánh hệ khác. Nguồn: Lineage và `reports/V1_V3_V51_Canonical_Flow_20261213.md`, §§1–4",
+      "frame_label": "kit04"
+    },
+    {
+      "slide": 5,
+      "seconds": 40,
+      "kit_title": "V1: mô hình đơn giản và phối thứ hạng",
+      "kit_visual": "GLM + LightGBM + XGBoost → rank blend",
+      "kit_note_and_sources": "[Sự thật từ repo] Trọng số **0,45/0,20/0,35** theo thứ tự vừa nêu; V1-src cell20. GLM là hồi quy logistic có đặc trưng biến đổi",
+      "frame_label": "kit05"
+    },
+    {
+      "slide": 6,
+      "seconds": 45,
+      "kit_title": "Tạo đặc trưng đúng phạm vi fit",
+      "kit_visual": "Train fold → encoder → validation",
+      "kit_note_and_sources": "[Sự thật từ repo] V1 tree **60** cột, V3 tree **69**; TE học từ nhãn phải nằm trong fold. Nguồn: V1-src cells6,8,14; V3-src cells6,11. Nêu ngoại lệ spline V1 fit toàn X",
+      "frame_label": "kit06"
+    },
+    {
+      "slide": 7,
+      "seconds": 40,
+      "kit_title": "V3: mở rộng bank, GLM cung cấp nền",
+      "kit_visual": "GLM → offset → residual trees",
+      "kit_note_and_sources": "[Sự thật từ repo] **10** thành viên A3/A4/B2/B3/B5/B6/C0/C2/D1/D2; V3-src cells9–15, Summary.members. Offset là điểm nền cộng vào log-odds",
+      "frame_label": "kit07"
+    },
+    {
+      "slide": 8,
+      "seconds": 45,
+      "kit_title": "OOF và học cách phối",
+      "kit_visual": "Base OOF → standardized logits → simplex meta",
+      "kit_note_and_sources": "[Sự thật từ repo] Outer **5-fold**, seed **42**; trọng số không âm tổng bằng một; V3-src cells2,17. Giải thích giới hạn fixed OOF bank khi nói về nesting",
+      "frame_label": "kit08"
+    },
+    {
+      "slide": 9,
+      "seconds": 45,
+      "kit_title": "Những thành viên giống và khác nhau",
+      "kit_visual": "`02_v3_weights.png`, `03_v3_oof_correlation.png`",
+      "kit_note_and_sources": "[Sự thật từ repo] Trọng số là kết quả phối, chưa phải đóng góp nhân quả; GLM còn có vai trò gián tiếp qua offset. Nguồn: manifest V3, V3-src cells9,17",
+      "frame_label": "kit09"
+    },
+    {
+      "slide": 10,
+      "seconds": 45,
+      "kit_title": "V1 → V3 đã đo được gì?",
+      "kit_visual": "`04_v1_v3_folds.png`",
+      "kit_note_and_sources": "[Sự thật từ repo] OOF **0,95089886→0,95107708**, public **0,95069→0,95092**; Summary và Public. Nói đây là kết quả legacy, không chứng nhận toàn bộ quy trình không thiên lệch",
+      "frame_label": "kit10"
+    },
+    {
+      "slide": 11,
+      "seconds": 40,
+      "kit_title": "V5.1 thay cách train cho test",
+      "kit_visual": "OOF V3 giữ lại; full-train model tạo test mới",
+      "kit_note_and_sources": "[Sự thật từ repo] V51-src cells5,10–12. Không có hàng OOF mới cho full policy; giải thích vì sao train trên tất cả dữ liệu không tự tạo điểm validation",
+      "frame_label": "kit11"
+    },
+    {
+      "slide": 12,
+      "seconds": 45,
+      "kit_title": "Fixed rounds và calibration",
+      "kit_visual": "Bảng median pilot × multiplier; đường sigmoid",
+      "kit_note_and_sources": "[Sự thật từ repo] Multiplier **1,10**, C2 **844** rounds; V51-src cells11–12 và `V5.1.zip::s6e11_v5/full/refit/refit.json`. Platt hệ số dương bảo toàn thứ hạng; V51-src cell5",
+      "frame_label": "kit12"
+    },
+    {
+      "slide": 13,
+      "seconds": 40,
+      "kit_title": "Kết quả cuối và giới hạn kết luận",
+      "kit_visual": "`01_cv_public.png`",
+      "kit_note_and_sources": "[Sự thật từ repo] Public V5.1 **0,95123**; Public. Ô CV V5.1 để trống có chủ đích. Ảnh có **0,94843** thiếu header nên chưa gán private",
+      "frame_label": "kit13"
+    },
+    {
+      "slide": 14,
+      "seconds": 40,
+      "kit_title": "Điều gì đã thử mà chưa thành công?",
+      "kit_visual": "V4 ablation và V6 stability gate từ [05](05_limitations_and_future.md)",
+      "kit_note_and_sources": "[Sự thật từ repo] V4.1 bỏ lead2 làm ensemble **0,95106075**; V4.1_screen.json. V6 EBM+Digit tăng pooled nhưng chỉ **3/5** fold thắng; screening.csv",
+      "frame_label": "kit14"
+    },
+    {
+      "slide": 15,
+      "seconds": 35,
+      "kit_title": "Điều đã học và hướng kiểm chứng tiếp",
+      "kit_visual": "Ba kết luận + một bước thực nghiệm",
+      "kit_note_and_sources": "[Suy luận] Ưu tiên validation end-to-end cho full policy và export artifact rõ ID/fold; chưa hứa thêm gain. [Sự thật từ repo] Các lỗ hổng được chỉ ra trong [08](08_inconsistencies_and_gaps.md)",
+      "frame_label": "kit15"
+    }
+  ]
+}

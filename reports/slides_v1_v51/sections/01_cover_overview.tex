@@ -1,0 +1,95 @@
+% ==============================================================================
+% Phần 1: Trang bìa, Giới thiệu tổng quan dự án & Cuộc thi (Slides 1–3)
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% Slide 1: Trang bìa — tiêu đề, môn học, thành viên & % đóng góp
+% ------------------------------------------------------------------------------
+\begin{frame}[c,label=slide01]
+\begin{beamercolorbox}[wd=\textwidth,sep=11pt,center,rounded=true,shadow=true]{title}
+  {\usebeamerfont{title}Phát hiện gian lận giao dịch thẻ tín dụng\par}
+  \vskip5pt
+  {\usebeamerfont{subtitle}Phân tích dữ liệu, kiến trúc mô hình và kiểm định ROC-AUC trên Kaggle S6E11\par}
+\end{beamercolorbox}
+
+\vspace{5mm}
+\centering
+{\large Học máy}\par
+\vskip3pt
+{\small Trường Đại học Công nghệ -- ĐHQGHN}\par
+
+\vspace{5mm}
+{\small
+\begin{tabular}{@{}L{5.6cm}L{2.8cm}r@{}}
+  \toprule
+  \textbf{Thành viên nhóm} & \textbf{MSSV} & \textbf{Đóng góp} \\
+  \midrule
+  Bùi Đức Anh & 24021355 & **\% \\
+  Nguyễn Xuân Tùng & 24021666 & **\% \\
+  Nguyễn Hoàng Bảo & 24021385 & **\% \\
+  \bottomrule
+\end{tabular}}
+
+\speak{Kính chào thầy/cô và các anh/chị. Hôm nay nhóm xin trình bày bài toán phát hiện gian lận giao dịch thẻ tín dụng trên bộ dữ liệu Kaggle Playground Series S6E11, tập trung vào hành trình cải tiến thực nghiệm từ phiên bản nền Frozen V1 qua V3 đến V5.1 Full Refit. Trên trang bìa có bảng thành viên và tỷ lệ đóng góp của từng người trong nhóm. Nguồn: TODO\_user\_metadata (bổ sung tên thành viên/môn học); V1\_V3\_V51\_Canonical\_Flow\_20261213.md.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 2: Giới thiệu tổng quan dự án & giá trị thực tiễn
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide02]{1. Giới thiệu tổng quan dự án \& Bài toán}
+\begin{block}{Mục tiêu nghiên cứu trung tâm}
+Xây dựng chuỗi mô hình xếp hạng rủi ro gian lận (\texttt{is\_fraud}) trên \textbf{999.944} giao dịch thẻ tín dụng (Kaggle S6E11), ưu tiên cao độ \textbf{tính trung thực đánh giá ngoài mẫu}, giải mã tín hiệu đuôi phi tuyến và tăng tối đa ROC-AUC thực chất.
+\end{block}
+
+\vspace{2mm}
+\centering\small
+\begin{tabular}{@{}L{3.8cm}L{10.0cm}@{}}
+  \toprule
+  \textbf{Góc nhìn} & \textbf{Bài toán đặt ra và giá trị cốt lõi} \\
+  \midrule
+  \textbf{Đội điều tra rủi ro} & Chấm điểm rủi ro trong \([0,1]\) để đẩy giao dịch nghi vấn lên đầu hàng đợi kiểm tra thủ công khi nguồn lực có hạn. \\
+  \textbf{Quản trị tổn thất} & Bắt đúng các kịch bản lừa đảo hiếm (\textbf{1,67\%}) như thử CVV, lệch quốc gia IP, giao dịch xuyên biên giới và lừa đảo AI. \\
+  \textbf{Trải nghiệm khách hàng} & Giảm báo động giả ở nhóm giao dịch an toàn (ví dụ xác thực sinh trắc học chỉ có \textbf{0,50\%} gian lận). \\
+  \textbf{Kiểm định khoa học} & Không chạy theo điểm thử nghiệm ngắn hạn: mọi phiên bản thăng hạng phải chứng minh qua cross-validation sạch và kiểm chứng đa fold. \\
+  \bottomrule
+\end{tabular}
+
+\speak{Mục tiêu trung tâm của dự án là xếp hạng rủi ro gian lận cho gần một triệu giao dịch thẻ tín dụng trên tập Kaggle S6E11. Thay vì chỉ tối ưu điểm số một cách máy móc, bài toán thực tế đòi hỏi giải quyết bốn yêu cầu cùng lúc: đưa các giao dịch nguy hiểm lên đầu hàng đợi điều tra, bắt được những mẫu hiếm chỉ chiếm 1,67\% tổng giao dịch, hạn chế làm phiền khách hàng hợp lệ, và đặc biệt là kiểm soát chặt chẽ rò rỉ dữ liệu trong quá trình đánh giá. Nguồn: data/train.csv; data/test.csv; AGENTS.md; 01\_overview.md.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 3: Tổng quan cuộc thi Kaggle S6E11 & Metric ROC-AUC
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide03]{2. Tổng quan cuộc thi Kaggle S6E11 \& Metric ROC-AUC}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Đặc thù cuộc thi \& hai bảng xếp hạng}
+      \begin{itemize}
+        \item \textbf{Dữ liệu:} \textbf{699.960} dòng train và \textbf{299.984} dòng test (\texttt{sample\_submission}).
+        \item \textbf{Mất cân bằng nặng:} chỉ có \textbf{11.689} giao dịch gian lận (\textbf{1,6700\%}). Đoán toàn bộ âm tính vẫn đạt 98,33\% accuracy nhưng vô dụng.
+        \item \textbf{Public vs Private LB:} Kaggle chia tập test thành hai phần ẩn (tỷ lệ chia: \missingdata). Chọn mô hình quá sát Public dễ phản tác dụng trên Private.
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \begin{column}{0.49\textwidth}
+    \begin{block}{ROC-AUC đo thứ tự, khác thang xác suất}
+      ROC-AUC là xác suất một ca dương ngẫu nhiên được chấm điểm cao hơn một ca âm ngẫu nhiên:
+      \par\vspace{3pt}\centering
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        & Âm \(s=0{,}4\) & Âm \(s=0{,}1\) \\
+        \midrule
+        Dương \(s=0{,}8\) & Đúng & Đúng \\
+        Dương \(s=0{,}3\) & \textcolor{ColWarn}{Sai} & Đúng \\
+        \bottomrule
+      \end{tabular}
+      \par\vspace{4pt}
+      \(\Longrightarrow \text{ROC-AUC} = \dfrac{3}{4} = \mathbf{0{,}75}\) \quad (\textit{1 bp} \(= 0{,}0001\))
+      \par\vspace{4pt}\raggedright
+      {\footnotesize\color{FJMuted}Hệ quả: mọi biến đổi đơn điệu tăng (như Platt scaling) giữ nguyên ROC-AUC, nhưng rất cần thiết để đưa điểm dự đoán về đúng xác suất trước khi phối hợp.}
+    \end{block}
+  \end{column}
+\end{columns}
+
+\speak{Trên Kaggle S6E11, chúng ta có 699.960 dòng train với 11.689 ca gian lận (tức đúng 1,6700\%) và 299.984 dòng test. Do độ lệch lớp lớn, metric đánh giá là ROC-AUC — tức khả năng xếp một ca gian lận đứng trước một ca bình thường. Như bảng ví dụ 2 nhân 2 bên phải, trong 4 cặp ghép giữa 2 dương và 2 âm chỉ có 1 cặp bị xếp ngược nên AUC đạt 0,75. Một hệ quả rất quan trọng là các phép biến đổi đơn điệu tăng giữ nguyên ROC-AUC nhưng lại đổi thang xác suất, điều sẽ giải thích tại sao V3 dùng thêm hiệu chuẩn Platt còn V1 thì không. Ngoài ra, trên Kaggle luôn có hai bảng Public và Private LB độc lập, nên mọi quyết định chọn mô hình đều phải dựa vào OOF sạch thay vì nhìn riêng Public. Nguồn: data/train.csv; data/test.csv; data/sample\_submission.csv; 01\_overview.md.}
+\end{frame}

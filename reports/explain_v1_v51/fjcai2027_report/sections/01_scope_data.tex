@@ -1,0 +1,84 @@
+\section{Giới thiệu và phạm vi bằng chứng}
+
+Phát hiện gian lận giao dịch có thể được xem là bài toán xếp hạng: khi nguồn lực kiểm tra
+có hạn, các giao dịch rủi ro cao cần được đưa lên trước. Báo cáo này dùng dự án Kaggle S6E11
+làm trường hợp nghiên cứu để giải thích quan hệ giữa biểu diễn dữ liệu, mô hình thành viên,
+cách phối và policy fit cuối. Trục phân tích là Frozen V1, V3 research và V5.1 full refit,
+theo luồng canonical đã đối chiếu trong workspace~\cite{lineage}.
+
+\repo V3 research được phát hành trong thư mục release mang tên V2. Notebook và submission
+được đối chiếu để xác nhận quan hệ này; không tạo một bước cải tiến V2 độc lập chỉ từ tên
+thư mục. V5.1 dùng bank V3. Các họ mô hình neural và hệ C68/M trong NB37 thuộc các nhánh
+khác, không nằm trong bộ thành viên V5.1~\cite{lineage,v3manifest,v51src}.
+
+\subsection{Cách phân loại phát biểu}
+
+Ba nhãn được dùng trong báo cáo. \textit{[Sự thật từ repo]} chỉ thông tin đọc từ code,
+CSV hoặc artifact. \textit{[Kiến thức nền]} giải thích cơ chế chung, công thức và ví dụ
+minh họa. \textit{[Suy luận]} là diễn giải thiết kế hoặc hướng thử tiếp chưa được đo.
+Các cell được đánh từ 0, tính cả Markdown. Bằng chứng số liệu lấy từ file của đúng run;
+không lấy một câu mô tả như ``zero leakage'' thay cho kiểm phạm vi fit~\cite{auditpack}.
+
+\repo Lượt biên soạn đọc lại thống kê CSV và tính lại tương quan thứ hạng từ OOF gốc,
+nhưng không huấn luyện lại các model, không học lại meta và không truy cập Kaggle để submit.
+AUC legacy và điểm public được trích từ nguồn đã lưu. Bản kiểm chứng của bộ giải thích đối
+chiếu ngẫu nhiên 35 khẳng định từ pool 51, cùng 244 kiểm tra nguồn và liên kết; đây là kiểm
+đúng nội dung, không thay cho một thí nghiệm tổng quát hóa mới~\cite{auditpack}.
+
+\subsection{Định nghĩa metric}
+
+\background Với score $s$, ROC-AUC có thể viết là xác suất một hàng dương được xếp trên
+một hàng âm, tính nửa điểm nếu hòa:
+\begin{equation}
+ \mathrm{AUC}=\Pr(s^+>s^-)+\tfrac{1}{2}\Pr(s^+=s^-).
+\end{equation}
+Ví dụ tự tạo: hai hàng dương có score $0{,}8$ và $0{,}3$, hai hàng âm có score $0{,}4$ và
+$0{,}1$. Ba trong bốn cặp dương--âm đúng thứ tự, nên AUC bằng $0{,}75$. Ví dụ chỉ giải
+thích metric, không phải điểm một run. AUC không xác định chất lượng xác suất tại một ngưỡng
+hay ngân sách kiểm tra cụ thể.
+
+\background Public và private leaderboard dùng các phần nhãn test ẩn khác nhau. Xem nhiều
+public score để chọn cấu hình có thể làm quá trình nghiên cứu quá sát phần public. Báo cáo
+không tự suy tỷ lệ chia public/private của cuộc thi khi không có nguồn quy tắc tương ứng.
+
+\section{Dữ liệu và giao thức đánh giá}
+
+\repo Các file train, test và sample submission được đọc lại đầy đủ. Bảng~\ref{tab:data}
+ghi số dòng và schema. Train có \PosRows\ hàng dương và \NegRows\ hàng âm, tỷ lệ dương
+khoảng \PriorPct\%. Không có ô thiếu hoặc ID trùng trong ba CSV đã kiểm~\cite{dataprofile}.
+ID duy nhất không chứng minh mọi giao dịch có nội dung khác nhau.
+
+\begin{table}[!t]
+\caption{Dữ liệu hiện có. Số cột tính cả ID và nhãn nếu có~\cite{dataprofile}.}
+\label{tab:data}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule File & Dòng & Cột\\\midrule
+Train & \TrainRows & 26\\
+Test & \TestRows & 25\\
+Sample submission & \TestRows & 2\\\bottomrule
+\end{tabular}
+\end{table}
+
+\repo Sau khi bỏ \texttt{id} và \texttt{is\_fraud}, dữ liệu có 24 biến đầu vào. Chúng
+gồm các số đo như số tiền, khoảng cách và score; các count như số lần thử CVV, tuổi thẻ;
+năm cột phân loại; và sáu cờ Boolean. Số mức khác nhau trong train lần lượt là 12, 5, 5, 5,
+8 cho \texttt{merchant\_category}, \texttt{card\_type}, \texttt{auth\_method},
+\texttt{channel}, \texttt{device\_type}~\cite{dataprofile,v1src,v3src}. Đây là số loại giá
+trị của từng cột, không phải số dòng của một loại.
+
+\repo V1 và V3 dùng outer StratifiedKFold năm fold với seed 42. OOF, viết tắt của
+\textit{out-of-fold}, là dự đoán cho hàng train từ base fit chưa học hàng đó. Stratification
+giữ tỷ lệ nhãn gần nhau giữa folds. Mô tả này không tự chứng minh độc lập theo khách hàng
+hay thời gian; luồng hiện tại không cung cấp một customer-ID split hoặc time split tương
+ứng~\cite{v1src,v3src}.
+
+\background Một phép so paired cần hai vector trên cùng tập ID và fold. Các biến đổi học
+từ nhãn, lựa chọn vòng hoặc tầng meta cần nằm trong phạm vi train của bước đang được đánh
+giá. Outer-held là phần nhãn giữ ngoài toàn quy trình cần kiểm; inner validation phục vụ
+fit hoặc lựa chọn bên trong outer train. Hai phạm vi này không hoán đổi cho nhau.
+
+\repo Hai mốc A/B của workspace được giữ riêng: A là Grandmaster gốc, B phối logit của
+A và V5.1 theo trọng số 0,8 và 0,2. So sánh V7.3 giữa ba và năm inner folds của stack GM
+không phải OOF của B. Luồng chính trong báo cáo không dùng điểm stack ấy để điền kết quả
+cho V3, V5.1 hoặc B~\cite{lineage}.

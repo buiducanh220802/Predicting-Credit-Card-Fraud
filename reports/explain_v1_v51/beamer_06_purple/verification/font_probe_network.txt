@@ -1,0 +1,72 @@
+note: Running TeX ...
+note: downloading beamer.cls
+note: downloading beamerbasemodes.sty
+note: downloading beamerbasedecode.sty
+note: downloading beamerbaseoptions.sty
+note: downloading size10.clo
+note: downloading lmroman10-regular.otf
+Fontconfig error: Cannot load default config file: No such file: (null)
+note: downloading xxcolor.sty
+note: downloading beamerbaserequires.sty
+note: downloading beamerbasecompatibility.sty
+note: downloading beamerbasefont.sty
+note: downloading amssymb.sty
+note: downloading amsfonts.sty
+note: downloading sansmathaccent.sty
+note: downloading scrlfile.sty
+note: downloading scrlfile-hook.sty
+note: downloading scrlogo.sty
+note: downloading beamerbasetranslator.sty
+note: downloading translator.sty
+note: downloading beamerbasemisc.sty
+note: downloading beamerbasetwoscreens.sty
+note: downloading beamerbaseoverlay.sty
+note: downloading beamerbasetitle.sty
+note: downloading beamerbasesection.sty
+note: downloading beamerbaseframe.sty
+note: downloading beamerbaseverbatim.sty
+note: downloading beamerbaseframesize.sty
+note: downloading beamerbaseframecomponents.sty
+note: downloading beamerbasecolor.sty
+note: downloading beamerbasenotes.sty
+note: downloading beamerbasetoc.sty
+note: downloading beamerbasetemplates.sty
+note: downloading beamerbaseauxtemplates.sty
+note: downloading beamerbaseboxes.sty
+note: downloading beamerbaselocalstructure.sty
+note: downloading enumerate.sty
+note: downloading beamerbasenavigation.sty
+note: downloading beamerbasetheorems.sty
+note: downloading amsmath.sty
+note: downloading amsopn.sty
+note: downloading amstext.sty
+note: downloading amsgen.sty
+note: downloading amsbsy.sty
+note: downloading amsthm.sty
+note: downloading beamerbasethemes.sty
+note: downloading lmsans10-regular.otf
+note: downloading beamerthemedefault.sty
+note: downloading beamerfontthemedefault.sty
+note: downloading beamercolorthemedefault.sty
+note: downloading beamerinnerthemedefault.sty
+note: downloading beamericonbook.pdf
+note: downloading beamericonbook.20.pdf
+note: downloading beamericonarticle.pdf
+note: downloading beamericonarticle.20.pdf
+note: downloading beamericononline.pdf
+note: downloading beamericononline.20.pdf
+note: downloading beamerouterthemedefault.sty
+note: downloading lmsans10-bold.otf
+note: downloading lmsans10-oblique.otf
+note: downloading lmsans10-boldoblique.otf
+note: downloading translator-basic-dictionary-English.dict
+note: downloading translator-bibliography-dictionary-English.dict
+note: downloading translator-environment-dictionary-English.dict
+note: downloading translator-months-dictionary-English.dict
+note: downloading translator-numbers-dictionary-English.dict
+note: downloading translator-theorem-dictionary-English.dict
+note: Rerunning TeX because "main.nav" changed ...
+note: Running xdvipdfmx ...
+note: Writing `../verification\main.pdf` (6.208984375 KiB)
+note: Writing `../verification\main.log` (30.5263671875 KiB)
+note: Skipped writing 5 intermediate files (use --keep-intermediates to keep them)

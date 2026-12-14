@@ -1,0 +1,149 @@
+% Beamer purple theme adapted from reports/explain_v1_v51/beamer_06_purple/project/theme_purple.tex
+% Compiler: XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX)
+\usepackage{fontspec}
+\setsansfont{lmsans10-regular.otf}[
+  BoldFont=lmsans10-bold.otf,
+  ItalicFont=lmsans10-oblique.otf,
+  BoldItalicFont=lmsans10-boldoblique.otf
+]
+\setmainfont{lmsans10-regular.otf}[
+  BoldFont=lmsans10-bold.otf,
+  ItalicFont=lmsans10-oblique.otf,
+  BoldItalicFont=lmsans10-boldoblique.otf
+]
+\setmonofont{lmmono10-regular.otf}[Scale=0.88,AutoFakeBold=1.8]
+
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xcolor,colortbl,listings,appendixnumberbeamer}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,shapes.geometric}
+
+\usetheme{Madrid}
+\usefonttheme{professionalfonts}
+
+% Primary theme purple palette (from template)
+\definecolor{FJPurple}{HTML}{662378}
+\definecolor{FJDark}{HTML}{33123C}
+\definecolor{FJBlock}{HTML}{9753A6}
+\definecolor{FJLight}{HTML}{F2EBF5}
+\definecolor{FJText}{HTML}{373737}
+\definecolor{FJMuted}{HTML}{6B6270}
+\definecolor{FJGrid}{HTML}{D9D0DC}
+\definecolor{FJRed}{HTML}{BF0000}
+
+% Consistent version palette across all slides, tables, and diagrams
+\definecolor{ColV1}{HTML}{3B6998}
+\definecolor{ColV1Bg}{HTML}{EAF0F6}
+\definecolor{ColV3}{HTML}{0E7C7B}
+\definecolor{ColV3Bg}{HTML}{E6F4F4}
+\definecolor{ColV51}{HTML}{662378}
+\definecolor{ColV51Bg}{HTML}{F2EBF5}
+\definecolor{ColWarn}{HTML}{BF0000}
+\definecolor{ColWarnBg}{HTML}{FDECEC}
+\definecolor{ColOk}{HTML}{1B7F3A}
+\definecolor{ColOkBg}{HTML}{EAF6EE}
+\definecolor{ColAmb}{HTML}{C76B00}
+\definecolor{ColAmbBg}{HTML}{FFF4E5}
+
+\setbeamercolor{normal text}{fg=FJText,bg=white}
+\setbeamercolor{structure}{fg=FJPurple}
+\setbeamercolor{title}{fg=white,bg=FJPurple}
+\setbeamercolor{frametitle}{fg=white,bg=FJPurple}
+\setbeamercolor{framesubtitle}{fg=FJLight,bg=FJPurple}
+\setbeamercolor{block title}{fg=white,bg=FJBlock}
+\setbeamercolor{block body}{fg=FJText,bg=FJLight}
+\setbeamercolor{block title alerted}{fg=white,bg=FJRed}
+\setbeamercolor{block body alerted}{fg=FJText,bg=red!6!white}
+\setbeamercolor{block title example}{fg=white,bg=ColV3}
+\setbeamercolor{block body example}{fg=FJText,bg=ColV3Bg}
+\setbeamercolor{author in head/foot}{fg=white,bg=FJDark}
+\setbeamercolor{date in head/foot}{fg=white,bg=FJPurple}
+\setbeamercolor{itemize item}{fg=FJPurple}
+\setbeamercolor{itemize subitem}{fg=FJBlock}
+
+\setbeamerfont{title}{size=\Large,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize,series=\bfseries}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\footnotesize,series=\mdseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+
+\setbeamersize{text margin left=12pt,text margin right=12pt}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{itemize items}[triangle]
+\setbeamertemplate{itemize subitem}[circle]
+\setbeamertemplate{enumerate items}[ball]
+\setlength{\leftmargini}{1.3em}
+\setlength{\leftmarginii}{1.1em}
+\setbeamertemplate{itemize/enumerate body begin}{\small\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}}
+\setbeamertemplate{itemize/enumerate subbody begin}{\small\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}}
+
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.82\paperwidth,ht=6pt,dp=2.2pt,leftskip=10pt]{author in head/foot}%
+      \fontsize{7}{8.2}\selectfont Phát hiện gian lận thẻ tín dụng: V1, V3, V5.1
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.18\paperwidth,ht=6pt,dp=2.2pt,center]{date in head/foot}%
+      \fontsize{7}{8.2}\selectfont\insertframenumber\,/\,\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+}
+
+\setbeamertemplate{note page}{%
+  \vfill
+  \begin{minipage}{0.94\textwidth}
+    \raggedright\footnotesize
+    \textbf{\color{FJPurple}Ghi chú diễn giả — Slide \insertframenumber:}\par\smallskip
+    \insertnote
+  \end{minipage}
+  \vfill
+}
+
+% Custom helper macros
+\newcommand{\missingdata}{\textcolor{ColWarn}{\textbf{[THIẾU SỐ LIỆU]}}}
+\newcommand{\srcnote}[1]{%
+  \vfill
+  {\fontsize{6.2}{7.4}\selectfont\color{FJMuted}\textit{Nguồn:} #1\par}%
+}
+\newcommand{\speak}[1]{\note{#1}}
+\newcommand{\badge}[2]{%
+  \tikz[baseline=(B.base)]\node[rounded corners=2pt,fill=#1,text=white,inner xsep=4pt,inner ysep=1.5pt,font=\scriptsize\bfseries] (B) {#2};%
+}
+\newcommand{\tagv}[2]{%
+  \tikz[baseline=(T.base)]\node[rounded corners=2pt,draw=#1,fill=#1!12,text=#1,inner xsep=3.5pt,inner ysep=1pt,font=\scriptsize\bfseries] (T) {#2};%
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% TikZ styles
+\tikzset{
+  stage/.style={draw=FJPurple,fill=FJLight,rounded corners=3pt,text=FJText,align=center,inner sep=4.5pt,font=\footnotesize},
+  stagev1/.style={draw=ColV1,fill=ColV1Bg,rounded corners=3pt,text=FJText,align=center,inner sep=4.5pt,font=\footnotesize,line width=0.8pt},
+  stagev3/.style={draw=ColV3,fill=ColV3Bg,rounded corners=3pt,text=FJText,align=center,inner sep=4.5pt,font=\footnotesize,line width=0.8pt},
+  stagev51/.style={draw=ColV51,fill=ColV51Bg,rounded corners=3pt,text=FJText,align=center,inner sep=4.5pt,font=\footnotesize,line width=0.9pt},
+  stagewarn/.style={draw=ColWarn,fill=ColWarnBg,rounded corners=3pt,text=FJText,align=center,inner sep=4.5pt,font=\footnotesize,dashed,line width=0.8pt},
+  stagemute/.style={draw=FJMuted,fill=gray!8,rounded corners=3pt,text=FJMuted,align=center,inner sep=4pt,font=\scriptsize,dashed},
+  arrow/.style={-{Stealth[length=1.7mm]},draw=FJPurple,line width=0.8pt},
+  arrowv1/.style={-{Stealth[length=1.7mm]},draw=ColV1,line width=0.8pt},
+  arrowv3/.style={-{Stealth[length=1.7mm]},draw=ColV3,line width=0.8pt},
+  arrowdash/.style={-{Stealth[length=1.5mm]},draw=FJMuted,line width=0.7pt,dashed},
+  lab/.style={font=\scriptsize,align=center,text=FJMuted}
+}
+
+% Listings style (ASCII code snippets only)
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{FJPurple}\bfseries,
+  commentstyle=\color{FJMuted}\itshape,
+  stringstyle=\color{ColV3},
+  backgroundcolor=\color{FJLight},
+  frame=single,
+  rulecolor=\color{FJGrid},
+  breaklines=true,
+  showstringspaces=false,
+  aboveskip=3pt,
+  belowskip=3pt
+}

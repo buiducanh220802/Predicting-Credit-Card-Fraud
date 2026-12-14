@@ -1,0 +1,65 @@
+{
+  "version": "V4.3",
+  "run": {
+    "data": {
+      "train.csv": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+      "test.csv": "10f516959020357b565abaaa4fd25baae97fc2f536d0805695bb7cc15c1660f0",
+      "sample_submission.csv": "13fc6ed8b73de5329884ec490f2a0b750cf29a7cda772b78cfa0cf486f6f35fa"
+    },
+    "split": 42,
+    "seeds": [
+      7,
+      42,
+      101,
+      777,
+      2026
+    ],
+    "smoke": false,
+    "build": "7b919f37be165e7c35ce",
+    "train_ids": "92c21234584b2e06b766a40a7d2ac8e7b848a692dc9730c2e3669345e743dd09",
+    "test_ids": "96c092b2a9082650d9b8d4c52306f7ebd787c9140fc6bdbca83fa59134b6a16c",
+    "folds": "6133bec68225cb0860bc56c164005283417b69f88b6723e5138cd2f821af1b04",
+    "packages": {
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.16.3",
+      "lightgbm": "4.6.0",
+      "xgboost": "3.4.1",
+      "catboost": "1.2.10"
+    },
+    "gpu_requested": true,
+    "threads": 4
+  },
+  "stats": {
+    "auc_v3": 0.9510770826396684,
+    "auc_candidate": 0.9510703906988988,
+    "delta": -6.691940769631977e-06,
+    "fold_deltas": [
+      -4.1945946893551245e-05,
+      -4.350054427781913e-08,
+      -2.206099039003817e-07,
+      2.5106028538335323e-06,
+      3.970978276091053e-06
+    ],
+    "folds_up": 2,
+    "passed": false,
+    "paired_refit": {
+      "auc_v3": 0.9510708887598717,
+      "auc_candidate": 0.9510703906988988,
+      "delta": -4.980609729088314e-07,
+      "fold_deltas": [
+        -4.283497466950337e-06,
+        4.940418983911954e-07,
+        -9.81869432981064e-07,
+        2.5572105798454814e-06,
+        -1.0253699778139946e-07
+      ],
+      "folds_up": 2,
+      "passed": false
+    },
+    "component_reference_auc": 0.950628893144573,
+    "component_refit_auc": 0.9506395005878909
+  },
+  "predictions_sha": "9e74e7a14ff4afbe6bee537341a9848e9c3092848f120ae18af0dc4b349c7197"
+}

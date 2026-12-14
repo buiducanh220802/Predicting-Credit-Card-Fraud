@@ -1,0 +1,44 @@
+{
+  "pdf_sha256": "f7c42088e0f9b1754c906c53cfe65cba1b2e485962d593bef892c47df8a3c47a",
+  "reference_sha256": "ce34cb3df8868d962a019dc233a32bad2fdbc0a82324d108286768a96f73c68c",
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "render_scale": 2.4,
+  "method": "Viewed every slide individually at full rendered size. After spacing fixes, rerendered all pages, verified only pages 9 and 12 changed, and inspected both again.",
+  "layout_fixes": [
+    "Slide9: enlarged heatmap cells and added number spacing.",
+    "Slide12: put sigmoid caption on a clean line."
+  ],
+  "final_page_png_sha256": {
+    "slide_01.png": "7f8a574d7718745c636fa51c84cdb51204584281a77ada2cf7475c536a851b16",
+    "slide_02.png": "29473f6e258bbb4b5068b868f1cda5ac38f5122c68407fa7e47f38b3859147a5",
+    "slide_03.png": "cde908383f0ab84221d00ca0ddb57416b53aad09bec27204a784674fee2845ab",
+    "slide_04.png": "f99ef44221ee30f20d55782e8179296ee911a05ae7cf89a63d4f4fe6331ade6f",
+    "slide_05.png": "f1c190e3d97f8ce3567f9d2e9844962e3fcd47e8bfdfddccdd3d7bbdb241a9f4",
+    "slide_06.png": "e55e33550ad59d204304986e4a3f382e6d168a05c4fbd6b032c4da4148542375",
+    "slide_07.png": "38047f7577320cde3604c26a26a408a8f471dbba23ebd907100a5df9a45ee23f",
+    "slide_08.png": "1002496c285b312fd578447dd618d8c7caaacdd0b4cac74f2d067951e962dba7",
+    "slide_09.png": "6a8c1b3e58791745aaeb63a684b8e66ce47efb74d81546acf514f670dacf5e8e",
+    "slide_10.png": "fd58a0438b1ff9cefa088a0797cb3d3e4e6b6df4ce2bbc86a578511bd6e475ef",
+    "slide_11.png": "48b13c529077f2369512d6e0a9b908d509d592765e8e458baa3fbdf4506e73d9",
+    "slide_12.png": "85b8942bdc7aee05b94275146557b73f5d86b9e6db8dffb24af9366130eb8e03",
+    "slide_13.png": "9907cbec919c8f6b19c7359831628b1ed0a22835b5b12ec61b0b71bd2dff11b9",
+    "slide_14.png": "2ef419747da468581bcdf636157e6fd1af9001d1c35475c690cf277fc160712b",
+    "slide_15.png": "1a12fd0658ea06e0fcd3654faf0c65a43a0141fb1667b43ad3a2098d564f257a"
+  }
+}

@@ -1,0 +1,81 @@
+% ==============================================================================
+% Phần 6: Các nhánh cải tiến V4–V6, Kết luận & Cảm ơn (Slides 18–20)
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% Slide 18: Thử nghiệm mở rộng trên các nhánh V4–V6
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide18]{17. Thử nghiệm mở rộng trên các nhánh V4--V6}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.53\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=5.2cm,keepaspectratio]{figures/fig6_rejected_branches.png}
+    \par\smallskip
+    {\footnotesize\color{FJMuted}\textbf{V4.1} bỏ \texttt{lead2} rớt \(-0{,}163\text{ bp}\) (\(0{,}95106075\)); toàn bộ nhánh V4--V6 bị loại bởi cổng đa fold.}
+  \end{column}
+  \begin{column}{0.44\textwidth}
+    \begin{alertblock}{Tại sao các ý tưởng "nghe có vẻ hay" đều thua?}
+      \begin{itemize}
+        \item \textbf{V4.4 đổi offset \texttt{A3} \(\rightarrow\) \texttt{A4}:} \texttt{A4} mạnh hơn khi đứng một mình, nhưng làm \texttt{C2} tụt \(0{,}950876 \rightarrow 0{,}950846\) (\(-0{,}255\text{ bp}\) ensemble, chỉ thắng 1/5 fold).
+        \item \textbf{V5.2 (quét 276 cặp phần dư):} kết quả \(\Delta=0\), 0/5 fold vượt ngưỡng \texttt{maxT}.
+        \item \textbf{V6 (\texttt{simplex\_EBM\_Digit}):} tăng pooled \(+0{,}262\text{ bp}\) nhưng chỉ thắng 3/5 fold \(\Rightarrow\) không đủ ổn định.
+        \item \textbf{V5.3--V5.6} (\textit{ngoài workspace, thiếu ZIP}): thử dữ liệu gốc, ranking và ExtraTrees đều không qua cổng kiểm định.
+      \end{itemize}
+    \end{alertblock}
+  \end{column}
+\end{columns}
+
+\speak{Từ nền V3, dự án không dừng lại ở V5.1 mà đã thử nghiệm rất nhiều hướng cải tiến tiếp theo từ V4 đến V6, nhưng tất cả đều bị cổng kiểm định bác bỏ một cách kỷ luật. Chẳng hạn nhánh V4.1 thử bỏ lead2 thì mất ngay 0,163 bp xuống còn 0,95106075; nhánh V4.4 thay GLM offset bằng A4 mạnh hơn khiến cây phần dư C2 rớt từ 0,950876 xuống 0,950846 vì mất không gian dư tự nhiên; V5.2 quét 276 cặp đều cho delta bằng 0; còn V6 dùng thêm EBM và digit tuy nhỉnh 0,262 bp trung bình nhưng chỉ thắng 3 trên 5 fold nên không đạt chuẩn ổn định. Điều đó chứng minh độ phức tạp cao hơn không đồng nghĩa với thắng bền vững. Nguồn: V4.1\_screen.json; V4.4\_screen.json; V4.4/component\_summary.json; V5.2::pair\_screen.json; v6.zip::screening.csv.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 19: Kết luận, đánh giá cuối & hướng phát triển
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide19]{18. Kết luận, đánh giá cuối \& Hướng phát triển}
+\vspace*{-3.5mm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{exampleblock}{3 kết luận cốt lõi từ toàn bộ dự án}
+      \begin{enumerate}\footnotesize\setlength{\itemsep}{1.5pt}
+        \item \textbf{Biểu diễn quyết định trần:} giải quyết đuôi MRS và chữ số \texttt{float64} tạo bước nhảy V1 \(\rightarrow\) V3 (\(+1{,}78\text{ bp}\), 5/5 fold).
+        \item \textbf{Đa dạng có cấu trúc:} GLM offset sạch kết hợp cây nông 3--5 lá và \texttt{D1} CatBoost độc lập giúp tối đa bổ trợ sai số.
+        \item \textbf{Giá trị dữ liệu 100\%:} giữ meta V3 sạch và full refit đẩy Public LB lên \textbf{0,95123}.
+      \end{enumerate}
+    \end{exampleblock}
+  \end{column}
+  \begin{column}{0.49\textwidth}
+    \begin{alertblock}{4 giới hạn tồn tại cần nhìn thẳng}
+      \begin{itemize}\footnotesize\setlength{\itemsep}{1.5pt}
+        \item Thiếu \textbf{OOF riêng} cho policy refit và chưa có \textbf{Private LB}.
+        \item Số vòng pilot \texttt{C2/D2} biến động lớn; hệ số \texttt{1,10} là heuristic.
+        \item \texttt{B5} là tập con 3 seed của \texttt{B6}; nhóm offset tương quan \(>0{,}999\).
+        \item V3 phát hành (cell 21) chỉ xuất CSV, thiếu bước export 21 file bank.
+      \end{itemize}
+    \end{alertblock}
+  \end{column}
+\end{columns}
+
+\vspace{1mm}
+\begin{block}{3 hướng phát triển ưu tiên tiếp theo}
+  \begin{enumerate}\footnotesize\setlength{\itemsep}{1.5pt}
+    \item \textbf{Outer-nested CV cho full refit:} đo OOF thật của quy trình pilot kết hợp refit 100\% ngay trong mỗi fold.
+    \item \textbf{Bridge export bank V3:} xuất tự động 21 file NPY/NPZ kèm kiểm tra SHA-256 từ luồng scratch V3.
+    \item \textbf{Cross-fit riêng bước Platt:} đánh giá chất lượng hiệu chuẩn xác suất trên nhóm giá trị hiếm mà không dò Public.
+  \end{enumerate}
+\end{block}
+
+\speak{Tổng kết toàn bộ dự án, ba bài học cốt lõi nổi bật lên rõ rệt: chất lượng biểu diễn đặc trưng quyết định trần hiệu năng, đa dạng kiến trúc đúng chỗ hiệu quả hơn việc nhồi cây sâu, và tận dụng đủ 100\% tập train kèm giữ nguyên meta sạch giúp Public LB tiến tới 0,95123. Ở chiều đánh giá thẳng thắn, V5.1 vẫn còn bốn giới hạn như thiếu OOF riêng cho quy trình refit, biến động pilot ở C2/D2, sự trùng lặp một phần giữa B5 với B6 và thiếu bước cầu nối tự xuất 21 file bank từ bản V3 phát hành. Đó cũng chính là ba hướng phát triển ưu tiên cho giai đoạn tiếp theo. Nguồn: 05\_limitations\_and\_future.md; V1\_V3\_V51\_Canonical\_Flow\_20261213.md §§7, 9.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 20: Cảm ơn, Hỏi đáp và Thảo luận
+% ------------------------------------------------------------------------------
+\begin{frame}[c,label=slide20]{19. Cảm ơn, Hỏi đáp \& Thảo luận}
+\begin{beamercolorbox}[wd=\textwidth,sep=14pt,center,rounded=true,shadow=true]{title}
+  {\Large\bfseries Cảm ơn thầy/cô và các anh/chị đã lắng nghe!\par}
+  \vskip6pt
+  {\normalsize Rất mong nhận được câu hỏi và trao đổi về chuỗi \textbf{Frozen V1 \(\rightarrow\) V3 (V2) \(\rightarrow\) V5.1 Full Refit}\par}
+\end{beamercolorbox}
+
+\speak{Bài trình bày của nhóm đến đây là hết. Nhóm xin tóm tắt lại ba mốc điểm xuyên suốt: 0,95069 Public ở V1, 0,95092 ở V3 và 0,95123 ở V5.1, đồng thời sẵn sàng ba slide phụ lục A1 đến A3 chứa đầy đủ siêu tham số, bảng kiểm toán và giải đáp phản biện. Xin trân trọng cảm ơn thầy/cô và các anh/chị đã chú ý lắng nghe! Nguồn: 06\_presentation\_kit.md; V1\_V3\_V51\_Canonical\_Flow\_20261213.md.}
+\end{frame}

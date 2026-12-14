@@ -1,0 +1,197 @@
+{
+  "scope": "LaTeX source, chart-data, source-integrity and ZIP checks. No model training.",
+  "main_frames": 15,
+  "appendix_frames": 7,
+  "compiler": "Codex desktop XeTeX/Tectonic compiler",
+  "compiler_success": true,
+  "visual_review": "Compiler confirms success. Tool does not export a PDF, so pixel-level slide rendering was not available in this step.",
+  "pdf_in_zip": false,
+  "original_sources_unchanged": true,
+  "checks": [
+    {
+      "check": "15 main frames and 7 appendix frames",
+      "passed": true,
+      "details": [
+        15,
+        7
+      ]
+    },
+    {
+      "check": "Every frame has speaker notes and sources",
+      "passed": true,
+      "details": 22
+    },
+    {
+      "check": "All frames have unique labels",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Desktop LaTeX compiler confirms success",
+      "passed": true,
+      "details": {
+        "path": "D:\\Antigravity_S6E11\\reports\\explain_v1_v51\\latex_slides",
+        "mainDocument": "D:\\Antigravity_S6E11\\reports\\explain_v1_v51\\latex_slides/main.tex",
+        "kind": "success",
+        "message": "The current source compiled successfully with the desktop editor's compiler."
+      }
+    },
+    {
+      "check": "16:9 and Unicode engine setup",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Portable font fallback",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Notes hidden for the default slide PDF",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Local TeX input exists: style.tex",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Local TeX input exists: data/generated.tex",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Local TeX input exists: data/correlation_tikz.tex",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Local chart CSV exists: data/weights.csv",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Local chart CSV exists: data/folds.csv",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Local chart CSV exists: data/folds.csv",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Local chart CSV exists: data/cv_public.csv",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "No remote inputs or shell execution",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "All ten native weight bars match manifest",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Weights sum to 100 percent",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Fold chart matches saved V1/V3 scores",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Public chart values match documented source scores",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "No fabricated V5.1 policy OOF",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Native heatmap has ten rows and ten columns",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Correlation values match recomputed full-OOF facts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reference PNG unchanged: 01_cv_public.png",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reference PNG unchanged: 02_v3_weights.png",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reference PNG unchanged: 03_v3_oof_correlation.png",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "Reference PNG unchanged: 04_v1_v3_folds.png",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "All preexisting sources and original report ZIP unchanged",
+      "passed": true,
+      "details": {
+        "protected": 380,
+        "changed": []
+      }
+    },
+    {
+      "check": "Every source ID has a documented locator",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "All required delivery files exist",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "passed": 29,
+  "failed": 0,
+  "zip_main_at_root": true,
+  "zip_crc_passed": true,
+  "zip_members_match_sources": true,
+  "payload_sha256": {
+    "main.tex": "c05240f29ab488d48e2bef42d80d9392081565beef2c73dbc545efe10141124e",
+    "style.tex": "0a4db9f7aa87503dcfbae33782c79021bba0c38b6096a09a9516893d8c9db797",
+    "README.md": "b023ee06297cfc2a85e829d531e49abd44e0090fbdcc63549fcbeadccb04781a",
+    "SOURCES.md": "402f6b726d93d496fe174f4b61603bd565e24c35cc205bcb7a0281a86c5fc553",
+    "speaker_notes.md": "9c48b3ad2ca069c17b24f02e8b9103a73425fb216ef5c2ace797e553a2c2c7d8",
+    "prepare_data.py": "a13afe0761cf39ca3eeeb79117157f55936d7c475cbc0e6b565227f88213addc",
+    "make_zip.py": "2cf93cdc6362d1191612c4f3f144f832d0768e2e26a662dd789334ecdf0c63f0",
+    "data/correlation.csv": "c386d06b05ce84a2b230cf1679aa9c3c3ccfa418bd708920d2648b0ac4301cc1",
+    "data/correlation_tikz.tex": "7f4aa341a93cf5edfed850bf5663675a8733116ded67fa0f047a22be103796b7",
+    "data/cv_public.csv": "44c68ccea708c876af61c43a0a04ee2895937f64e92e7edfba9c120077f4c0e4",
+    "data/folds.csv": "b685c3cd74507be217c3d057771eacc35bfa89e60ad2eaa5c6b325490cf76556",
+    "data/generated.tex": "5b2be0883422cfd79f89f866bf26c5fd37c3959c9d26a777774cd74824c01daf",
+    "data/pilot_rounds.csv": "464bd23a6181fc3771dd16bdec0642e440cd84facd344d19766ee90c32eee8d6",
+    "data/source_facts.json": "2fa8b01d9c5ce2d46ff68834fe0ab66ca231978c667f23aa1f12250017f94b76",
+    "data/v3_manifest.json": "b7bbe60f9ba1a68e27d78bf4539bf5f7c0b0fd1c50cdc0cffa6153a4925aec8e",
+    "data/weights.csv": "4021257ede4528f64a9b994868b04974b10ec593475463fa7d6217507e24d77e",
+    "images/01_cv_public.png": "c71eb08ebbef8fea15ca917b27981b67289dfc27ebbee95a7a03d6c528d027a6",
+    "images/02_v3_weights.png": "cf8a5e7d01f4ac28fa08535cbe73c90a198b24d31038732ee70c3e262b77ab6e",
+    "images/03_v3_oof_correlation.png": "3109bb2d0dbdb1b44b2e6d9dad00ba1f5af27d7400d4dbdfe70049e658de8059",
+    "images/04_v1_v3_folds.png": "42fbec54d91011abcd7d27225646db9e477dadfb132fbbc581059221ee72d484",
+    "verification/desktop_compile.json": "93b96670c7fb63559bb92cdffe1b62153440bd33a1141d25764dbb1e5d970298"
+  },
+  "elapsed_seconds": 0.2116130000213161
+}

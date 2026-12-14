@@ -1,0 +1,380 @@
+{
+  "scope": "Template, citation, figure-data, source-preservation and ZIP validation; zero model training",
+  "compiler_success": true,
+  "pdf_in_zip": false,
+  "visual_review": "Desktop compiler confirms success. The compile tool does not export PDF, so no pixel-level page rendering is claimed.",
+  "source_language": "Vietnamese",
+  "template_class_unchanged": true,
+  "template_geometry_unchanged": true,
+  "source_files_protected": 406,
+  "earlier_sources_unchanged": true,
+  "checks": [
+    {
+      "check": "Desktop compiler confirms success",
+      "passed": true,
+      "detail": {
+        "path": "D:\\Antigravity_S6E11\\reports\\explain_v1_v51\\fjcai2027_report",
+        "mainDocument": "D:\\Antigravity_S6E11\\reports\\explain_v1_v51\\fjcai2027_report/main.tex",
+        "kind": "success",
+        "message": "The current source compiled successfully with the desktop editor's compiler."
+      }
+    },
+    {
+      "check": "Template ZIP matches original fingerprint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "IEEEtran.cls copied without modification",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Original sample TeX retained without modification",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Original template archive retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Class options exactly match supplied template",
+      "passed": true,
+      "detail": [
+        "9pt",
+        "conference",
+        "a4paper",
+        "compsocconf"
+      ]
+    },
+    {
+      "check": "Template margin retained: top",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Template margin retained: bottom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Template margin retained: left",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Template margin retained: right",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Template dimension retained: headsep",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Template dimension retained: headheight",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Template dimension retained: footskip",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Template dimension retained: voffset",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Title/body size and no-page-number conventions retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Unicode engine and Times-compatible font setup",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "No conflicting forced graphic drivers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "No template authors or example research copied into report",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Author field remains unassigned",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Relative TeX input resolves: data/correlation_tikz.tex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Relative TeX input resolves: data/macros.tex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Relative TeX input resolves: preamble.tex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Relative TeX input resolves: references.tex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Relative TeX input resolves: sections/01_scope_data.tex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Relative TeX input resolves: sections/02_features_models.tex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Relative TeX input resolves: sections/03_versions.tex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Relative TeX input resolves: sections/04_results_limits.tex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Relative TeX input resolves: sections/05_appendix.tex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Chart CSV resolves: data/folds.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Chart CSV resolves: data/results.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Chart CSV resolves: data/weights.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "No remote input or shell execution",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "All citation keys resolve",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "All bibliography entries used and unique",
+      "passed": true,
+      "detail": 14
+    },
+    {
+      "check": "Labels unique and cross-references resolve",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "All evidence classes explicitly separated",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Collected facts copied unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "OOF/public table data matches canonical evidence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Missing V5.1 policy OOF preserved as missing",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Ten chart weights match manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Fold chart matches saved scores",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Correlation backing data matches full-OOF evidence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Extracted source unchanged: evidence/screens/V4.1_screen.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Extracted source unchanged: evidence/screens/V4.2_screen.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Extracted source unchanged: evidence/screens/V4.3_screen.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Extracted source unchanged: evidence/screens/V4.4_screen.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Extracted source unchanged: evidence/refit/refit.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Extracted source unchanged: evidence/refit/rounds_5fold.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Extracted source unchanged: evidence/screens/V5.2_pair_screen.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Extracted source unchanged: evidence/screens/V6_screening.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reference PNG unchanged: 01_cv_public.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reference PNG unchanged: 02_v3_weights.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reference PNG unchanged: 03_v3_oof_correlation.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reference PNG unchanged: 04_v1_v3_folds.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "All preexisting sources and earlier ZIPs unchanged",
+      "passed": true,
+      "detail": {
+        "files": 406,
+        "changed": []
+      }
+    },
+    {
+      "check": "All required package files exist",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": 56,
+  "failed": 0,
+  "zip_main_at_root": true,
+  "zip_crc_passed": true,
+  "zip_members_match_sources": true,
+  "compilation_source_sha256": {
+    "main.tex": "82fdb4b37106dd616b644c3c032a60e826a39c98b9f758be21ff08509de2df85",
+    "preamble.tex": "e47a79542b910ccb298969e8cf332b0a36fa35ffd418a7ad8480fddd9f6cdfc8",
+    "references.tex": "95e2e4cad0c05c3a3980cf216b1c61aa530a6a9d8cfbdfd858f87095dbd5d9b6",
+    "sections/01_scope_data.tex": "e9e6b42852c8a8e26966a1f831f4939ab35fb5c13640842ae50bfaeca28f10be",
+    "sections/02_features_models.tex": "d24d5b8689edf9f4c196e0eb55c5d2e8f1969fc363858a8579bb8f4c9cbb4c7c",
+    "sections/03_versions.tex": "3d838d1f375a72f7c9b4be11d0c31fc0c5fa88ae323b29af9582b990dfe921ba",
+    "sections/04_results_limits.tex": "e4034713ba98551ce19628064fc52b6f3bee965b711f67819559f2d16d3f2075",
+    "sections/05_appendix.tex": "a8cbf752dc889a1ae18b6951e51122941622773de68caed9a9e9277c90a7db5a",
+    "data/correlation_tikz.tex": "57c314a641210a61091b5871bb2231542b76cfcbb9739621fd80026c21c69875",
+    "data/macros.tex": "9fd47f1c9a17c4a46e41ed8b740a8661cb69ff2f697fa52bb5131ca29c94f245"
+  },
+  "payload_sha256": {
+    "main.tex": "82fdb4b37106dd616b644c3c032a60e826a39c98b9f758be21ff08509de2df85",
+    "IEEEtran.cls": "4fe32d4d960c1837fa06383a0c7ce8ab64820d1db2b7f9480f8a520e0787919b",
+    "preamble.tex": "e47a79542b910ccb298969e8cf332b0a36fa35ffd418a7ad8480fddd9f6cdfc8",
+    "references.tex": "95e2e4cad0c05c3a3980cf216b1c61aa530a6a9d8cfbdfd858f87095dbd5d9b6",
+    "README.md": "fb4a0c83c73db027c6d3f663e4fab132200eb3baab2b63d7637d0028bde853c6",
+    "TEMPLATE_CHANGES.md": "057e4c315de5081b23cc98e81177c3c8a79e84372612e10f77f0a4606de06b6a",
+    "SOURCES.md": "ee3bb0d3152920f0a835ae8d71f1f0fbe749a05079f9a650ef4f4fb2af455268",
+    "prepare_report.py": "2a468e7d56bfd7570f4ac65c4fa49ce1150837e99de21ae816b1d4488a328c41",
+    "make_zip_report.py": "0aced3e64c01793fc6948bcc1195b93c2ef95d58cd38b3679faf281eefca7501",
+    "sections/01_scope_data.tex": "e9e6b42852c8a8e26966a1f831f4939ab35fb5c13640842ae50bfaeca28f10be",
+    "sections/02_features_models.tex": "d24d5b8689edf9f4c196e0eb55c5d2e8f1969fc363858a8579bb8f4c9cbb4c7c",
+    "sections/03_versions.tex": "3d838d1f375a72f7c9b4be11d0c31fc0c5fa88ae323b29af9582b990dfe921ba",
+    "sections/04_results_limits.tex": "e4034713ba98551ce19628064fc52b6f3bee965b711f67819559f2d16d3f2075",
+    "sections/05_appendix.tex": "a8cbf752dc889a1ae18b6951e51122941622773de68caed9a9e9277c90a7db5a",
+    "data/correlation.csv": "c386d06b05ce84a2b230cf1679aa9c3c3ccfa418bd708920d2648b0ac4301cc1",
+    "data/correlation_tikz.tex": "57c314a641210a61091b5871bb2231542b76cfcbb9739621fd80026c21c69875",
+    "data/folds.csv": "b685c3cd74507be217c3d057771eacc35bfa89e60ad2eaa5c6b325490cf76556",
+    "data/macros.tex": "9fd47f1c9a17c4a46e41ed8b740a8661cb69ff2f697fa52bb5131ca29c94f245",
+    "data/pilot_rounds.csv": "464bd23a6181fc3771dd16bdec0642e440cd84facd344d19766ee90c32eee8d6",
+    "data/results.csv": "c7fade50ade8af72d74e6acfc744f3a3b72c379acb229ce15bca5140e71689c2",
+    "data/weights.csv": "4021257ede4528f64a9b994868b04974b10ec593475463fa7d6217507e24d77e",
+    "figures/01_cv_public.png": "c71eb08ebbef8fea15ca917b27981b67289dfc27ebbee95a7a03d6c528d027a6",
+    "figures/02_v3_weights.png": "cf8a5e7d01f4ac28fa08535cbe73c90a198b24d31038732ee70c3e262b77ab6e",
+    "figures/03_v3_oof_correlation.png": "3109bb2d0dbdb1b44b2e6d9dad00ba1f5af27d7400d4dbdfe70049e658de8059",
+    "figures/04_v1_v3_folds.png": "42fbec54d91011abcd7d27225646db9e477dadfb132fbbc581059221ee72d484",
+    "evidence/canonical_flow.md": "e08ba771f93a0fe4e62b232a31765901c99b1c35903344ae6198507f669f6976",
+    "evidence/facts.json": "2fa8b01d9c5ce2d46ff68834fe0ab66ca231978c667f23aa1f12250017f94b76",
+    "evidence/lineage_audit.json": "b2648f9fb39a895a6cc9c9930be7259c23a2a0ebb7113d0b6c3425ac8f5868d8",
+    "evidence/notebooks/V1_Frozen_original.ipynb": "ba57311e6a35955b48ec10a3e063abe32b287db39cbfc082a3e9eca71db7c373",
+    "evidence/notebooks/V3_Research_archived_as_V2_original.ipynb": "33647fae2a265a55b9d9a9c4b978dd29c5173a5b3c9a0c766749a74425d06544",
+    "evidence/notebooks/V5_01_Full_Refit.ipynb": "4260a0c925182ca39af7b347fca9c3a99755fbce927ed7b29ae3aa22920e87b0",
+    "evidence/notebooks/V6_S6E11_EBM_Residual_Digit.ipynb": "0c54cce2aed12901dc4ef0a94963cc4357769796ebfb0a6bc341231d7ce562c1",
+    "evidence/refit/refit.json": "57d9e82a1f3b9054cc1165196a263f2db23b47c316323ecfc0abbaf7eab62dc2",
+    "evidence/refit/rounds_5fold.csv": "f80e93fccda2e169a06d0b60cf52c0a9d0aadc1087d82abb03691f88abb7b08c",
+    "evidence/reports/03_models.md": "c3cff145b88c036cf9d7552f30a5a80d6590e2403376ed92f3ab394d5ec8e54b",
+    "evidence/reports/04_version_by_version.md": "2a01a36205a9213cf3af3a9b63b41a1fb59f16bc25372a197865da3419cf926c",
+    "evidence/reports/05_limitations_and_future.md": "248ea4d88f8d2163c82e03165d3688c5b91912b2f3ac3d17bf785cda463a82f8",
+    "evidence/reports/08_inconsistencies_and_gaps.md": "ed886df5f3325b09640d6cef5ba0192105541f0b729ec229bde51a6f54c9ecd1",
+    "evidence/reports/99_verification_log.md": "d52cb1dc5cd6382f38bf26e1ddc447eb44cac7b59d0c1a7c16880d762850b892",
+    "evidence/screens/V4.1_screen.json": "4f1db3e89ea5edbef8a44a969fbdb8351a79f7e44c7ba03488af541dcfa7050a",
+    "evidence/screens/V4.2_screen.json": "3eb8b8b587edaeadcfbb19912082e56cf09ebe6599d7ee317fbd7036f5ad8caf",
+    "evidence/screens/V4.3_screen.json": "1c95470c4f09009210e6b30dc575dc9829bd9e168920067d19a8f8b5c928db0e",
+    "evidence/screens/V4.4_screen.json": "78539e7da33566ed7c61e5f471569582623d318f759e080985b1e7dc23f551a6",
+    "evidence/screens/V5.2_pair_screen.json": "97592257960f28f556432107741d7abd87ac3058753fbf30e1d10de1b9b505d0",
+    "evidence/screens/V6_screening.csv": "265d28eb7f42b6abe6169394ffa39b29c948723724b2a0d25e3f219b2f636664",
+    "evidence/test_prediction_audit.json": "69a9ef2f00d708b95965d649bb87882b328038656b97a71ba01e4c346ddf3190",
+    "evidence/V1_README_original.md": "439f8fa1b7e18bb3d10a7b286a2b9b2fdc26e33feb5b3dd2f75c8a23928790ea",
+    "evidence/V3_final_ensemble_summary_original.json": "de503f7e84cd8c5d0d8b676f3a5f1f5f07a5fc86daaee8a251024ef648a0a83d",
+    "evidence/v3_manifest_original.json": "b7bbe60f9ba1a68e27d78bf4539bf5f7c0b0fd1c50cdc0cffa6153a4925aec8e",
+    "evidence/V3_README_archived_as_V2_original.md": "6d20444c8d764d5c37997987f7abc8034f0cc2a9d672c729ab471a2aafbf5d70",
+    "template_original/FJCAI2027-Template.zip": "6704840815c757a70c051cddeb89cc7b35a41995a8ce40d72d16aa79efae2bfe",
+    "template_original/FJCAI2027_Template_LaTeX.tex": "7b1c49c3c5e910bdc289d9f89dd4974e1f981832fcb2056fdeec1c2544b1e46f",
+    "verification/desktop_compile.json": "3d72f849196e0970709a936138573387f8ce7b3ae027fafef32c01874078f20c",
+    "verification/template_provenance.json": "610679a92803654e4e44be1fe0578eb6aba0fc498bf49ad3177e5d9c03bfdd3f"
+  },
+  "elapsed_seconds": 0.8668424999923445
+}

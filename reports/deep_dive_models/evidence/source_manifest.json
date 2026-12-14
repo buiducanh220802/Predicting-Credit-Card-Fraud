@@ -1,0 +1,891 @@
+{
+  "cell_numbering": "1-based, including Markdown",
+  "notebooks": {
+    "V1": {
+      "source": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "sha256": "ba57311e6a35955b48ec10a3e063abe32b287db39cbfc082a3e9eca71db7c373",
+      "bytes": 74917,
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "cells": [
+        {
+          "cell1": 1,
+          "cell0": 0,
+          "type": "markdown",
+          "line_count": 22
+        },
+        {
+          "cell1": 2,
+          "cell0": 1,
+          "type": "markdown",
+          "line_count": 6
+        },
+        {
+          "cell1": 3,
+          "cell0": 2,
+          "type": "code",
+          "line_count": 80,
+          "view_start_line": 2
+        },
+        {
+          "cell1": 4,
+          "cell0": 3,
+          "type": "markdown",
+          "line_count": 3
+        },
+        {
+          "cell1": 5,
+          "cell0": 4,
+          "type": "code",
+          "line_count": 61,
+          "view_start_line": 84
+        },
+        {
+          "cell1": 6,
+          "cell0": 5,
+          "type": "markdown",
+          "line_count": 9
+        },
+        {
+          "cell1": 7,
+          "cell0": 6,
+          "type": "code",
+          "line_count": 80,
+          "view_start_line": 147
+        },
+        {
+          "cell1": 8,
+          "cell0": 7,
+          "type": "markdown",
+          "line_count": 10
+        },
+        {
+          "cell1": 9,
+          "cell0": 8,
+          "type": "code",
+          "line_count": 78,
+          "view_start_line": 229
+        },
+        {
+          "cell1": 10,
+          "cell0": 9,
+          "type": "markdown",
+          "line_count": 8
+        },
+        {
+          "cell1": 11,
+          "cell0": 10,
+          "type": "code",
+          "line_count": 19,
+          "view_start_line": 309
+        },
+        {
+          "cell1": 12,
+          "cell0": 11,
+          "type": "markdown",
+          "line_count": 10
+        },
+        {
+          "cell1": 13,
+          "cell0": 12,
+          "type": "code",
+          "line_count": 143,
+          "view_start_line": 330
+        },
+        {
+          "cell1": 14,
+          "cell0": 13,
+          "type": "markdown",
+          "line_count": 7
+        },
+        {
+          "cell1": 15,
+          "cell0": 14,
+          "type": "code",
+          "line_count": 72,
+          "view_start_line": 475
+        },
+        {
+          "cell1": 16,
+          "cell0": 15,
+          "type": "markdown",
+          "line_count": 7
+        },
+        {
+          "cell1": 17,
+          "cell0": 16,
+          "type": "code",
+          "line_count": 93,
+          "view_start_line": 549
+        },
+        {
+          "cell1": 18,
+          "cell0": 17,
+          "type": "markdown",
+          "line_count": 5
+        },
+        {
+          "cell1": 19,
+          "cell0": 18,
+          "type": "code",
+          "line_count": 20,
+          "view_start_line": 644
+        },
+        {
+          "cell1": 20,
+          "cell0": 19,
+          "type": "markdown",
+          "line_count": 8
+        },
+        {
+          "cell1": 21,
+          "cell0": 20,
+          "type": "code",
+          "line_count": 51,
+          "view_start_line": 666
+        },
+        {
+          "cell1": 22,
+          "cell0": 21,
+          "type": "markdown",
+          "line_count": 5
+        },
+        {
+          "cell1": 23,
+          "cell0": 22,
+          "type": "code",
+          "line_count": 17,
+          "view_start_line": 719
+        },
+        {
+          "cell1": 24,
+          "cell0": 23,
+          "type": "markdown",
+          "line_count": 3
+        },
+        {
+          "cell1": 25,
+          "cell0": 24,
+          "type": "code",
+          "line_count": 18,
+          "view_start_line": 738
+        },
+        {
+          "cell1": 26,
+          "cell0": 25,
+          "type": "markdown",
+          "line_count": 3
+        },
+        {
+          "cell1": 27,
+          "cell0": 26,
+          "type": "code",
+          "line_count": 28,
+          "view_start_line": 758
+        },
+        {
+          "cell1": 28,
+          "cell0": 27,
+          "type": "markdown",
+          "line_count": 22
+        }
+      ]
+    },
+    "V3": {
+      "source": "D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "sha256": "33647fae2a265a55b9d9a9c4b978dd29c5173a5b3c9a0c766749a74425d06544",
+      "bytes": 418916,
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "cells": [
+        {
+          "cell1": 1,
+          "cell0": 0,
+          "type": "markdown",
+          "line_count": 23
+        },
+        {
+          "cell1": 2,
+          "cell0": 1,
+          "type": "markdown",
+          "line_count": 5
+        },
+        {
+          "cell1": 3,
+          "cell0": 2,
+          "type": "code",
+          "line_count": 160,
+          "view_start_line": 2
+        },
+        {
+          "cell1": 4,
+          "cell0": 3,
+          "type": "markdown",
+          "line_count": 3
+        },
+        {
+          "cell1": 5,
+          "cell0": 4,
+          "type": "code",
+          "line_count": 95,
+          "view_start_line": 164
+        },
+        {
+          "cell1": 6,
+          "cell0": 5,
+          "type": "markdown",
+          "line_count": 6
+        },
+        {
+          "cell1": 7,
+          "cell0": 6,
+          "type": "code",
+          "line_count": 147,
+          "view_start_line": 261
+        },
+        {
+          "cell1": 8,
+          "cell0": 7,
+          "type": "code",
+          "line_count": 67,
+          "view_start_line": 410
+        },
+        {
+          "cell1": 9,
+          "cell0": 8,
+          "type": "markdown",
+          "line_count": 6
+        },
+        {
+          "cell1": 10,
+          "cell0": 9,
+          "type": "code",
+          "line_count": 259,
+          "view_start_line": 479
+        },
+        {
+          "cell1": 11,
+          "cell0": 10,
+          "type": "markdown",
+          "line_count": 3
+        },
+        {
+          "cell1": 12,
+          "cell0": 11,
+          "type": "code",
+          "line_count": 152,
+          "view_start_line": 740
+        },
+        {
+          "cell1": 13,
+          "cell0": 12,
+          "type": "markdown",
+          "line_count": 5
+        },
+        {
+          "cell1": 14,
+          "cell0": 13,
+          "type": "code",
+          "line_count": 101,
+          "view_start_line": 894
+        },
+        {
+          "cell1": 15,
+          "cell0": 14,
+          "type": "markdown",
+          "line_count": 5
+        },
+        {
+          "cell1": 16,
+          "cell0": 15,
+          "type": "code",
+          "line_count": 103,
+          "view_start_line": 997
+        },
+        {
+          "cell1": 17,
+          "cell0": 16,
+          "type": "markdown",
+          "line_count": 6
+        },
+        {
+          "cell1": 18,
+          "cell0": 17,
+          "type": "code",
+          "line_count": 161,
+          "view_start_line": 1102
+        },
+        {
+          "cell1": 19,
+          "cell0": 18,
+          "type": "markdown",
+          "line_count": 7
+        },
+        {
+          "cell1": 20,
+          "cell0": 19,
+          "type": "code",
+          "line_count": 120,
+          "view_start_line": 1265
+        },
+        {
+          "cell1": 21,
+          "cell0": 20,
+          "type": "markdown",
+          "line_count": 3
+        },
+        {
+          "cell1": 22,
+          "cell0": 21,
+          "type": "code",
+          "line_count": 48,
+          "view_start_line": 1387
+        },
+        {
+          "cell1": 23,
+          "cell0": 22,
+          "type": "markdown",
+          "line_count": 21
+        }
+      ]
+    },
+    "V51": {
+      "source": "D:\\Antigravity_S6E11\\references\\V5_01_Full_Refit.ipynb",
+      "sha256": "4260a0c925182ca39af7b347fca9c3a99755fbce927ed7b29ae3aa22920e87b0",
+      "bytes": 55466,
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V51_code.py",
+      "cells": [
+        {
+          "cell1": 1,
+          "cell0": 0,
+          "type": "markdown",
+          "line_count": 5
+        },
+        {
+          "cell1": 2,
+          "cell0": 1,
+          "type": "markdown",
+          "line_count": 3
+        },
+        {
+          "cell1": 3,
+          "cell0": 2,
+          "type": "markdown",
+          "line_count": 1
+        },
+        {
+          "cell1": 4,
+          "cell0": 3,
+          "type": "code",
+          "line_count": 34,
+          "view_start_line": 2
+        },
+        {
+          "cell1": 5,
+          "cell0": 4,
+          "type": "markdown",
+          "line_count": 1
+        },
+        {
+          "cell1": 6,
+          "cell0": 5,
+          "type": "code",
+          "line_count": 222,
+          "view_start_line": 38
+        },
+        {
+          "cell1": 7,
+          "cell0": 6,
+          "type": "markdown",
+          "line_count": 1
+        },
+        {
+          "cell1": 8,
+          "cell0": 7,
+          "type": "code",
+          "line_count": 158,
+          "view_start_line": 262
+        },
+        {
+          "cell1": 9,
+          "cell0": 8,
+          "type": "code",
+          "line_count": 183,
+          "view_start_line": 422
+        },
+        {
+          "cell1": 10,
+          "cell0": 9,
+          "type": "markdown",
+          "line_count": 1
+        },
+        {
+          "cell1": 11,
+          "cell0": 10,
+          "type": "code",
+          "line_count": 90,
+          "view_start_line": 607
+        },
+        {
+          "cell1": 12,
+          "cell0": 11,
+          "type": "code",
+          "line_count": 67,
+          "view_start_line": 699
+        },
+        {
+          "cell1": 13,
+          "cell0": 12,
+          "type": "code",
+          "line_count": 36,
+          "view_start_line": 768
+        },
+        {
+          "cell1": 14,
+          "cell0": 13,
+          "type": "markdown",
+          "line_count": 1
+        },
+        {
+          "cell1": 15,
+          "cell0": 14,
+          "type": "code",
+          "line_count": 4,
+          "view_start_line": 806
+        },
+        {
+          "cell1": 16,
+          "cell0": 15,
+          "type": "code",
+          "line_count": 40,
+          "view_start_line": 812
+        },
+        {
+          "cell1": 17,
+          "cell0": 16,
+          "type": "markdown",
+          "line_count": 1
+        },
+        {
+          "cell1": 18,
+          "cell0": 17,
+          "type": "code",
+          "line_count": 2,
+          "view_start_line": 854
+        }
+      ]
+    },
+    "baseline00": {
+      "source": "D:\\Antigravity_S6E11\\notebooks\\00_GM80_V51_20.ipynb",
+      "sha256": "e1cffcb3c69b0a26032c868f78fbf7fe9def1f73d3bcc2f0ebb48d5733807deb",
+      "bytes": 8362,
+      "view": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\baseline00_code.py",
+      "cells": [
+        {
+          "cell1": 1,
+          "cell0": 0,
+          "type": "markdown",
+          "line_count": 6
+        },
+        {
+          "cell1": 2,
+          "cell0": 1,
+          "type": "code",
+          "line_count": 28,
+          "view_start_line": 2
+        },
+        {
+          "cell1": 3,
+          "cell0": 2,
+          "type": "code",
+          "line_count": 49,
+          "view_start_line": 32
+        },
+        {
+          "cell1": 4,
+          "cell0": 3,
+          "type": "code",
+          "line_count": 17,
+          "view_start_line": 83
+        },
+        {
+          "cell1": 5,
+          "cell0": 4,
+          "type": "code",
+          "line_count": 33,
+          "view_start_line": 102
+        }
+      ]
+    }
+  },
+  "archive_scripts": {
+    "research_v3/scripts/build_v3_notebook.py": {
+      "sha256": "4b6b9dcfeda04fcfbe99da82ee058ee0d505b3735f4574e38d82b45642455dfc",
+      "bytes": 85705,
+      "copy": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\build_v3_notebook.py"
+    },
+    "research_v3/scripts/exp_a4_b6.py": {
+      "sha256": "bf5a86f988465f8c8f8dbb616fdfe0fe495ca67e930e9e727939d2d6762efded",
+      "bytes": 6891,
+      "copy": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_a4_b6.py"
+    },
+    "research_v3/scripts/exp_a_glm.py": {
+      "sha256": "27abe4f5d7dc4011c09c58f4f44e629a8fd957055124145ec3fb4b5d54bac281",
+      "bytes": 17167,
+      "copy": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_a_glm.py"
+    },
+    "research_v3/scripts/exp_b_lgb.py": {
+      "sha256": "eaf9be20e84d2aee2efcab8d3070a251c9dc84e34c4c5258a10891a6cc45887a",
+      "bytes": 10873,
+      "copy": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_b_lgb.py"
+    },
+    "research_v3/scripts/exp_c_xgb.py": {
+      "sha256": "d076ecd90c38b50b0e8d9f4d3ec0510796bf689d0bff880246e595d887fc3fc3",
+      "bytes": 11346,
+      "copy": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_c_xgb.py"
+    },
+    "research_v3/scripts/exp_d_cat_ebm.py": {
+      "sha256": "b20300a8d9988f52bb356546fe868996fff3eed1265fea855f15ebe7e0f6e871",
+      "bytes": 14586,
+      "copy": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_d_cat_ebm.py"
+    },
+    "research_v3/scripts/exp_e_ensemble.py": {
+      "sha256": "a95763df76673f506ba64ecceefdd9a37394162ed6cb1ad94e158a604027e9c3",
+      "bytes": 18133,
+      "copy": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_e_ensemble.py"
+    },
+    "research_v3/scripts/v3_engine.py": {
+      "sha256": "1e4e9b1db9ce65cbcd2a4bbbc96c544432c219178cc909309732414c026b9449",
+      "bytes": 17015,
+      "copy": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\v3_engine.py"
+    },
+    "research_v3/scripts/v3_tree_features.py": {
+      "sha256": "532f2474d5c47e10a4ef01d1ccf98a5a41dc7d0bb01a9131331c1ebe7f7b601f",
+      "bytes": 4875,
+      "copy": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\v3_tree_features.py"
+    },
+    "research_v3/logs/experiments.jsonl": {
+      "sha256": "d274c4151c39bfeee38894f612b14726fd8f22dc36f52c1a1b5963e90a710c28",
+      "bytes": 29082,
+      "copy": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\experiments.jsonl"
+    },
+    "research_v3/checkpoints/winning_tree_fe_flags.json": {
+      "sha256": "3e1e7143320d3763fb7fb4cf60d5fb77e64ddc58dcdf73753b0f5a3f8864e49f",
+      "bytes": 74,
+      "copy": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\winning_tree_fe_flags.json"
+    },
+    "research_v3/checkpoints/v3_final_artifacts/v3_manifest.json": {
+      "sha256": "b7bbe60f9ba1a68e27d78bf4539bf5f7c0b0fd1c50cdc0cffa6153a4925aec8e",
+      "bytes": 4395,
+      "copy": "D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\v3_manifest.json"
+    }
+  },
+  "archive_members": {
+    "research_v3/checkpoints/A1_GLM_BaseInd_meta.json": {
+      "bytes": 1728
+    },
+    "research_v3/checkpoints/A1_GLM_BaseInd_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/A1_GLM_BaseInd_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/A2_GLM_Lead2Inter_meta.json": {
+      "bytes": 1729
+    },
+    "research_v3/checkpoints/A2_GLM_Lead2Inter_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/A2_GLM_Lead2Inter_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/A3_GLM_Bag5_meta.json": {
+      "bytes": 1773
+    },
+    "research_v3/checkpoints/A3_GLM_Bag5_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/A3_GLM_Bag5_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/A4_GLM_Lead2Slim_Bag5_meta.json": {
+      "bytes": 1779
+    },
+    "research_v3/checkpoints/A4_GLM_Lead2Slim_Bag5_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/A4_GLM_Lead2Slim_Bag5_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/B0_LGB_E51e_Ctrl_meta.json": {
+      "bytes": 2021
+    },
+    "research_v3/checkpoints/B0_LGB_E51e_Ctrl_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/B0_LGB_E51e_Ctrl_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/B1_LGB_LeadCent_meta.json": {
+      "bytes": 2013
+    },
+    "research_v3/checkpoints/B1_LGB_LeadCent_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/B1_LGB_LeadCent_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/B2_LGB_Leaves3_5Seed_meta.json": {
+      "bytes": 2089
+    },
+    "research_v3/checkpoints/B2_LGB_Leaves3_5Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/B2_LGB_Leaves3_5Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/B3_LGB_Depth2_5Seed_meta.json": {
+      "bytes": 2090
+    },
+    "research_v3/checkpoints/B3_LGB_Depth2_5Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/B3_LGB_Depth2_5Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/B4_LGB_Depth3_3Seed_meta.json": {
+      "bytes": 2094
+    },
+    "research_v3/checkpoints/B4_LGB_Depth3_3Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/B4_LGB_Depth3_3Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/B5_LGB_GLMBoost_3Seed_meta.json": {
+      "bytes": 1814
+    },
+    "research_v3/checkpoints/B5_LGB_GLMBoost_3Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/B5_LGB_GLMBoost_3Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/B6_LGB_GLMBoost_5Seed_meta.json": {
+      "bytes": 1843
+    },
+    "research_v3/checkpoints/B6_LGB_GLMBoost_5Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/B6_LGB_GLMBoost_5Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/C0_XGB_Leaves3_5Seed_meta.json": {
+      "bytes": 2361
+    },
+    "research_v3/checkpoints/C0_XGB_Leaves3_5Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/C0_XGB_Leaves3_5Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/C1_XGB_Lossguide_5Seed_meta.json": {
+      "bytes": 2368
+    },
+    "research_v3/checkpoints/C1_XGB_Lossguide_5Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/C1_XGB_Lossguide_5Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/C2_XGB_GLMBoost_5Seed_meta.json": {
+      "bytes": 1918
+    },
+    "research_v3/checkpoints/C2_XGB_GLMBoost_5Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/C2_XGB_GLMBoost_5Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/clean_glm_margins_5fold.npz": {
+      "bytes": 20002742
+    },
+    "research_v3/checkpoints/D1_CatBoost_Sym_3Seed_meta.json": {
+      "bytes": 1866
+    },
+    "research_v3/checkpoints/D1_CatBoost_Sym_3Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/D1_CatBoost_Sym_3Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/D2_CatBoost_GLMBoost_5Seed_meta.json": {
+      "bytes": 1922
+    },
+    "research_v3/checkpoints/D2_CatBoost_GLMBoost_5Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/D2_CatBoost_GLMBoost_5Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/D3_HistGBDT_3Seed_meta.json": {
+      "bytes": 1817
+    },
+    "research_v3/checkpoints/D3_HistGBDT_3Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/D3_HistGBDT_3Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/v3_final_artifacts/A3_GLM_Bag5_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/v3_final_artifacts/A3_GLM_Bag5_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/v3_final_artifacts/A4_GLM_Lead2Slim_Bag5_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/v3_final_artifacts/A4_GLM_Lead2Slim_Bag5_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/v3_final_artifacts/B2_LGB_Leaves3_5Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/v3_final_artifacts/B2_LGB_Leaves3_5Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/v3_final_artifacts/B3_LGB_Depth2_5Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/v3_final_artifacts/B3_LGB_Depth2_5Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/v3_final_artifacts/B5_LGB_GLMBoost_3Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/v3_final_artifacts/B5_LGB_GLMBoost_3Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/v3_final_artifacts/B6_LGB_GLMBoost_5Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/v3_final_artifacts/B6_LGB_GLMBoost_5Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/v3_final_artifacts/C0_XGB_Leaves3_5Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/v3_final_artifacts/C0_XGB_Leaves3_5Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/v3_final_artifacts/C2_XGB_GLMBoost_5Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/v3_final_artifacts/C2_XGB_GLMBoost_5Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/v3_final_artifacts/clean_glm_margins_5fold.npz": {
+      "bytes": 20002742
+    },
+    "research_v3/checkpoints/v3_final_artifacts/D1_CatBoost_Sym_3Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/v3_final_artifacts/D1_CatBoost_Sym_3Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/v3_final_artifacts/D2_CatBoost_GLMBoost_5Seed_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/v3_final_artifacts/D2_CatBoost_GLMBoost_5Seed_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/v3_final_artifacts/v3_manifest.json": {
+      "bytes": 4395
+    },
+    "research_v3/checkpoints/V3_Final_Ensemble_meta.json": {
+      "bytes": 3126
+    },
+    "research_v3/checkpoints/V3_Final_Ensemble_oof.npy": {
+      "bytes": 2799968
+    },
+    "research_v3/checkpoints/V3_Final_Ensemble_test.npy": {
+      "bytes": 1200064
+    },
+    "research_v3/checkpoints/winning_tree_fe_flags.json": {
+      "bytes": 74
+    },
+    "research_v3/figures/v3_diagnostics.png": {
+      "bytes": 400039
+    },
+    "research_v3/final_ensemble_summary.json": {
+      "bytes": 11786
+    },
+    "research_v3/FINAL_RESEARCH_REPORT.md": {
+      "bytes": 15095
+    },
+    "research_v3/logs/experiments.jsonl": {
+      "bytes": 29082
+    },
+    "research_v3/REFERENCE_AUDIT.md": {
+      "bytes": 4732
+    },
+    "research_v3/RESEARCH_STATE.md": {
+      "bytes": 9711
+    },
+    "research_v3/scripts/build_v3_notebook.py": {
+      "bytes": 85705
+    },
+    "research_v3/scripts/exp_a4_b6.py": {
+      "bytes": 6891
+    },
+    "research_v3/scripts/exp_a_glm.py": {
+      "bytes": 17167
+    },
+    "research_v3/scripts/exp_b_lgb.py": {
+      "bytes": 10873
+    },
+    "research_v3/scripts/exp_c_xgb.py": {
+      "bytes": 11346
+    },
+    "research_v3/scripts/exp_d_cat_ebm.py": {
+      "bytes": 14586
+    },
+    "research_v3/scripts/exp_e_ensemble.py": {
+      "bytes": 18133
+    },
+    "research_v3/scripts/v3_engine.py": {
+      "bytes": 17015
+    },
+    "research_v3/scripts/v3_tree_features.py": {
+      "bytes": 4875
+    },
+    "research_v3/scripts/__pycache__/exp_a_glm.cpython-314.pyc": {
+      "bytes": 29603
+    },
+    "research_v3/scripts/__pycache__/exp_c_xgb.cpython-314.pyc": {
+      "bytes": 16904
+    },
+    "research_v3/scripts/__pycache__/exp_d_cat_ebm.cpython-314.pyc": {
+      "bytes": 21595
+    },
+    "research_v3/scripts/__pycache__/exp_e_ensemble.cpython-314.pyc": {
+      "bytes": 28423
+    },
+    "research_v3/scripts/__pycache__/v3_engine.cpython-314.pyc": {
+      "bytes": 28945
+    },
+    "research_v3/scripts/__pycache__/v3_tree_features.cpython-314.pyc": {
+      "bytes": 7500
+    },
+    "research_v3/submission_v3.csv": {
+      "bytes": 8874224
+    }
+  },
+  "notebook_release_byte_matches": {
+    "V1": [
+      "final_release/V1/notebook.ipynb"
+    ],
+    "V3": [
+      "final_release/V2/notebook.ipynb"
+    ]
+  }
+}

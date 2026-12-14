@@ -1,0 +1,108 @@
+\appendices
+\section{Đối chiếu thay đổi và cấu hình}
+
+\repo Bảng~\ref{tab:changes} nối đúng các thay đổi V1/V3/V5.1. Nó mô tả phần được sửa và
+kết quả chung có nguồn, không cộng các delta giả định của từng kỹ thuật. Điểm GLM A4 cao
+hơn A3 khi chạy riêng chưa đủ để thay A3 làm offset; screen V4.4 minh họa điều đó
+~\cite{v3manifest,screens}.
+
+\begin{table*}[!t]
+\caption{Đối ứng thay đổi trên luồng canonical. Các giới hạn còn lại phải được kiểm riêng
+~\cite{v1src,v3src,v51src,lineage}.}
+\label{tab:changes}
+\centering\footnotesize
+\begin{tabular}{@{}L{3.2cm}L{5.0cm}L{6.0cm}@{}}
+\toprule Thành phần & V1 sang V3 & V3 sang V5.1\\\midrule
+Biểu diễn & GLM spline/key mở rộng, cây 60 thành 69 cột & Giữ specification chính, fit thống kê trên toàn train\\
+Họ mô hình & Thêm CatBoost và các cây trên nền GLM & Giữ bộ thành viên, B5 chia sẻ seed B6\\
+Phối & Rank weights thành simplex logit chuẩn hóa & Giữ bank OOF cho meta, thay test prediction\\
+Fit cuối & Theo outer folds và ES tùy nhánh & Full train với rounds khóa từ fixed recipe hoặc pilot\\
+Phạm vi kết luận & OOF legacy/public tăng, chưa cô lập gain từng feature & Public tăng, chưa có OOF policy riêng\\
+Tái lập & Manifest hỗ trợ nhận diện bank lịch sử & Còn cần bridge export từ raw-scratch V3\\\bottomrule
+\end{tabular}
+\end{table*}
+
+\repo Các siêu tham số refit chi tiết ở Bảng~\ref{tab:params} lấy đúng adapter V5.1 và
+artifact refit. Depth/leaves giới hạn luật cây; min-child giới hạn mức hỗ trợ cho lá;
+learning rate và rounds cần đọc cùng nhau. Giá trị trong recipe không tự chứng minh là
+tối ưu toàn cục. GLM A3/A4 có optimizer budget riêng, không có số cây
+~\cite{v51src,refitartifact}.
+
+\begin{table*}[!t]
+\caption{Một số tham số chính V5.1. Nguồn code/rounds: cells8,10--12 và refit artifact
+~\cite{v51src,refitartifact}.}
+\label{tab:params}
+\centering\footnotesize
+\begin{tabular}{@{}lL{2.4cm}rL{3.0cm}rL{3.0cm}@{}}
+\toprule Mã & Cấu trúc & LR & Điều chuẩn & Rounds & Seeds\\\midrule
+A3 & Logistic C=1 & --- & lbfgs, max\_iter 600 & --- & 7/42/101/777/2026\\
+A4 & Logistic C=0,5 & --- & lbfgs, max\_iter 600 & --- & 7/42/101/777/2026\\
+B2 & Depth2, leaves3 & 0,03 & child80, L2=2 & 2\,800 & 7/42/101/777/2026\\
+B3 & Depth2, leaves4 & 0,03 & child60, L2=1 & 2\,200 & 7/42/101/777/2026\\
+B6/B5 & Depth2, leaves4 & 0,025 & child100, L2=5 & 376 & 5 / 3 seed\\
+C0 & Lossguide, leaves3 & 0,03 & child15, L2=3 & 2\,543 & 7/42/101/777/2026\\
+C2 & Lossguide, leaves5 & 0,025 & child10, L2=3 & 844 & 7/42/101/777/2026\\
+D1 & Depth3 & 0,03 & L2=10 & 3\,611 & 7/42/2026\\
+D2 & Depth3 & 0,025 & L2=15 & 1\,178 & 7/42/101/777/2026\\\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Tương quan và vai trò thành viên}
+
+\repo Hình~\ref{fig:corr} dùng ma trận Spearman tính lại từ rank của toàn bộ OOF theo
+manifest. Sai số lớn nhất so với ma trận lưu khoảng $2{,}6\times10^{-12}$. Màu dùng miền
+0,960--1,000 để thấy các khác biệt nhỏ; số hiển thị làm tròn ba chữ số, nên 1,000 trên
+hình có thể là một tương quan gần 1~\cite{dataprofile,v3manifest}.
+
+\background Một prediction ít tương quan với các prediction khác chưa tự hữu ích: nhiễu
+cũng có thể ít tương quan. Giá trị của một thành viên cần được đo ở đúng vị trí dùng
+trong ensemble, nhất là khi nó đồng thời tạo offset. Weight và correlation là mô tả,
+khác với delta từ ablation đã đánh giá ngoài fit.
+
+\begin{figure}[!t]
+\centering
+\scalebox{1.15}{\input{data/correlation_tikz.tex}}
+\caption{Spearman giữa các OOF thành viên V3. Tất cả cặp có tương quan rất cao. Đây là
+tương quan prediction với prediction, không phải với y~\cite{dataprofile,v3manifest}.}
+\label{fig:corr}
+\end{figure}
+
+\section{Thuật ngữ để đọc pipeline}
+
+\background \textbf{Fit/apply:} fit học tham số hoặc thống kê từ dữ liệu được phép;
+apply áp dụng quy tắc đã học cho dữ liệu khác. \textbf{Fold:} phần dữ liệu luân phiên giữ
+ngoài. \textbf{Seed:} trạng thái khởi tạo cho một nguồn ngẫu nhiên cụ thể, không khóa mọi
+nguồn ngẫu nhiên trong pipeline.
+
+\background \textbf{ES (early stopping):} theo dõi validation và dừng sau một số vòng
+không cải thiện. Best iteration có thể xuất hiện trước lúc dừng. \textbf{Pilot:} lượt thăm
+dò để chọn tham số như rounds trước full fit. \textbf{Full refit:} fit recipe đã chọn trên
+toàn train để dự đoán query, không tự tạo OOF cho các hàng nó đã học.
+
+\background \textbf{OOF:} dự đoán hàng train từ base fit chưa train trên hàng đó.
+\textbf{Meta:} learner nhận score của base làm input. \textbf{Calibration:} ánh xạ score
+sang xác suất, có yêu cầu validation riêng cho chính tầng hiệu chỉnh.
+
+\background \textbf{One-hot:} cờ theo category. \textbf{TE:} thống kê nhóm dùng nhãn.
+\textbf{Frequency:} độ phổ biến từ X. \textbf{Spline:} hàm cơ sở qua knots giúp diễn đạt
+đường cong. \textbf{Offset/margin:} điểm nền trước sigmoid để cây học correction.
+
+\background \textbf{Simplex:} weight không âm tổng bằng một. \textbf{Ablation:} bỏ hoặc
+thay một thành phần rồi đo lại đúng protocol. \textbf{Bootstrap:} lấy mẫu lại để mô tả bất
+định trong phạm vi được lấy mẫu. \textbf{Transductive:} cho phép nhìn X query khi học biểu
+diễn, khác việc dùng nhãn query.
+
+\section{Định vị nguồn theo notebook}
+
+\repo Nguồn chính có trong thư mục \texttt{evidence/notebooks/} của gói báo cáo. V1 đọc
+cells2/4 cho config/data; cell6 cho key/spline; cells12/14/16 cho model; cell20 cho blend;
+cell26 cho xuất CSV. V3 đọc cell6 cho encoder; cell7 cho bank; cell9 cho GLM/margins;
+cells11/13/15 cho cây; cell17 cho meta/selection; cell19 cho Platt; cell21 cho CSV.
+V5.1 đọc cell5 cho bank/meta/calibration; cells7/8 cho feature; cell10 cho adapter;
+cell11 cho pilot; cell12 cho refit; cells15/17 cho dispatcher/entry point
+~\cite{v1src,v3src,v51src}.
+
+\repo Bộ giải thích gốc còn có danh mục EBM, ExtraTrees, HistGradientBoosting, neural,
+kernel, density và selector thuộc các nhánh khác. Chúng không được gộp vào mười thành viên
+cuối của V5.1 chỉ vì có trong catalogue. Báo cáo này tập trung luồng canonical và giữ các
+screen ngoài luồng như bằng chứng về thay đổi đã thử~\cite{auditpack,lineage}.

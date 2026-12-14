@@ -1,0 +1,208 @@
+{
+  "pdf": "D:\\Antigravity_S6E11\\reports\\explain_v1_v51\\beamer_06_purple\\project\\build\\main.pdf",
+  "sha256": "f7c42088e0f9b1754c906c53cfe65cba1b2e485962d593bef892c47df8a3c47a",
+  "pages": 15,
+  "frames_in_source": 15,
+  "expected_kit_frames": 15,
+  "kit_sha256": "ee2856d368221aecff609f4d65e1e10c53357bbb6b8c92b9f96965ac52c6fccc",
+  "fonts": [
+    "/AKHCZK+CMMI10",
+    "/BZIVMZ+LMSans10-Regular-Identity-H",
+    "/CAFSZL+CMSY10",
+    "/DDIEWW+CMR10",
+    "/FKPJSN+CMEX10",
+    "/IHAIZV+LMSans10-Bold-Identity-H",
+    "/IXFAWU+LMMono9-Regular-Identity-H",
+    "/JAGKKY+CMR6",
+    "/KPXLOM+CMSY9",
+    "/NOMARO+CMMI6",
+    "/PVTTLK+CMR7",
+    "/TQTHRL+CMR9",
+    "/UTACNV+CMSY7",
+    "/VDVGTR+CMMI7",
+    "/YEUUOC+CMMI9"
+  ],
+  "compile_warnings": [
+    "Package pdftexcmds Info: \\pdfdraftmode not found.",
+    "Missing character: There is no 5 (\"35) in font nullfont!",
+    "Missing character: There is no 1 (\"31) in font nullfont!",
+    "Missing character: There is no 1 (\"31) in font nullfont!",
+    "Missing character: There is no 1 (\"31) in font nullfont!",
+    "Missing character: There is no 6 (\"36) in font nullfont!",
+    "Missing character: There is no 2 (\"32) in font nullfont!",
+    "Missing character: There is no 1 (\"31) in font nullfont!",
+    "Missing character: There is no 2 (\"32) in font nullfont!",
+    "Missing character: There is no 6 (\"36) in font nullfont!",
+    "Missing character: There is no 3 (\"33) in font nullfont!",
+    "Missing character: There is no 1 (\"31) in font nullfont!",
+    "Missing character: There is no 3 (\"33) in font nullfont!",
+    "Missing character: There is no 6 (\"36) in font nullfont!",
+    "Missing character: There is no 4 (\"34) in font nullfont!",
+    "Missing character: There is no 1 (\"31) in font nullfont!",
+    "Missing character: There is no 4 (\"34) in font nullfont!",
+    "Missing character: There is no 6 (\"36) in font nullfont!",
+    "Missing character: There is no 5 (\"35) in font nullfont!",
+    "Missing character: There is no 1 (\"31) in font nullfont!",
+    "Missing character: There is no 5 (\"35) in font nullfont!",
+    "Missing character: There is no 6 (\"36) in font nullfont!",
+    "Missing character: There is no 6 (\"36) in font nullfont!",
+    "Missing character: There is no 1 (\"31) in font nullfont!",
+    "Missing character: There is no 6 (\"36) in font nullfont!",
+    "Missing character: There is no 6 (\"36) in font nullfont!",
+    "Missing character: There is no 7 (\"37) in font nullfont!",
+    "Missing character: There is no 1 (\"31) in font nullfont!",
+    "Missing character: There is no 7 (\"37) in font nullfont!",
+    "Missing character: There is no 6 (\"36) in font nullfont!",
+    "Missing character: There is no 8 (\"38) in font nullfont!",
+    "Missing character: There is no 1 (\"31) in font nullfont!",
+    "Missing character: There is no 8 (\"38) in font nullfont!",
+    "Missing character: There is no 6 (\"36) in font nullfont!",
+    "Missing character: There is no 9 (\"39) in font nullfont!",
+    "Missing character: There is no 1 (\"31) in font nullfont!",
+    "Missing character: There is no 9 (\"39) in font nullfont!",
+    "Missing character: There is no 6 (\"36) in font nullfont!",
+    "Missing character: There is no 1 (\"31) in font nullfont!",
+    "Missing character: There is no 0 (\"30) in font nullfont!",
+    "Missing character: There is no 2 (\"32) in font nullfont!",
+    "Missing character: There is no 1 (\"31) in font nullfont!",
+    "Missing character: There is no 0 (\"30) in font nullfont!",
+    "Missing character: There is no 7 (\"37) in font nullfont!"
+  ],
+  "pages_detail": [
+    {
+      "page": 1,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "Xếp hạng giao dịch có nguy cơ gian lận\nTừ Frozen V1 đến V5.1\nCơ chế mô hình, cách đánh giá và kết quả có bằng chứng\nCâu hỏi nghiên cứu: giao dịch nào cần được kiểm tra trước?\nGiao dịch Điểm rủi ro\nMô hình\nNhãn cần dự đoán: is_fraud\nNguồn: S04: schema train. Câu hỏi và sơ đồ theo slide 1 của kit\nPhát hiện gian lận giao dịch: V1, V3, V5.1 1 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 2,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "2. Dữ liệu mất cân bằng\nNhãn dương hiếm trong tập huấn luyện\nTrain có 699 960 giao dịch, trong đó 11 689 hàng gian lận (khoảng 1,6700%).\nTập / nhãn Số dòng\nTrain 699 960\nGian lận 11 689\nKhông gian lận 688 271\nTest 299 984\nCách đọc\nMỗi hàng là một giao dịch. Có 24 biến đầu vào\nsau khi bỏ ID và nhãn.\nAccuracy có thể cao ngay cả khi mô hình luôn\nđoán lớp âm.\nNguồn: S04: đọc lại train/test/sample CSV, data_profiles. Metric theo S01–S03\nPhát hiện gian lận giao dịch: V1, V3, V5.1 2 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 3,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "3. ROC-AUC đo thứ tự, chưa đo chất lượng xác suất\nVí dụ minh họa tự đặt\nHai hàng dương: 0,8 và 0,3.\nHai hàng âm: 0,4 và 0,1.\nÂm 0,4 Âm 0,1\nDương 0,8 Đúng Đúng\nDương 0,3 Sai Đúng\nAUC = 3/4 = 0 ,75\nPublic và private leaderboard\nHai phần nhãn test ẩn phục vụ chấm điểm. Public tăng\nchưa xác nhận private tăng.\nXem nhiều public score để chọn cấu hình có thể làm quá\ntrình chọn quá sát public.\nAUC hỏi về khả năng xếp dương cao hơn âm. Chất lượng xác suất cần\nđánh giá riêng.\nNguồn: Kiến thức nền. Ví dụ trong 01_overview và slide3 của kit, không phải kết quả run\nPhát hiện gian lận giao dịch: V1, V3, V5.1 3 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 4,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "4. Luồng có bằng chứng: V1, V3 và V5.1\nFrozen V1\nGLM, LGB, XGB\nPhối thứ hạng\nV3 research\nMở rộng feature/offset\nHọc meta\nV5.1\nGiữ bộ thành viên\nFull refit\nMở rộng Refit\nNhận diện bằng artifact\nV3 research được đóng gói dưới tên release V2 ; submission được đối chiếu cùng byte. NB37 thuộc hệ\nC68/M khác.\nNguồn: S10: canonical flow và lineage audit. S05: manifest V3\nPhát hiện gian lận giao dịch: V1, V3, V5.1 4 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 5,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "5. V1: mô hình đơn giản và phối thứ hạng\nBa họ dự đoán và trọng số rank\nThành viên Trọng số Vai trò\nGLM 45% Logistic regression với feature đã biến đổi\nLightGBM 20% Học luật phân nhánh\nXGBoost 35% Học luật phân nhánh, phối nhiều seed\nScore thành viên Rank percentile Phối trọng số\nRank thể hiện vị trí tương đối của giao dịch. Output này chưa là xác suất được hiệu chỉnh.\nNguồn: S01 cell20. S06 README V1. S05 giữ OOF legacy V1\nPhát hiện gian lận giao dịch: V1, V3, V5.1 5 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 6,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "6. Tạo đặc trưng đúng phạm vi fit\nFeature cây\nV1 24 + 36 = 60\nMerchant-relative +2\nBin frequency +3\nLead2 TE +4\nV3 69\nTE dùng nhãn trong phần train\nTarget encoding học rủi ro theo nhóm, có làm trơn.\nTrain fold: fit encoder\nValidation: apply encoder\nNgoại lệ cần nói rõ\nSpline V1 fit trên X train+test trước outer CV. V3 fit knots trong GLM fit rows.\nNguồn: S01 cells6,8,14. S02 cells6,9,11\nPhát hiện gian lận giao dịch: V1, V3, V5.1 6 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 7,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "7. V3: mở rộng bank, GLM cung cấp nền\nGLM A3/A4 Margin nền từ A3 Cây trên nền GLMB5, B6, C2, D2\nCây độc lập\nB2, B3, C0, D1 Bank OOF và test\nMười thành viên, bốn họ mô hình\nA3/A4 là GLM, B là LightGBM, C là XGBoost, D là CatBoost. Offset cộng điểm nền vào log-odds. B5 dùng một\nphần seed của B6.\nNguồn: S02 cells9–15. S05: members của manifest\nPhát hiện gian lận giao dịch: V1, V3, V5.1 7 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 8,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "8. OOF và học cách phối\nOOF cho từng hàng train\nBase fit tạo prediction cho hàng chưa có trong train của chính fit đó. Core dùng outer 5-fold, seed 42 .\nCác cột OOF Logit đã chuẩn hóa Simplex meta\nwj ≥ 0,\n∑\nj\nwj = 1\nMeta học weight bằng BCE có điều chuẩn. Cross-fit meta trên bank cố định còn giới hạn về nesting toàn pipeline.\nNguồn: S02 cells2,7,17. S10: phạm vi validation\nPhát hiện gian lận giao dịch: V1, V3, V5.1 8 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 9,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "9. Những thành viên giống và khác nhau\nTrọng số trung bình (%)\n0 10 20\nA3\nA4\nB2\nB3\nB5\nB6\nC0\nC2\nD1\nD2\n3,9\n8,8\n12,8\n17,1\n9,1\n10,2\n5,2\n11,4\n13,3\n8,3\nTương quan OOF Spearman\nA3\nA3\nA4\nA4\nB2\nB2\nB3\nB3\nB5\nB5\nB6\nB6\nC0\nC0\nC2\nC2\nD1\nD1\nD2\nD2\n1.000 0.999 0.986 0.986 0.999 0.999 0.984 0.999 0.970 1.000\n0.999 1.000 0.986 0.986 0.998 0.998 0.985 0.998 0.970 0.999\n0.986 0.986 1.000 0.998 0.989 0.989 0.999 0.989 0.977 0.987\n0.986 0.986 0.998 1.000 0.988 0.989 0.997 0.989 0.976 0.987\n0.999 0.998 0.989 0.988 1.000 1.000 0.986 1.000 0.971 1.000\n0.999 0.998 0.989 0.989 1.000 1.000 0.987 1.000 0.971 0.999\n0.984 0.985 0.999 0.997 0.986 0.987 1.000 0.987 0.979 0.986\n0.999 0.998 0.989 0.989 1.000 1.000 0.987 1.000 0.972 0.999\n0.970 0.970 0.977 0.976 0.971 0.971 0.979 0.972 1.000 0.971\n1.000 0.999 0.987 0.987 1.000 0.999 0.986 0.999 0.971 1.000\nMiền màu 0,960–1,000. Số làm tròn ba chữ số.\nWeight chưa phải đóng góp nhân quả vào AUC. A3 còn tạo offset; B5/B6 chia sẻ seed.\nNguồn: S05: manifest.mean_weights, OOF arrays. S04: correlation tính lại. Cùng dữ liệu hai hình trong kit\nPhát hiện gian lận giao dịch: V1, V3, V5.1 9 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 10,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "10. V1 đến V3 đã đo được gì?\n0 1 2 3 4\n0,946\n0,95\n0,954\n0,958\nFold\nROC-AUC\nV1\nV3\nKết quả đã lưu\nV1 V3\nOOF 0,95089886 0,95107708\nPublic 0,95069 0,95092\n5/5 fold tăng , với mức tăng khác nhau.\nKết quả legacy đã fit. Trục AUC phóng to; chưa chứng nhận toàn bộ quá trình nghiên cứu không thiên lệch.\nNguồn: S05: v1_folds, win_folds, pooled OOF. S06: README V1/V3\nPhát hiện gian lận giao dịch: V1, V3, V5.1 10 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 11,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "11. V5.1 thay cách train cho test\nHai luồng dữ liệu đi vào tầng phối\nThành phần V3 CV V5.1\nFit cuối Theo fold / phần fit Toàn train\nMeta training OOF V3 Giữ OOF V3\nMeta input test Test CV của các thành viên Test mới từ full refit\nOOF V3 giữ lại Học cách phối Áp test full refit\nFit toàn train chưa tự tạo prediction ngoài fit cho chính train. Chưa có OOF riêng của toàn policy full refit.\nNguồn: S03 cells5,10–12. S07: refit.json\nPhát hiện gian lận giao dịch: V1, V3, V5.1 11 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 12,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "12. Fixed rounds và calibration\nMedian pilot nhân 1,10\nR = round(1,10 × median(Rpilot))\nNhánh Full rounds\nC0 2 543\nB6/B5 376\nC2 844\nD1 3 611\nD2 1 178\nB2/B3 giữ rounds cố định theo recipe.\nPlatt với slope dương\np = σ(as + b), a > 0.\n−4 0 4\n0\n0,5\n1\nScore\nσ(s)\nĐường sigmoid minh họa. Ánh xạ tăng giữ thứ hạng của cùng score.\nNguồn: S03 cells5,11–12; S07 refit.json. Đường cong là minh họa kiến thức nền\nPhát hiện gian lận giao dịch: V1, V3, V5.1 12 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 13,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "13. Kết quả cuối và giới hạn kết luận\nOOF legacy\nV1 V3\n0,9505\n0,951\n0,9514\nChưa có\nOOF riêng\n0,95089886\n0,95107708\nPublic leaderboard đã báo\nV1 V3 V5.1\n0,9505\n0,951\n0,9514\n0,95069\n0,95092\n0,95123\nKết luận đúng phạm vi\nPublic V5.1 là 0,95123. Chưa có OOF policy riêng; ảnh có 0,94843 thiếu header nên chưa gán private.\nNguồn: S05: OOF legacy. S06: public V1/V3. S08: public V5.1. Trục AUC phóng to\nPhát hiện gian lận giao dịch: V1, V3, V5.1 13 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 14,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "14. Điều gì đã thử mà chưa thành công?\nCác screen V4, cùng baseline V3: 0,95107708\nNhánh Thay đổi AUC ensemble\nV4.1 Bỏ lead2 ở B2 0,95106075\nV4.2 Amount TE phân cấp 0,95107043\nV4.3 Merchant × channel ở A4 0,95107039\nV4.4 Offset A3 thành A4 0,95105158\nV6: EBM + Digit\nPooled AUC tăng tới 0,95110325, nhưng chỉ 3/5 fold thắng , chưa qua tiêu chí ổn định của run.\nNguồn: S09: V4 screen JSON. S11: V6 screening.csv. Không suy thất bại của mọi cấu hình từ một phép thử\nPhát hiện gian lận giao dịch: V1, V3, V5.1 14 / 15",
+      "out_of_page_text": []
+    },
+    {
+      "page": 15,
+      "size": [
+        453.5400085449219,
+        255.1199951171875
+      ],
+      "text": "15. Điều đã học và hướng kiểm chứng tiếp\nBa kết luận từ nguồn đã có\n1 V3 mở rộng biểu diễn, offset và meta, OOF legacy cao hơn V1.\n2 V5.1 tăng public sau full refit, chưa có OOF riêng của toàn policy.\n3 Tái lập raw-scratch cần bridge export đủ bank, ID, fold và checksum.\nMột bước kiểm chứng tiếp, là đề xuất\nKhóa recipe rồi đánh giá full policy trên outer-held, giữ mọi bước học từ nhãn trong outer train. Lưu\nOOF, metric từng fold và artifact tương ứng.\nNguồn: S10, S12: hạn chế và hướng tiếp. Phần đề xuất là suy luận, chưa thực hiện hoặc hứa gain\nPhát hiện gian lận giao dịch: V1, V3, V5.1 15 / 15",
+      "out_of_page_text": []
+    }
+  ]
+}

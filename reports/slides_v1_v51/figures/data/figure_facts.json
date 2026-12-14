@@ -1,0 +1,590 @@
+{
+  "eda_signals": {
+    "total_rows": 699960,
+    "overall_rate_pct": 1.67,
+    "bars": [
+      {
+        "label": "cvv_retry_count = 2",
+        "count": 1905,
+        "fraud": 795,
+        "rate_pct": 41.73,
+        "lift": 25.0
+      },
+      {
+        "label": "ip_country_mismatch = True",
+        "count": 11312,
+        "fraud": 1866,
+        "rate_pct": 16.5,
+        "lift": 9.9
+      },
+      {
+        "label": "is_ai_generated_scam = True",
+        "count": 2299,
+        "fraud": 350,
+        "rate_pct": 15.22,
+        "lift": 9.1
+      },
+      {
+        "label": "billing_shipping_mismatch = True",
+        "count": 9054,
+        "fraud": 1176,
+        "rate_pct": 12.99,
+        "lift": 7.8
+      },
+      {
+        "label": "is_foreign_transaction = True",
+        "count": 12098,
+        "fraud": 1521,
+        "rate_pct": 12.57,
+        "lift": 7.5
+      },
+      {
+        "label": "category = Gift Cards",
+        "count": 9456,
+        "fraud": 690,
+        "rate_pct": 7.3,
+        "lift": 4.4
+      },
+      {
+        "label": "used_vpn = True",
+        "count": 23665,
+        "fraud": 1550,
+        "rate_pct": 6.55,
+        "lift": 3.9
+      },
+      {
+        "label": "auth = No Authentication",
+        "count": 67060,
+        "fraud": 4322,
+        "rate_pct": 6.44,
+        "lift": 3.9
+      },
+      {
+        "label": "is_new_merchant = True",
+        "count": 106720,
+        "fraud": 5052,
+        "rate_pct": 4.73,
+        "lift": 2.8
+      },
+      {
+        "label": "auth = Biometric (an toàn)",
+        "count": 93666,
+        "fraud": 468,
+        "rate_pct": 0.5,
+        "lift": 0.3
+      }
+    ]
+  },
+  "mrs": {
+    "total_rows": 699960,
+    "total_fraud": 11689,
+    "overall_rate_pct": 1.67,
+    "q90": 51.6,
+    "bins": [
+      {
+        "bin": "[0,10]",
+        "count": 4598,
+        "fraud": 0,
+        "rate_pct": 0.0
+      },
+      {
+        "bin": "(10,20]",
+        "count": 66158,
+        "fraud": 112,
+        "rate_pct": 0.1693
+      },
+      {
+        "bin": "(20,30]",
+        "count": 181841,
+        "fraud": 899,
+        "rate_pct": 0.4944
+      },
+      {
+        "bin": "(30,40]",
+        "count": 224707,
+        "fraud": 2985,
+        "rate_pct": 1.3284
+      },
+      {
+        "bin": "(40,50]",
+        "count": 139496,
+        "fraud": 3477,
+        "rate_pct": 2.4925
+      },
+      {
+        "bin": "(50,60]",
+        "count": 60278,
+        "fraud": 2183,
+        "rate_pct": 3.6216
+      },
+      {
+        "bin": "(60,70]",
+        "count": 14433,
+        "fraud": 984,
+        "rate_pct": 6.8177
+      },
+      {
+        "bin": "(70,80]",
+        "count": 5984,
+        "fraud": 929,
+        "rate_pct": 15.5247
+      },
+      {
+        "bin": "(80,90]",
+        "count": 1882,
+        "fraud": 78,
+        "rate_pct": 4.1445
+      },
+      {
+        "bin": "(90,100]",
+        "count": 583,
+        "fraud": 42,
+        "rate_pct": 7.2041
+      }
+    ]
+  },
+  "cv_public": {
+    "V1": {
+      "oof": 0.9508988577291527,
+      "public": 0.95069
+    },
+    "V3": {
+      "oof": 0.9510770826396684,
+      "public": 0.95092
+    },
+    "V51": {
+      "oof": null,
+      "public": 0.95123
+    },
+    "delta_oof_bp": 1.7822,
+    "bootstrap_p": 0.008
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "v1_auc": 0.9501484233426551,
+      "v3_auc": 0.9501497040400111,
+      "delta_bp": 0.0128
+    },
+    {
+      "fold": 1,
+      "v1_auc": 0.9516950922424696,
+      "v3_auc": 0.9517900368416053,
+      "delta_bp": 0.9494
+    },
+    {
+      "fold": 2,
+      "v1_auc": 0.9556517557323122,
+      "v3_auc": 0.9560292052961339,
+      "delta_bp": 3.7745
+    },
+    {
+      "fold": 3,
+      "v1_auc": 0.9515761104853178,
+      "v3_auc": 0.9516198906761715,
+      "delta_bp": 0.4378
+    },
+    {
+      "fold": 4,
+      "v1_auc": 0.9456176886537517,
+      "v3_auc": 0.9459521829834744,
+      "delta_bp": 3.3449
+    }
+  ],
+  "members": [
+    {
+      "member": "A3_GLM_Bag5",
+      "short": "A3",
+      "group": "GLM / Offset",
+      "oof_auc": 0.9505778313295343,
+      "weight_pct": 3.9454,
+      "loo_bp": -0.142
+    },
+    {
+      "member": "A4_GLM_Lead2Slim_Bag5",
+      "short": "A4",
+      "group": "GLM / Offset",
+      "oof_auc": 0.950628893144573,
+      "weight_pct": 8.7831,
+      "loo_bp": -0.243
+    },
+    {
+      "member": "B2_LGB_Leaves3_5Seed",
+      "short": "B2",
+      "group": "Standalone",
+      "oof_auc": 0.9506692744292331,
+      "weight_pct": 12.758,
+      "loo_bp": -0.215
+    },
+    {
+      "member": "B3_LGB_Depth2_5Seed",
+      "short": "B3",
+      "group": "Standalone",
+      "oof_auc": 0.9506205248004236,
+      "weight_pct": 17.0782,
+      "loo_bp": -0.302
+    },
+    {
+      "member": "B5_LGB_GLMBoost_3Seed",
+      "short": "B5",
+      "group": "GLM / Offset",
+      "oof_auc": 0.9507831837828861,
+      "weight_pct": 9.073,
+      "loo_bp": -0.183
+    },
+    {
+      "member": "B6_LGB_GLMBoost_5Seed",
+      "short": "B6",
+      "group": "GLM / Offset",
+      "oof_auc": 0.950812361181608,
+      "weight_pct": 10.2194,
+      "loo_bp": -0.229
+    },
+    {
+      "member": "C0_XGB_Leaves3_5Seed",
+      "short": "C0",
+      "group": "Standalone",
+      "oof_auc": 0.95052438784584,
+      "weight_pct": 5.179,
+      "loo_bp": -0.156
+    },
+    {
+      "member": "C2_XGB_GLMBoost_5Seed",
+      "short": "C2",
+      "group": "GLM / Offset",
+      "oof_auc": 0.9508547311055262,
+      "weight_pct": 11.3957,
+      "loo_bp": -0.157
+    },
+    {
+      "member": "D1_CatBoost_Sym_3Seed",
+      "short": "D1",
+      "group": "Standalone",
+      "oof_auc": 0.9498938234500278,
+      "weight_pct": 13.2728,
+      "loo_bp": -0.14
+    },
+    {
+      "member": "D2_CatBoost_GLMBoost_5Seed",
+      "short": "D2",
+      "group": "GLM / Offset",
+      "oof_auc": 0.9507547381870037,
+      "weight_pct": 8.2954,
+      "loo_bp": -0.218
+    }
+  ],
+  "short_names": [
+    "A3",
+    "A4",
+    "B2",
+    "B3",
+    "B5",
+    "B6",
+    "C0",
+    "C2",
+    "D1",
+    "D2"
+  ],
+  "spearman_10x10": [
+    [
+      1.0,
+      0.99906,
+      0.986239,
+      0.986006,
+      0.99919,
+      0.998904,
+      0.98443,
+      0.99877,
+      0.969927,
+      0.999755
+    ],
+    [
+      0.99906,
+      1.0,
+      0.986491,
+      0.98636,
+      0.99841,
+      0.998161,
+      0.984668,
+      0.99807,
+      0.970284,
+      0.99885
+    ],
+    [
+      0.986239,
+      0.986491,
+      1.0,
+      0.998467,
+      0.988575,
+      0.989246,
+      0.998518,
+      0.989455,
+      0.976967,
+      0.987385
+    ],
+    [
+      0.986006,
+      0.98636,
+      0.998467,
+      1.0,
+      0.98832,
+      0.989011,
+      0.996737,
+      0.989244,
+      0.975528,
+      0.987129
+    ],
+    [
+      0.99919,
+      0.99841,
+      0.988575,
+      0.98832,
+      1.0,
+      0.999844,
+      0.986398,
+      0.999718,
+      0.971119,
+      0.999536
+    ],
+    [
+      0.998904,
+      0.998161,
+      0.989246,
+      0.989011,
+      0.999844,
+      1.0,
+      0.986967,
+      0.999878,
+      0.971436,
+      0.999369
+    ],
+    [
+      0.98443,
+      0.984668,
+      0.998518,
+      0.996737,
+      0.986398,
+      0.986967,
+      1.0,
+      0.987272,
+      0.979288,
+      0.985503
+    ],
+    [
+      0.99877,
+      0.99807,
+      0.989455,
+      0.989244,
+      0.999718,
+      0.999878,
+      0.987272,
+      1.0,
+      0.971648,
+      0.999298
+    ],
+    [
+      0.969927,
+      0.970284,
+      0.976967,
+      0.975528,
+      0.971119,
+      0.971436,
+      0.979288,
+      0.971648,
+      1.0,
+      0.970821
+    ],
+    [
+      0.999755,
+      0.99885,
+      0.987385,
+      0.987129,
+      0.999536,
+      0.999369,
+      0.985503,
+      0.999298,
+      0.970821,
+      1.0
+    ]
+  ],
+  "pilots": {
+    "train_rows": 699960,
+    "seeds": [
+      7,
+      42,
+      101,
+      777,
+      2026
+    ],
+    "models": [
+      {
+        "model": "C0",
+        "fold_values": [
+          2750,
+          2173,
+          2312,
+          2159,
+          2515
+        ],
+        "min": 2159,
+        "median": 2312,
+        "max": 2750,
+        "full_rounds": 2543
+      },
+      {
+        "model": "B6",
+        "fold_values": [
+          356,
+          270,
+          342,
+          958,
+          242
+        ],
+        "min": 242,
+        "median": 342,
+        "max": 958,
+        "full_rounds": 376
+      },
+      {
+        "model": "C2",
+        "fold_values": [
+          767,
+          74,
+          191,
+          1284,
+          900
+        ],
+        "min": 74,
+        "median": 767,
+        "max": 1284,
+        "full_rounds": 844
+      },
+      {
+        "model": "D1",
+        "fold_values": [
+          3977,
+          3283,
+          3999,
+          3188,
+          3036
+        ],
+        "min": 3036,
+        "median": 3283,
+        "max": 3999,
+        "full_rounds": 3611
+      },
+      {
+        "model": "D2",
+        "fold_values": [
+          1553,
+          63,
+          31,
+          1154,
+          1071
+        ],
+        "min": 31,
+        "median": 1071,
+        "max": 1553,
+        "full_rounds": 1178
+      }
+    ]
+  },
+  "rejected": [
+    {
+      "name": "V4.1 (Bỏ 4 cột lead2 ở B2)",
+      "delta_bp": -0.1633,
+      "folds_up": 3,
+      "total_folds": 5,
+      "passed": false,
+      "reason": "Giảm OOF"
+    },
+    {
+      "name": "V4.2 (Amount Hier TE ở B2)",
+      "delta_bp": -0.0665,
+      "folds_up": 3,
+      "total_folds": 5,
+      "passed": false,
+      "reason": "Giảm OOF"
+    },
+    {
+      "name": "V4.3 (A4 + MC × Channel)",
+      "delta_bp": -0.0669,
+      "folds_up": 2,
+      "total_folds": 5,
+      "passed": false,
+      "reason": "Giảm OOF"
+    },
+    {
+      "name": "V4.4 (Đổi offset C2: A3→A4)",
+      "delta_bp": -0.255,
+      "folds_up": 1,
+      "total_folds": 5,
+      "passed": false,
+      "reason": "Giảm OOF"
+    },
+    {
+      "name": "V5.2 (Quét 276 cặp maxT)",
+      "delta_bp": 0.0,
+      "folds_up": 0,
+      "total_folds": 5,
+      "passed": false,
+      "reason": "0/5 fold p_adj<=0,05"
+    },
+    {
+      "name": "V6 direct",
+      "delta_bp": -0.4631,
+      "folds_up": 3,
+      "total_folds": 5,
+      "passed": false,
+      "reason": "Giảm OOF"
+    },
+    {
+      "name": "V6 residual",
+      "delta_bp": -0.325,
+      "folds_up": 4,
+      "total_folds": 5,
+      "passed": false,
+      "reason": "Giảm OOF"
+    },
+    {
+      "name": "V6 residual_std",
+      "delta_bp": 0.1993,
+      "folds_up": 4,
+      "total_folds": 5,
+      "passed": false,
+      "reason": "p=0,43, 4/5 fold"
+    },
+    {
+      "name": "V6 simplex_EBM",
+      "delta_bp": 0.1761,
+      "folds_up": 3,
+      "total_folds": 5,
+      "passed": false,
+      "reason": "p=0,57, 3/5 fold"
+    },
+    {
+      "name": "V6 simplex_Smooth",
+      "delta_bp": -0.0649,
+      "folds_up": 1,
+      "total_folds": 5,
+      "passed": false,
+      "reason": "Giảm OOF"
+    },
+    {
+      "name": "V6 simplex_Digit",
+      "delta_bp": -0.1808,
+      "folds_up": 1,
+      "total_folds": 5,
+      "passed": false,
+      "reason": "Giảm OOF"
+    },
+    {
+      "name": "V6 simplex_EBM_Digit",
+      "delta_bp": 0.2617,
+      "folds_up": 3,
+      "total_folds": 5,
+      "passed": false,
+      "reason": "p=0,36, 3/5 fold"
+    }
+  ]
+}

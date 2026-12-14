@@ -1,0 +1,148 @@
+\section{Kết quả đã ghi và các phép thử liên quan}
+
+\subsection{Pooled OOF và public leaderboard}
+
+\repo Bảng~\ref{tab:results} và Hình~\ref{fig:public} giữ OOF legacy và public thành hai
+phạm vi. Pooled OOF V1/V3 lần lượt là \VOneAUC\ và \VThreeAUC. Public V1/V3/V5.1 được
+ghi là \PublicOne, \PublicThree\ và \PublicFive. Delta public V3 đến V5.1 là 0,00031;
+không có OOF riêng cho toàn policy full refit V5.1 trong artifact đã kiểm
+~\cite{v3manifest,v1readme,v3readme,v6public,v51src}.
+
+\begin{table}[!t]
+\caption{Kết quả đúng phạm vi: OOF legacy khác public đã báo. Dấu ``chưa có'' không là số
+0~\cite{v3manifest,v1readme,v3readme,v6public}.}
+\label{tab:results}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule Phiên bản & OOF legacy & Public\\\midrule
+V1 & \VOneAUC & \PublicOne\\
+V3 & \VThreeAUC & \PublicThree\\
+V5.1 & Chưa có riêng & \PublicFive\\\bottomrule
+\end{tabular}
+\end{table}
+
+\repo Các AUC từng fold của V3 đều cao hơn giá trị V1 tương ứng trong summary, nhưng
+mức tăng khác nhau. Hình~\ref{fig:folds} mô tả prediction lịch sử đã fit. Summary lưu
+bootstrap 1\,000 mẫu, p=0,008 và CI delta xấp xỉ [0,00004414; 0,00031557]. Secondary meta
+seed 7 có OOF 0,9510789931 trên cùng bank. Các con số này không bao gồm mọi bất định do
+chọn feature, model, thử nhiều recipe và retrain~\cite{v3manifest}.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=5.2cm,symbolic x coords={V1,V3,V5.1},xtick=data,
+ ymin=.9505,ymax=.9514,ytick={.9506,.9508,.9510,.9512,.9514},scaled y ticks=false,
+ yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=4},
+ ymajorgrids,enlarge x limits=.25,ylabel={Public ROC-AUC},
+ nodes near coords={\pgfmathprintnumber[fixed,precision=5]{\pgfplotspointmeta}},
+ every node near coord/.append style={font=\scriptsize,above=3pt},point meta=y]
+ \addplot[ReportTeal,only marks,mark=*,mark size=2.5pt]
+  table[x=version,y=public,col sep=comma]{data/results.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Public đã ghi theo từng phiên bản. Trục AUC được phóng to. Các điểm không cung
+cấp nhãn từng hàng để tự thực hiện paired test~\cite{v1readme,v3readme,v6public}.}
+\label{fig:public}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=5.2cm,xmin=-.2,xmax=4.2,ymin=.944,ymax=.9585,
+ xtick={0,1,2,3,4},xlabel={Fold},ylabel={ROC-AUC},ytick={.946,.950,.954,.958},
+ scaled y ticks=false,yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},
+ ymajorgrids,legend pos=north east]
+ \addplot[ReportGray,mark=*,line width=.8pt] table[x=fold,y=v1,col sep=comma]{data/folds.csv};
+ \addlegendentry{V1}
+ \addplot[ReportTeal,mark=*,line width=.9pt] table[x=fold,y=v3,col sep=comma]{data/folds.csv};
+ \addlegendentry{V3}
+\end{axis}
+\end{tikzpicture}
+\caption{Các fold V1/V3 được giữ theo cùng vị trí trong summary. Pooled AUC không bằng
+mean fold AUC nói chung. Trục phóng to, không có error bar whole-pipeline~\cite{v3manifest}.}
+\label{fig:folds}
+\end{figure}
+
+\subsection{Thay đổi prediction test của V5.1}
+
+\repo Test Spearman V3/V5.1 được ghi là 0,9993963263; MAE probability khoảng 0,0005759041
+và max absolute difference 0,1207970738. Tương quan cao xác nhận hai nguồn dự đoán gần nhau
+về thứ hạng, nhưng không có nhãn test để xác định thay đổi của từng dòng là đúng hay sai.
+Companion \texttt{submission\_v3\_fold\_average.csv} trong ZIP V5.1 khác byte V3 gốc nhưng
+max difference chỉ khoảng $1{,}44\times10^{-15}$, không có bằng chứng một V3 cải tiến mới
+~\cite{lineage,testaudit}.
+
+\repo Ảnh submission có số 0,94843 bên cạnh 0,95123 nhưng không có header. Public V5.1
+0,95123 có nguồn text độc lập ở notebook V6; báo cáo không gán 0,94843 là private nếu chưa
+có header hoặc export lịch sử nộp~\cite{v6public,testaudit}. Vì vậy chưa có paired private
+V3/V5.1 đã xác minh để quy kết full refit gây gain hoặc shake-up private.
+
+\subsection{Các thay đổi chưa được giữ}
+
+\repo Các screen V4 so cùng mốc ensemble V3 cho kết quả trong Bảng~\ref{tab:screens}.
+Chúng minh họa việc thay một nhóm feature hoặc offset có thể làm ensemble kém hơn dù ý
+tưởng có vẻ hợp lý. Không suy từ một cấu hình âm rằng mọi biến thể của ý tưởng đều vô ích
+~\cite{screens}.
+
+\begin{table}[!t]
+\caption{Screen V4, baseline ensemble V3 là 0,95107708~\cite{screens}.}
+\label{tab:screens}
+\centering
+\begin{tabular}{@{}lL{3.8cm}r@{}}
+\toprule Bản & Thay đổi & AUC\\\midrule
+V4.1 & Bỏ lead2 B2 & 0,95106075\\
+V4.2 & Amount TE phân cấp & 0,95107043\\
+V4.3 & Merchant $\times$ channel ở A4 & 0,95107039\\
+V4.4 & Offset A3 thành A4 & 0,95105158\\\bottomrule
+\end{tabular}
+\end{table}
+
+\repo V5.2 scan interaction không có fold qua tiêu chí chọn cặp, giữ điểm baseline
+0,95107708. V6 thêm EBM+Digit có pooled 0,95110325 nhưng chỉ thắng 3/5 fold, nên không qua
+stability gate của run. Báo cáo V5.3--V5.6 có các kết quả khác, song thiếu ZIP output gốc
+để kiểm ngang mức tin cậy với screen đã mở; không dùng chúng làm nền cho kết luận thắng
+mới~\cite{screens,v6screen,auditpack}.
+
+\section{Giới hạn và yêu cầu tái lập}
+
+\subsection{Đánh giá toàn pipeline}
+
+\repo V3 meta-cross-fit dùng một bank OOF cố định; code còn chọn rule theo OOF và thực
+hiện diagnostics trên prediction đã fit. Nhãn meta-held có thể đã tham gia train những
+base tạo prediction cho các hàng meta-train. Vì vậy ``OOF base'' không tự nâng thành nested
+validation độc lập cho toàn pipeline~\cite{v3src,lineage}.
+
+\repo V5.1 giữ OOF V3 và thay test trong cặp prediction. Meta và calibration học trên
+score của các fit theo fold rồi áp cho score full models. Đây là thay đổi nguồn phân phối
+score cần kiểm bằng validation thích hợp, không có phép biến output test thành OOF hợp
+lệ~\cite{v51src}.
+
+\subsection{Artifact contract và đường raw scratch}
+
+\repo Bank lịch sử được kiểm hash theo manifest, gồm các prediction NPY và margin NPZ.
+Tuy nhiên V3 register model trong RAM và cell cuối xuất CSV, chưa tự export đầy đủ bank
+mới/manifest để V5.1 nạp. Đường restore có input lịch sử khác với raw-scratch liền mạch.
+Một bridge export cần lưu ID, fold, schema, params, package và checksum~\cite{v3src,v51src,lineage}.
+
+\background Hash giống nhau xác nhận cùng byte; khác hash có thể do cách ghi CSV nên cần
+so thêm ID và giá trị. Checkpoint prediction cho phép đọc lại score lịch sử, khác fitted
+model/encoder có thể predict một giao dịch mới tùy ý. Có source và seed cũng chưa đủ để
+cam kết mọi môi trường trả cùng byte prediction.
+
+\subsection{Hướng kiểm chứng tiếp}
+
+\inference Ưu tiên khóa một full-refit recipe rồi giữ outer-held ngoài toàn bộ TE, base,
+chọn rounds, inner OOF, meta và calibration. So paired trên đúng ID/fold/seed, lưu OOF và
+metric từng fold. Một lần thay policy rounds, một ablation nhóm thành viên, hoặc kiểm
+calibration đều nên là các câu hỏi tách biệt với đối chứng được đăng ký trước. Các đề xuất
+này chưa được thực hiện trong lượt làm báo cáo và chưa hứa một gain~\cite{auditpack}.
+
+\section{Kết luận}
+
+Luồng canonical thể hiện sự thay đổi có căn cứ từ V1 phối rank, qua V3 mở rộng feature,
+offset và tầng meta, đến V5.1 fit lại cùng bộ thành viên trên toàn train. Kết quả lịch sử
+ủng hộ việc OOF V3 cao hơn V1 và public tăng tới V5.1 trong phạm vi nguồn đã ghi. Bằng
+chứng hiện tại chưa xác nhận gain của toàn policy full refit bằng OOF riêng, chưa chứng
+minh tính độc lập tuyệt đối của toàn quá trình nghiên cứu và chưa hoàn thiện raw-scratch
+export contract. Việc giữ rõ các giới hạn này giúp mô tả đúng mô hình cũng như xác định
+thí nghiệm tiếp theo cần đo điều gì~\cite{v3manifest,v51src,lineage,auditpack}.

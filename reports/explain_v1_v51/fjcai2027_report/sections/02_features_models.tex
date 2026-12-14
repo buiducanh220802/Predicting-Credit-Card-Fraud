@@ -1,0 +1,123 @@
+\section{Biểu diễn dữ liệu và các kỹ thuật học}
+
+\subsection{Raw, key và feature}
+
+\background Raw là các cột gốc; key là quy tắc gom các giá trị thành nhóm; feature là cột
+cuối cùng mô hình nhận. Với số tiền minh họa $123{,}45$, exact key giữ toàn giá trị, int key
+lấy phần nguyên 123, dec key lấy biểu diễn phần thập phân. Một key có thể được biến thành
+thống kê rủi ro hoặc tần suất trước khi đưa vào learner.
+
+\repo V1 tạo 24 exact key và 12 int/dec key, tổng 36. V3 mở rộng bank lên 93 key khi đủ
+điều kiện lead, gồm chữ số cuối, đầu số và các tổ hợp. Lead2 trong code giữ cả hai chữ số
+đầu và độ dài phần nguyên; do đó số có phần nguyên 123 và 1234 không chung cùng mã chỉ vì
+cùng đầu 12. Bank 93 key phục vụ nhiều nhánh, trong khi bộ cây thực sự chọn 69 feature
+columns~\cite{v1src,v3src}.
+
+\repo Các numeric raw của cây chủ yếu được lưu bằng float32 để giảm bộ nhớ. V3 ép sang
+float64 và làm tròn khi dựng khóa decimal; GLM V1 còn lấy key qua chuỗi từ CSV. Việc ép
+float32 sang float64 không khôi phục phần chính xác đã mất, nên phải đọc đúng quy tắc làm
+tròn và tách chữ số thay vì xem kiểu số là một cải tiến AUC đã được cô lập~\cite{v1src,v3src}.
+
+\subsection{Target encoding và làm trơn}
+
+\background Target encoding (TE) thay một nhóm bằng thống kê nhãn học từ nhóm ấy. Với
+$n_k$ dòng, $s_k$ nhãn dương, prior $p_0$ và độ mạnh làm trơn $\alpha$, m-estimate là
+\begin{equation}
+ \widehat p_k=\frac{s_k+\alpha p_0}{n_k+\alpha}.
+ \label{eq:te}
+\end{equation}
+Nhóm ít quan sát được kéo nhiều về prior. Với ví dụ tự tạo $n_k=10$, $s_k=2$, $p_0=0{,}02$
+và $\alpha=20$, tỷ lệ làm trơn là $0{,}08$, thấp hơn tỷ lệ thô $0{,}2$. Sau đó code có thể
+chuyển tỷ lệ sang log-odds $\logit(p)=\log[p/(1-p)]$.
+
+\repo V1 cây dùng $\alpha=20$ cho exact và 100 cho int/dec. V1 GLM có
+\texttt{TargetEncoder(smooth=50, cv=5)}. V3 cây giữ các mức exact/int/dec, thêm lead2
+$\alpha=50$. Encoder V3 loại nhãn của nhóm inner đang được mã hóa khỏi count, positive
+và prior; validation dùng bảng từ phần fit được phép~\cite{v1src,v3src,v51src}.
+
+\background Cross-fitting là luân phiên fit trên một phần để tạo đầu ra cho phần giữ
+ngoài. Nó kiểm soát tự dùng nhãn khi tạo TE, nhưng một helper đúng phạm vi chưa tự bảo đảm
+mọi tầng học và lựa chọn phía sau độc lập.
+
+\subsection{Frequency, bin và ngữ cảnh ngành hàng}
+
+\background Frequency encoding đếm mức phổ biến từ X, khác TE dùng thêm y. Nếu một giá
+trị xuất hiện $c_k$ lần trong $n$ dòng fit, frequency là $c_k/n$. Bin frequency gom giá trị
+vào khoảng rồi đếm mức phổ biến của khoảng đó.
+
+\repo V1 GLM tính count từ outer train; giá trị chưa thấy được điền count bằng 1 rồi chia
+cho số dòng fit, không phải gán frequency cuối bằng 1. V3 có frequency và log-count theo
+fit rows, thêm bin frequency cho amount, balance và distance với biên theo quantile
+~\cite{v1src,v3src}.
+
+\repo Nhóm merchant-relative được tính theo \texttt{merchant\_category}, không phải một
+merchant-ID riêng. Hai feature cây là merchant risk trừ mean trong ngành hàng và amount
+chia cho median amount của ngành cộng 1. GLM còn lấy log cho tỉ số amount. Bộ cây V3 vì vậy
+mở rộng từ $24+36=60$ cột của V1 thành $60+2+3+4=69$: hai relative, ba bin-frequency,
+bốn lead2 TE~\cite{v3src,v51src}. \inference Ngữ cảnh có thể giúp mô hình phân biệt một
+giá trị lớn so với mức thông thường của nhóm; gain tổng không cô lập tác dụng nhân quả
+của từng feature.
+
+\subsection{GLM, spline và regularization}
+
+\background GLM trong luồng này chủ yếu là hồi quy logistic. Với vector biểu diễn
+$\phi(x)$, mô hình tính
+\begin{equation}
+ z=b+\boldsymbol\beta^\top\phi(x),\qquad p=\sigmoid(z).
+\end{equation}
+Quan hệ tuyến tính theo hệ số vẫn cho phép phi tuyến theo biến gốc khi $\phi$ chứa log,
+one-hot, TE và spline. One-hot tạo cờ cho từng category. Spline ghép các hàm cơ sở theo
+knots để biểu diễn quan hệ cong. Regularization phạt độ lớn hệ số để hạn chế độ nhạy.
+
+\repo V1 GLM dùng C=1, max\_iter=500; spline merchant risk có bảy knots, degree ba. V3
+A3 dùng C=1 và A4 dùng C=0,5, cùng solver lbfgs, max\_iter=600 và tol=$10^{-4}$. V3 có
+uniform spline cho risk/velocity cùng quantile spline cho nhóm biến khác; A4 thêm key và
+tương tác. Metadata run đầy đủ ghi 209/248 cột A3/A4; số chiều phụ thuộc category quan sát
+nên không gán dimension của smoke subset cho mọi FULL run~\cite{v1src,v3src,dataprofile}.
+
+\repo Spline V1 được fit trên X ghép train+test trước outer CV. Bước này không dùng nhãn,
+nhưng có tính transductive, khác với preprocessing chỉ fit trên outer train. V3 fit knots
+trong GLM fit rows. Thay đổi scope có thể thấy trong code, chưa có ablation đủ để quy riêng
+delta AUC cho thay đổi spline~\cite{v1src,v3src}.
+
+\subsection{Boosting cây, offset và nhiều seed}
+
+\background Gradient boosted decision trees (GBDT) học tuần tự các cây sửa loss hiện tại,
+có dạng $F_t(x)=F_{t-1}(x)+\eta h_t(x)$. Learning rate $\eta$, số vòng và giới hạn lá/độ
+sâu cùng quyết định độ linh hoạt. LightGBM, XGBoost và CatBoost là ba họ implementation
+được dùng trong luồng; chênh lệch metric không được quy riêng cho tên thư viện khi feature,
+seed và cấu hình cũng khác.
+
+\background Với offset GLM, điểm cuối có dạng $z(x)=m_{\rm GLM}(x)+F_{\rm tree}(x)$.
+Cây học phần cần điều chỉnh quanh margin nền, vẫn tối ưu loss phân lớp thay vì mặc định
+hồi quy trực tiếp lên $y-p$. Margin train nên được tạo ngoài fit GLM của chính dòng đó.
+
+\repo V3 tạo train margin bằng inner CV bên trong outer train. Các nhánh B6/C2/D2 dùng
+nền GLM; B5 là trung bình một phần seed của B6. Multi-seed phối nhiều lần fit từ cùng dữ
+liệu, không tăng số hàng hay bảo đảm sai số độc lập. Seed chính V3/V5.1 là
+7, 42, 101, 777, 2026; B5/D1 dùng 7, 42, 2026~\cite{v3src,v51src}.
+
+\subsection{Meta, simplex và calibration}
+
+\background Base model học từ feature giao dịch. Meta-model học từ dự đoán của các base,
+với nhãn vẫn là fraud. Blending là phối score; stacking học cách phối từ dữ liệu. Với logit
+thành viên $z_j$, meta fold $f$ dùng thống kê train của fold để tính
+\begin{equation}
+ s_f=\sum_jw_{fj}\frac{z_j-\mu_{fj}}{\mathrm{sd}_{fj}},\quad
+ w_{fj}\geq0,\quad\sum_jw_{fj}=1.
+ \label{eq:meta}
+\end{equation}
+
+\repo V3 fit trọng số simplex bằng binary cross-entropy có L2 nhỏ, SLSQP tối đa 200 vòng;
+objective không trực tiếp là AUC. Code còn fit scale/intercept trong optimizer, trong khi
+scoring dùng weight trước calibration sau. Miền weight lồi không đủ chứng minh toàn
+parameterization đồng thời scale nhân weight là lồi nghiêm ngặt~\cite{v3src,v51src}.
+
+\repo Platt calibration fit một logistic một chiều lên score tổng hợp:
+\begin{equation}
+ p=\sigmoid(as+b),\qquad a>0.
+ \label{eq:platt}
+\end{equation}
+V3/V5.1 kiểm hệ số dương; V3 còn assert AUC không đổi. Ánh xạ tăng bảo toàn thứ hạng của
+cùng score, nên không tự làm AUC tăng. Logloss/Brier tính trên chính score/y dùng fit
+calibration chưa là đánh giá ngoài fit cho tầng calibration~\cite{v3src,v51src}.

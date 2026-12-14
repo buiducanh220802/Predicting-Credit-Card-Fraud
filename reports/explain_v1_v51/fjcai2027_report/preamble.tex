@@ -1,0 +1,77 @@
+% Adapted from FJCAI2027_Template_LaTeX.tex. Original class and geometry retained.
+% Compatibility changes only: Unicode fonts, automatic graphic driver, no duplicate packages.
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{FJCAIreport}{Please select XeLaTeX}{This report uses Unicode Vietnamese fonts.}
+\fi
+\usepackage{fontspec}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Latin Modern Roman}}
+}
+\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{\setsansfont{Arial}}
+\usepackage{amsmath,amsxtra,amssymb,amsthm,latexsym,amscd,amsfonts}
+\usepackage[top=2.7cm,bottom=5.4cm,left=2.72cm,right=2.85cm]{geometry}
+\headsep=0.7cm
+\headheight=1.0cm
+\footskip=1.0cm
+\voffset=-0.74cm
+\usepackage{balance,fancyhdr,cite,algorithmic,graphicx,textcomp,booktabs,tabularx,xcolor,array}
+\usepackage{pgfplots,tikz,multirow,caption}
+\usetikzlibrary{positioning,arrows.meta,shapes,calc,fit}
+\pgfplotsset{compat=1.17}
+\captionsetup{font=footnotesize,justification=centering,singlelinecheck=false}
+\usepackage{xurl,hyperref}
+\hypersetup{hidelinks,pdftitle={Phân tích luồng phát triển mô hình từ V1 đến V5.1},pdfauthor={}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markright{\MakeUppercase{#1}}{}}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\ConferenceHeader}{Hội thảo khoa học Quốc gia về Trí tuệ nhân tạo 2027 (FJCAI) - Đà Nẵng, 8-9/4/2027}
+\fancyhead[RE,LO]{\centering\small\textit{\ConferenceHeader}}
+\makeatletter
+\def\ps@IEEEtitlepagestyle{%
+  \def\@oddhead{\hfil\parbox{\textwidth}{\centering\small\textit{\ConferenceHeader}}\hfil}%
+  \def\@evenhead{\hfil\parbox{\textwidth}{\centering\small\textit{\ConferenceHeader}}\hfil}%
+  \def\@oddfoot{\scriptsize\thepage\hfil}%
+  \def\@evenfoot{\scriptsize\hfil\thepage}%
+}
+\def\@maketitle{%
+  \newpage\null
+  \begin{center}
+    {\fontsize{16}{18}\selectfont\bfseries\@title\par}
+    \vskip4em
+    {\fontsize{9}{3.5}\selectfont\begin{tabular}[t]{c}\@author\end{tabular}\par}
+  \end{center}\par
+}
+\renewenvironment{abstract}{%
+  \normalfont\@IEEEabskeysecsize\setlength{\parindent}{0pt}\noindent
+  \if@twocolumn\bfseries\textit{\abstractname}: \else
+    \begin{center}\textbf{\abstractname}\end{center}\fi
+}{\par}
+\renewenvironment{IEEEkeywords}{%
+  \normalfont\@IEEEabskeysecsize\vspace{.3em}\setlength{\parindent}{0pt}\noindent
+  {\bfseries\itshape\IEEEkeywordsname: }\ignorespaces
+}{\par}
+\def\IEEEbibitemsep{1.5pt plus .5pt}
+\renewcommand{\abstractname}{Tóm tắt}
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+\makeatother
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\definecolor{ReportTeal}{HTML}{087F8C}
+\definecolor{ReportGray}{HTML}{657487}
+\definecolor{ReportLight}{HTML}{DFE8EE}
+\newcommand{\repo}{\textit{[Sự thật từ repo]}\ }
+\newcommand{\background}{\textit{[Kiến thức nền]}\ }
+\newcommand{\inference}{\textit{[Suy luận]}\ }
+\newcommand{\sigmoid}{\operatorname{sigmoid}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\sourcecaption}[1]{\par\smallskip{\footnotesize\textit{Nguồn: #1}}}
+\pgfplotsset{every axis/.append style={font=\footnotesize,
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  title style={font=\footnotesize},legend style={font=\scriptsize,draw=none,fill=none},
+  grid style={draw=ReportLight},/pgf/number format/use comma}}

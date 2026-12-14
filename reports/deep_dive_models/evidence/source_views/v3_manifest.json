@@ -1,0 +1,114 @@
+{
+  "version": "V3",
+  "ensemble_method": "simplex_stdlogit",
+  "final_oof_auc": 0.9510770826396684,
+  "members": [
+    "A3_GLM_Bag5",
+    "A4_GLM_Lead2Slim_Bag5",
+    "B2_LGB_Leaves3_5Seed",
+    "B3_LGB_Depth2_5Seed",
+    "B5_LGB_GLMBoost_3Seed",
+    "B6_LGB_GLMBoost_5Seed",
+    "C0_XGB_Leaves3_5Seed",
+    "C2_XGB_GLMBoost_5Seed",
+    "D1_CatBoost_Sym_3Seed",
+    "D2_CatBoost_GLMBoost_5Seed"
+  ],
+  "mean_weights": {
+    "A3_GLM_Bag5": 0.03945414416365505,
+    "A4_GLM_Lead2Slim_Bag5": 0.08783051901450786,
+    "B2_LGB_Leaves3_5Seed": 0.1275796608544368,
+    "B3_LGB_Depth2_5Seed": 0.17078171953737883,
+    "B5_LGB_GLMBoost_3Seed": 0.0907299242946907,
+    "B6_LGB_GLMBoost_5Seed": 0.1021940868403363,
+    "C0_XGB_Leaves3_5Seed": 0.051790315198119684,
+    "C2_XGB_GLMBoost_5Seed": 0.11395682917342494,
+    "D1_CatBoost_Sym_3Seed": 0.13272848798090697,
+    "D2_CatBoost_GLMBoost_5Seed": 0.08295431294254287
+  },
+  "files": {
+    "A3_GLM_Bag5_oof.npy": {
+      "sha256": "b0b05ccb2a066e7b76da186b5af9d1353343edd5f646c57495888fa503751236",
+      "auc": 0.9505778313295343
+    },
+    "A3_GLM_Bag5_test.npy": {
+      "sha256": "ee0f3cfb43ee4ef19947a70b8e9a62126c7133e4142eeeb5a04aa9ca601f0b1f",
+      "auc": 0.9505778313295343
+    },
+    "A4_GLM_Lead2Slim_Bag5_oof.npy": {
+      "sha256": "2617a63adf224c7090387a90b1f3b5c3d45479b7c54e774fc732b563a83631bb",
+      "auc": 0.950628893144573
+    },
+    "A4_GLM_Lead2Slim_Bag5_test.npy": {
+      "sha256": "f0c9320268d2ba10409adafb2569a432661d9864d5ff0d826dd06de8696b45d6",
+      "auc": 0.950628893144573
+    },
+    "B2_LGB_Leaves3_5Seed_oof.npy": {
+      "sha256": "f57a36e474fd8bd7c220096f9f91a01755bb384a481831fb886ac62f1cf814ba",
+      "auc": 0.9506692744292331
+    },
+    "B2_LGB_Leaves3_5Seed_test.npy": {
+      "sha256": "4e2bc315b72c033deeb5e730d5e1a8ae71126dab97d386edd355ae0beedbdd5c",
+      "auc": 0.9506692744292331
+    },
+    "B3_LGB_Depth2_5Seed_oof.npy": {
+      "sha256": "09e5cb40744013f061698d4d3aa025f7f6b7c5615938e7d887dcecf798720be0",
+      "auc": 0.9506205248004236
+    },
+    "B3_LGB_Depth2_5Seed_test.npy": {
+      "sha256": "a882c3dee31e67c02540789ad6f7472fb7bbb630f78d40228dc6308dcaca6401",
+      "auc": 0.9506205248004236
+    },
+    "B5_LGB_GLMBoost_3Seed_oof.npy": {
+      "sha256": "55b4a4ba5b370bf940106e08eebc97550c46773f9821779938ce106c3ccd8ce4",
+      "auc": 0.9507831837828861
+    },
+    "B5_LGB_GLMBoost_3Seed_test.npy": {
+      "sha256": "59b92ba1ef4caaddcc849b18589e3c9dbb5902a5e98038ebc381d6afe9799f62",
+      "auc": 0.9507831837828861
+    },
+    "B6_LGB_GLMBoost_5Seed_oof.npy": {
+      "sha256": "9180c3ce9b0e3fbe7883b172693685e9e099da5070dd076f84646b86900b2eee",
+      "auc": 0.950812361181608
+    },
+    "B6_LGB_GLMBoost_5Seed_test.npy": {
+      "sha256": "631920a9a0f22258b660ce8548d955c865f2686271813845e85083eb477ae64e",
+      "auc": 0.950812361181608
+    },
+    "C0_XGB_Leaves3_5Seed_oof.npy": {
+      "sha256": "5bc3d457f696a38e62465123cc86c09f22e84f77301985f8c4bddd1f5efa9647",
+      "auc": 0.95052438784584
+    },
+    "C0_XGB_Leaves3_5Seed_test.npy": {
+      "sha256": "eeb7ca2e864b8eb1e93e92cf74768ec28903f9285e1902f89dcab7f3de892420",
+      "auc": 0.95052438784584
+    },
+    "C2_XGB_GLMBoost_5Seed_oof.npy": {
+      "sha256": "edde7e4dc5b0d40c2b514df19a85d46f714e3807efe77f63ead028ff1e83f6c7",
+      "auc": 0.9508547311055262
+    },
+    "C2_XGB_GLMBoost_5Seed_test.npy": {
+      "sha256": "5412b888700a225b1c1c4e6c0b5719197310aa9c5a3fbb41a9b2d98ca7403d1e",
+      "auc": 0.9508547311055262
+    },
+    "D1_CatBoost_Sym_3Seed_oof.npy": {
+      "sha256": "bc9c3e5029902e0cc063158b980c093620251e96a0e24a7b4aa1dd11d1a4cd46",
+      "auc": 0.9498938234500278
+    },
+    "D1_CatBoost_Sym_3Seed_test.npy": {
+      "sha256": "de2cbdaf6cc7b0beb1e185d35914642c48a43aed0b92145b276e5b13ba2bbcf4",
+      "auc": 0.9498938234500278
+    },
+    "D2_CatBoost_GLMBoost_5Seed_oof.npy": {
+      "sha256": "45f17bdb9c757be73cbaa1f160d3578cca60fa47a979e8bdf4b7d151f47fd061",
+      "auc": 0.9507547381870037
+    },
+    "D2_CatBoost_GLMBoost_5Seed_test.npy": {
+      "sha256": "744899b2671c089f0491b286be5323f19c9a4a8a4a5506e79c4760c9d1fdecf6",
+      "auc": 0.9507547381870037
+    },
+    "clean_glm_margins_5fold.npz": {
+      "sha256": "182518fadf9b430f56f65bae3e30e77ef523654be04dad600b6f0d7898a4e0ae"
+    }
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "purpose": "Saved-artifact model analysis only; zero model fits, no new OOF or candidate selection",
+  "notebook_sha256": "4260a0c925182ca39af7b347fca9c3a99755fbce927ed7b29ae3aa22920e87b0",
+  "pinned_prediction_sha256": {
+    "gm_test.csv": "de75abde42048336046c2400f320ff4deaab00f4194985479f919da2375e9a22",
+    "v51_refit_test.csv": "10bb0a14b8a9bb8788e11966e566cc2f5b0fd526d92f633d20b9bfb563ba8816"
+  },
+  "rows": 299984,
+  "refit": {
+    "train_rows": 699960,
+    "seeds": [
+      7,
+      42,
+      101,
+      777,
+      2026
+    ],
+    "rounds": {
+      "C0": 2543,
+      "B6": 376,
+      "C2": 844,
+      "D1": 3611,
+      "D2": 1178
+    },
+    "smoke": false,
+    "test_spearman": 0.9993963263006167
+  },
+  "pilot_rounds": [
+    {
+      "fold": 0,
+      "C0": 2750,
+      "B6": 356,
+      "C2": 767,
+      "D1": 3977,
+      "D2": 1553
+    },
+    {
+      "fold": 1,
+      "C0": 2173,
+      "B6": 270,
+      "C2": 74,
+      "D1": 3283,
+      "D2": 63
+    },
+    {
+      "fold": 2,
+      "C0": 2312,
+      "B6": 342,
+      "C2": 191,
+      "D1": 3999,
+      "D2": 31
+    },
+    {
+      "fold": 3,
+      "C0": 2159,
+      "B6": 958,
+      "C2": 1284,
+      "D1": 3188,
+      "D2": 1154
+    },
+    {
+      "fold": 4,
+      "C0": 2515,
+      "B6": 242,
+      "C2": 900,
+      "D1": 3036,
+      "D2": 1071
+    }
+  ],
+  "test_only_diagnostics_not_auc": {
+    "V3_V51_spearman": 0.9993963263006167,
+    "GM_V51_spearman": 0.9928282187123573,
+    "V3_V51_mean_absolute_probability_difference": 0.0005759041155528734,
+    "V3_V51_max_absolute_probability_difference": 0.12079707382351723,
+    "V51_mean_probability": 0.016662629526408068
+  },
+  "members_saved_test_logit_summary": {
+    "A3": {
+      "mean": -6.595130044867807,
+      "std": 2.37183267315468,
+      "spearman_with_A3": 1.0
+    },
+    "A4": {
+      "mean": -6.590544199671184,
+      "std": 2.366623965635064,
+      "spearman_with_A3": 0.998962326615521
+    },
+    "B2": {
+      "mean": -6.322544693074684,
+      "std": 2.108993961000831,
+      "spearman_with_A3": 0.9880398587412805
+    },
+    "B3": {
+      "mean": -6.322180897923465,
+      "std": 2.095425948190228,
+      "spearman_with_A3": 0.9877398808840221
+    },
+    "B5": {
+      "mean": -6.604825322797969,
+      "std": 2.3648141642507956,
+      "spearman_with_A3": 0.9988097542527578
+    },
+    "B6": {
+      "mean": -6.607866697400894,
+      "std": 2.3674047940464837,
+      "spearman_with_A3": 0.9988805740563746
+    },
+    "C0": {
+      "mean": -6.290649452334163,
+      "std": 2.085071970344191,
+      "spearman_with_A3": 0.9866611384638264
+    },
+    "C2": {
+      "mean": -6.611001425133278,
+      "std": 2.379526670721011,
+      "spearman_with_A3": 0.9974117358900579
+    },
+    "D1": {
+      "mean": -6.340783459017078,
+      "std": 2.1101614193466838,
+      "spearman_with_A3": 0.9806352988180738
+    },
+    "D2": {
+      "mean": -6.614579215216935,
+      "std": 2.3778306697711087,
+      "spearman_with_A3": 0.9992300246859421
+    }
+  },
+  "first_test_row_saved_full_predictions": {
+    "id": 699960,
+    "member_scores_after_seed_average_and_scale_conversion": {
+      "A3": -8.71644401550293,
+      "A4": -8.820456856768413,
+      "B2": -8.37915687111903,
+      "B3": -8.347368916698251,
+      "B5": -8.653049754209835,
+      "B6": -8.658931008156864,
+      "C0": -8.309951019287109,
+      "C2": -8.683347702026367,
+      "D1": -8.645341785708311,
+      "D2": -8.706448885545308
+    },
+    "V3_probability": 0.0001756642123653,
+    "V51_probability": 0.0001787495581685,
+    "GM_probability": 0.0001585391825353,
+    "V51_logit_probability": -8.629346082642053,
+    "not_derived_from_smoke_features": true,
+    "meta_mu_sd_weights_and_calibration_parameters_not_available_for_exact_manual_replay": true
+  },
+  "seed_files": {
+    "7": {
+      "name": "s6e11_v5/full/cache/6d11df6044d0fffa036b4f0b/refit100_seed_b0058ca0f6a4119a9f022913.npz",
+      "members": [
+        "A4",
+        "B2",
+        "B3",
+        "B6",
+        "C0",
+        "C2",
+        "D1",
+        "D2"
+      ]
+    },
+    "42": {
+      "name": "s6e11_v5/full/cache/6d11df6044d0fffa036b4f0b/refit100_seed_6aa04a898b15b2227d9bc2c1.npz",
+      "members": [
+        "A4",
+        "B2",
+        "B3",
+        "B6",
+        "C0",
+        "C2",
+        "D1",
+        "D2"
+      ]
+    },
+    "101": {
+      "name": "s6e11_v5/full/cache/6d11df6044d0fffa036b4f0b/refit100_seed_6ed509432996695875c0f62d.npz",
+      "members": [
+        "A4",
+        "B2",
+        "B3",
+        "B6",
+        "C0",
+        "C2",
+        "D2"
+      ]
+    },
+    "777": {
+      "name": "s6e11_v5/full/cache/6d11df6044d0fffa036b4f0b/refit100_seed_884472ae64d5f11b23064774.npz",
+      "members": [
+        "A4",
+        "B2",
+        "B3",
+        "B6",
+        "C0",
+        "C2",
+        "D2"
+      ]
+    },
+    "2026": {
+      "name": "s6e11_v5/full/cache/6d11df6044d0fffa036b4f0b/refit100_seed_248fe68ce9b859fca708fa42.npz",
+      "members": [
+        "A4",
+        "B2",
+        "B3",
+        "B6",
+        "C0",
+        "C2",
+        "D1",
+        "D2"
+      ]
+    }
+  },
+  "V3_weights_from_V6_run_reference_not_direct_V51_meta_artifact": {
+    "A3": {
+      "mean": 0.03945414416365629,
+      "min": 2.0603121681163928e-18,
+      "max": 0.09036928853518417
+    },
+    "A4": {
+      "mean": 0.08783051901450686,
+      "min": 0.06787577566044242,
+      "max": 0.10170607733182073
+    },
+    "B2": {
+      "mean": 0.12757966085443623,
+      "min": 0.09451401264293387,
+      "max": 0.14859496931146413
+    },
+    "B3": {
+      "mean": 0.17078171953737872,
+      "min": 0.11367679769322794,
+      "max": 0.21071900711669167
+    },
+    "B5": {
+      "mean": 0.090729924294692,
+      "min": 0.08119799866651722,
+      "max": 0.10530376947487485
+    },
+    "B6": {
+      "mean": 0.10219408684033615,
+      "min": 0.08006070876322095,
+      "max": 0.12887425982342335
+    },
+    "C0": {
+      "mean": 0.051790315198120086,
+      "min": 0.015311242475772487,
+      "max": 0.0797381230461348
+    },
+    "C2": {
+      "mean": 0.1139568291734214,
+      "min": 0.08217792703863559,
+      "max": 0.1435035089261958
+    },
+    "D1": {
+      "mean": 0.13272848798090855,
+      "min": 0.09025747741580063,
+      "max": 0.18580843681745915
+    },
+    "D2": {
+      "mean": 0.08295431294254377,
+      "min": 0.07812139524150237,
+      "max": 0.08736683099199521
+    }
+  },
+  "limitations": [
+    "V5.1 ZIP lacks per-row full-refit OOF; do not claim V3 OOF as V5.1 OOF",
+    "Original research_v3.zip and raw ten-member frozen OOF bank were not found in this workspace",
+    "No labeled evaluation or per-member ablation was run",
+    "0.95123 is recorded public score; screenshot 0.94843 lacks column header",
+    "Test rank correlation and prediction differences do not establish an AUC improvement"
+  ],
+  "smoke": {
+    "rows": 512,
+    "B_formula_max_error": 1.1102230246251565e-16,
+    "V51_training_executed": false
+  },
+  "checks_passed": 114,
+  "checks": [
+    "reference and archived notebook byte identity",
+    "entry point is full refit",
+    "full refit bypasses experimental branches",
+    "official sample size",
+    "pinned SHA gm_test.csv",
+    "pinned SHA v51_refit_test.csv",
+    "saved FULL run dimensions",
+    "saved five seeds",
+    "rounds match saved run",
+    "full rounds equal 1.10 times pilot median",
+    "archive exact pinned V5.1 CSV",
+    "V5.1 full refit schema",
+    "V5.1 full refit rows/unique",
+    "V5.1 full refit complete ID order",
+    "V5.1 full refit probability range",
+    "V3 fold average schema",
+    "V3 fold average rows/unique",
+    "V3 fold average complete ID order",
+    "V3 fold average probability range",
+    "Grandmaster A schema",
+    "Grandmaster A rows/unique",
+    "Grandmaster A complete ID order",
+    "Grandmaster A probability range",
+    "saved refit rank correlation reproduced",
+    "one full train/test GLM margin checkpoint",
+    "one checkpoint for seed 7",
+    "seed checkpoint member set 7",
+    "finite complete saved member A4/7",
+    "finite complete saved member B2/7",
+    "probability scale B2",
+    "finite complete saved member B3/7",
+    "probability scale B3",
+    "finite complete saved member B6/7",
+    "finite complete saved member C0/7",
+    "finite complete saved member C2/7",
+    "finite complete saved member D1/7",
+    "finite complete saved member D2/7",
+    "one checkpoint for seed 42",
+    "seed checkpoint member set 42",
+    "finite complete saved member A4/42",
+    "finite complete saved member B2/42",
+    "probability scale B2",
+    "finite complete saved member B3/42",
+    "probability scale B3",
+    "finite complete saved member B6/42",
+    "finite complete saved member C0/42",
+    "finite complete saved member C2/42",
+    "finite complete saved member D1/42",
+    "finite complete saved member D2/42",
+    "one checkpoint for seed 101",
+    "seed checkpoint member set 101",
+    "finite complete saved member A4/101",
+    "finite complete saved member B2/101",
+    "probability scale B2",
+    "finite complete saved member B3/101",
+    "probability scale B3",
+    "finite complete saved member B6/101",
+    "finite complete saved member C0/101",
+    "finite complete saved member C2/101",
+    "finite complete saved member D2/101",
+    "one checkpoint for seed 777",
+    "seed checkpoint member set 777",
+    "finite complete saved member A4/777",
+    "finite complete saved member B2/777",
+    "probability scale B2",
+    "finite complete saved member B3/777",
+    "probability scale B3",
+    "finite complete saved member B6/777",
+    "finite complete saved member C0/777",
+    "finite complete saved member C2/777",
+    "finite complete saved member D2/777",
+    "one checkpoint for seed 2026",
+    "seed checkpoint member set 2026",
+    "finite complete saved member A4/2026",
+    "finite complete saved member B2/2026",
+    "probability scale B2",
+    "finite complete saved member B3/2026",
+    "probability scale B3",
+    "finite complete saved member B6/2026",
+    "finite complete saved member C0/2026",
+    "finite complete saved member C2/2026",
+    "finite complete saved member D1/2026",
+    "finite complete saved member D2/2026",
+    "seed averaging count A4",
+    "seed averaging count B2",
+    "seed averaging count B3",
+    "seed averaging count B5",
+    "seed averaging count B6",
+    "seed averaging count C0",
+    "seed averaging count C2",
+    "seed averaging count D1",
+    "seed averaging count D2",
+    "V6 saved five V3 weight rows (reference only)",
+    "V3 archived simplex sum fold 0",
+    "V3 archived simplex sum fold 1",
+    "V3 archived simplex sum fold 2",
+    "V3 archived simplex sum fold 3",
+    "V3 archived simplex sum fold 4",
+    "real V5.1 fixture IDs are shuffled",
+    "smoke baseline_grandmaster schema",
+    "smoke baseline_grandmaster rows/unique",
+    "smoke baseline_grandmaster complete ID order",
+    "smoke baseline_grandmaster probability range",
+    "smoke submission schema",
+    "smoke submission rows/unique",
+    "smoke submission complete ID order",
+    "smoke submission probability range",
+    "smoke candidate_probability_80_20 schema",
+    "smoke candidate_probability_80_20 rows/unique",
+    "smoke candidate_probability_80_20 complete ID order",
+    "smoke candidate_probability_80_20 probability range",
+    "independent smoke B formula and ID alignment",
+    "smoke A preserves Grandmaster",
+    "smoke probability variant formula"
+  ],
+  "elapsed_seconds": 2.5195785999967484
+}

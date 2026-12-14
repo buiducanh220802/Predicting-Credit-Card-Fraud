@@ -1,0 +1,214 @@
+{
+  "file": "C:\\Users\\ADMIN\\Downloads\\draft.pdf",
+  "sha256": "ce34cb3df8868d962a019dc233a32bad2fdbc0a82324d108286768a96f73c68c",
+  "pages": 22,
+  "page_sizes": [
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ],
+    [
+      453.5429992675781,
+      255.1179962158203
+    ]
+  ],
+  "fonts": {
+    "/ZQSTHM+LMSans10-Regular": "/Type1",
+    "/DFVQXI+LMSans8-Regular": "/Type1",
+    "/NHPOCR+LMSans10-Bold": "/Type1",
+    "/KMGBTH+LMSans9-Regular": "/Type1",
+    "/BFLQCD+MSAM10": "/Type1",
+    "/UQITVB+LMMathSymbols7-Regular": "/Type1",
+    "/KOCTLV+LMSans8-Oblique": "/Type1",
+    "/ZEKEFQ+LMMono10-Regular": "/Type1",
+    "/TFCGKZ+LMMono9-Regular": "/Type1",
+    "/IBEKLS+LMMathSymbols9-Regular": "/Type1",
+    "/MMPNJD+LMMono8-Regular": "/Type1",
+    "/CVMVFK+LMMathSymbols8-Regular": "/Type1",
+    "/TPJWVP+LMMonoLt10-Bold": "/Type1",
+    "/HGWKKM+LMMathItalic9-Regular": "/Type1",
+    "/RQMRIM+LMSans9-Oblique": "/Type1",
+    "/HQUSZE+LMMathItalic10-Regular": "/Type1",
+    "/BELZCZ+LMMathSymbols10-Regular": "/Type1",
+    "/ZSIIPI+LMSans10-Oblique": "/Type1",
+    "/ATMYVO+LMMathSymbols5-Regular": "/Type1",
+    "/JBZIXJ+LMMathExtension10-Regular": "/Type1",
+    "/AYORNR+LMMathItalic7-Regular": "/Type1"
+  },
+  "text_sample": [
+    {
+      "page": 1,
+      "text": "Dự báo chi phí bảo hiểm y tế\nvới Mixture-of-Experts và TreeSHAP\nĐánh giá mô hình, xử lý dữ liệu thiếu và giải thích dự báo\nCác vấn đề hiện đại trong KHMT\nTrường Đại học Công nghệ – ĐHQGHN\n2026\nXAI trong dự báo chi phí bảo hiểm y tế 1 / 22"
+    },
+    {
+      "page": 2,
+      "text": "0. Giới thiệu dự án & Giá trị thực tiễn\nMục tiêu nghiên cứu trung tâm\nXây dựng khung mô hình học máy vừadự báo chính xácchi phí bảo hiểm y tế trên các nhóm rủi ro\nphức tạp (ngay cả khi hồ sơ thiếu dữ liệu), vừagiải thích minh bạchcơ chế định phí cho từng bên liên\nquan.\nĐối tượng Giá trị cốt lõi mang lại\nChuyên viên định phíNắm bắt các tương tác phi tuyến tính phức tạp, nâng\ncao độ chuẩn xác so với mô hình tham số truyền\nthống.\nBộ phận thẩm địnhXử lý linh hoạt hồ sơ khuyết thiếu thông tin mà không\ncần gán giá trị nhân tạo gây nhiễu.\nKhách hàngThấu hiểu cơ chế định phí: biết rõ yếu tố cá nhân nào\nlàm tăng/giảm phí bảo hiểm.\nCơ quan quản lýĐáp ứng yêu cầu kiểm toán thuật toán, minh bạch\nhóa mô hình AI trong tài chính - bảo hiểm.\nXAI trong dự báo chi phí bảo hiểm y tế 2 / 22"
+    },
+    {
+      "page": 3,
+      "text": "1. Ba thách thức cốt lõi trong định phí y tế\n1. Không đồng nhất\nQuần thể khách hàng phân tách thành\nnhiều phân tầng rủi ro sâu sắc (bệnh\nnền, lối sống). Một mô hình phân phối\nđơn lẻ khó bao quát dải chi phí từ cực\nthấp đến cực cao.\n2. Dữ liệu khuyết\nHồsơkhaibáothựctếthườngxuyênbị\nthiếu thông tin. Các phương pháp điền\nkhuyết cơ học (Mean/Median/Zero)\nlàm bóp méo phân phối tự nhiên và\ngây lệch ước lượng rủi ro.\n3. Rào cản Hộp đen\nMô hình GLM dễ giải thích nhưng hiệu\nnăng hạn chế; ngược lại, các mô hình\nAI vượt trội lại là \"hộp đen\", rất khó\ngiải trình mức phí trước khách hàng và\ncơ quan quản lý.\nBài toán đặt ra\nCần giải pháp vượt qua sự đánh đổi giữađộ chính xác dự báovàtính minh bạch giải thích (XAI).\nXAI trong dự báo chi phí bảo hiểm y tế 3 / 22"
+    },
+    {
+      "page": 6,
+      "text": "4. Tỷ lệ thiếu của các biến\nTóm tắt missing\nChỉ tiêu Giá trị\nTổng số ô thiếu3.135\nTỷ lệ trên toàn bộ feature0,89%\nSố dòng có ít nhất một missing1.357\nTỷ lệ số dòng bị ảnh hưởng13,5%\nCác biến có missing đáng chú ý\nBiến Tỷ lệ Vai trò\nage1,9% Nhân khẩu học\nbmi7,1% Sức khỏe\nbloodpressure4,8% Sức khỏe\nBP_per_Age∼6,6% Tương tác\nXAI trong dự báo chi phí bảo hiểm y tế 6 / 22"
+    },
+    {
+      "page": 11,
+      "text": "8. So sánh các mô hình baseline\nBốn mô hình baseline đối chứng\n1 GLM Gamma (log-link): Mô hình tuyến tính tổng quát chuẩn mực trong định phí bảo hiểm, phù hợp với\nbiến phụ thuộc chi phí dương lệch phải.\n2 Ridge-log: Hồi quy tuyến tính trênlog(claim)với phạt điều chuẩnL2.\n3 Lasso-log: Hồi quy tuyến tính trênlog(claim)với phạt điều chuẩnL1 (lựa chọn đặc trưng).\n4 XGBoost-single: Mô hình học máy dựa trên học chuỗi cây quyết định (Gradient Boosting), tự động học\ntương tác phi tuyến.\nQuy trình đánh giá ngoài mẫu chặt chẽ\n▶Phân chia Repeated 5-Fold Cross-Validation×2 Seeds (10 lượt).\n▶Đánh giá ngoài mẫu trên từng fold độc lập; chuyển đổi dự báo về đơn vị USD gốc để tính toán chỉ số.\n▶5 Chỉ số đánh giá: MAE, RMSE, WAPE,R2 Score, và Normalized Gini Coefficient.\nXAI trong dự báo chi phí bảo hiểm y tế 11 / 22"
+    },
+    {
+      "page": 16,
+      "text": "13. Cơ sở lý thuyết TreeSHAP và tầm quan trọng toàn cục\nTreeSHAP\nTreeSHAP phân rã dự báo thành giá trị\nnền và đóng góp của từng feature:\nf(x) =E[f(X)] +\nM∑︂\nj=1\nϕj\n▶ϕ j >0: làm tăng dự báo\n▶ϕ j <0: làm giảm dự báo\n▶Tổng SHAP bảo toàn dự báo\nTop 15 toàn cục trên Fold 4, Seed 42\nsmoker(21,07%),Age_x_Smoker(17,80%),age(12,61%),hereditary_diseases_NoDisease(9,90%),bmi(8,92%),Age_x_Diabetic\n(6,50%),BMI_x_Smoker(4,16%), tiếp theo làno_of_dependents,weight,bloodpressure,regular_ex,BP_per_Age,diabetes,\nis_smoker_obese,job_title_Other.\nXAI trong dự báo chi phí bảo hiểm y tế 16 / 22"
+    },
+    {
+      "page": 22,
+      "text": "19. Hỗ trợ AI, phản hồi CoReach và Correct\nAI hỗ trợ\n▶Gợi ý cấu trúc và câu chữ\n▶Hỗ trợ viết script và gỡ lỗi\n▶Hỗ trợ cú pháp SHAP, Streamlit và\ntrực quan hóa\n▶Không tự tạo hoặc sửa số liệu\nĐóng góp của nhóm\n▶Tự xác định bài toán và câu hỏi nghiên\ncứu\n▶Tự thiết kế protocol và metric\n▶Tự phát triển, chạy và kiểm định\nMoE-EM\n▶Tự kiểm tra artifacts và kết luận\nPhản hồi CoReach\n▶Bảo toàn tín hiệu missing/MNAR\n▶Bổ sung baseline phân cụm\n▶Xem xét lạicity, trùng mẫu và\nchiến lược fold\nCorrect – kiểm chứng và sửa lỗi\n▶Dùng unit test với dữ liệu giả lập có đáp án tính tay\n▶Kiểm tra tính cộng của SHAP\n▶Cộng Base Value và SHAP trong không gian log trước, chỉ dùngexpm1một lần ở tổng cuối\nThông điệp\nAI hỗ trợ kỹ thuật. Nhóm chịu trách nhiệm về thiết kế, số liệu, kiểm chứng và kết luận.\nXAI trong dự báo chi phí bảo hiểm y tế 22 / 22"
+    }
+  ],
+  "rgb_operators": [
+    {
+      "rgb": [
+        "0.2157",
+        "0.2157",
+        "0.2157"
+      ],
+      "count": 394
+    },
+    {
+      "rgb": [
+        "0.4",
+        "0.13725",
+        "0.4706"
+      ],
+      "count": 56
+    },
+    {
+      "rgb": [
+        "0.2",
+        "0.06862",
+        "0.23529"
+      ],
+      "count": 24
+    },
+    {
+      "rgb": [
+        "0.59216",
+        "0.32549",
+        "0.65099"
+      ],
+      "count": 8
+    },
+    {
+      "rgb": [
+        "0.94902",
+        "0.92157",
+        "0.96078"
+      ],
+      "count": 8
+    },
+    {
+      "rgb": [
+        "0.76",
+        "0.6549",
+        "0.78824"
+      ],
+      "count": 6
+    },
+    {
+      "rgb": [
+        "0.75",
+        "0",
+        "0"
+      ],
+      "count": 2
+    },
+    {
+      "rgb": [
+        "0.975",
+        "0.9",
+        "0.9"
+      ],
+      "count": 2
+    }
+  ]
+}

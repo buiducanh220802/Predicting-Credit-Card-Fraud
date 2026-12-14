@@ -1,0 +1,465 @@
+{
+  "scope": "Source/manifest/prediction provenance only; no model or meta fits, no AUC recomputation",
+  "archive_paths": {
+    "research_v3": "C:\\Users\\ADMIN\\Downloads\\research_v3.zip",
+    "three_releases": "C:\\Users\\ADMIN\\Downloads\\S6E11_Three_Submitted_Solutions_Archive.zip",
+    "V51_results": "D:\\Antigravity_S6E11\\version\\Submit_V5\\Output\\V5.1.zip"
+  },
+  "archive_sha256": {
+    "research_v3": "135076790632625281cfcef0cdc81e3bf9032040515c43db4cad5f782f9d4fd5",
+    "three_releases": "71fca37541aae33d2ea65e01fd46d7cef3d19efa443d0ae86d69044a3be7aa47",
+    "V51_results": "d6b65dc654bcc367e16dfb93fea2ba1a2d143ac7811fe4eca38c3b73f549d980"
+  },
+  "copied_source_files": {
+    "V3_REFERENCE_AUDIT_original.md": {
+      "archive_member": "research_v3/REFERENCE_AUDIT.md",
+      "sha256": "61475494e1113528511abf1b54a0fc1daab57ba664510bbf1495e919825f2d23",
+      "bytes": 4732
+    },
+    "V3_RESEARCH_STATE_original.md": {
+      "archive_member": "research_v3/RESEARCH_STATE.md",
+      "sha256": "e853acd7c091774668c163f97cfb40636b3305eb3e5068b572e03e3340bbfd31",
+      "bytes": 9711
+    },
+    "V3_FINAL_RESEARCH_REPORT_original.md": {
+      "archive_member": "research_v3/FINAL_RESEARCH_REPORT.md",
+      "sha256": "a3acbfe3275dc91c82caa92478ca5dd78f7a3c6fe40cca1d5f349209f635e6cb",
+      "bytes": 15095
+    },
+    "v3_manifest_original.json": {
+      "archive_member": "research_v3/checkpoints/v3_final_artifacts/v3_manifest.json",
+      "sha256": "b7bbe60f9ba1a68e27d78bf4539bf5f7c0b0fd1c50cdc0cffa6153a4925aec8e",
+      "bytes": 4395
+    },
+    "V3_final_ensemble_summary_original.json": {
+      "archive_member": "research_v3/final_ensemble_summary.json",
+      "sha256": "de503f7e84cd8c5d0d8b676f3a5f1f5f07a5fc86daaee8a251024ef648a0a83d",
+      "bytes": 11786
+    },
+    "RELEASE_README_original.md": {
+      "archive_member": "final_release/README.md",
+      "sha256": "c9fa9dfa81b61bca3657512ab36aa344e5773d64ba1d362861100736375033ef",
+      "bytes": 2314
+    },
+    "RELEASE_VERSION_COMPARISON_original.md": {
+      "archive_member": "final_release/VERSION_COMPARISON.md",
+      "sha256": "b8671f37da0b23a6fcc844b4cba01dd1ffdc77eec1fc9dac6e4cdcd8773e7ac5",
+      "bytes": 3977
+    },
+    "V1_README_original.md": {
+      "archive_member": "final_release/V1/README.md",
+      "sha256": "439f8fa1b7e18bb3d10a7b286a2b9b2fdc26e33feb5b3dd2f75c8a23928790ea",
+      "bytes": 3537
+    },
+    "V1_Frozen_original.ipynb": {
+      "archive_member": "final_release/V1/notebook.ipynb",
+      "sha256": "ba57311e6a35955b48ec10a3e063abe32b287db39cbfc082a3e9eca71db7c373",
+      "bytes": 74917
+    },
+    "V3_README_archived_as_V2_original.md": {
+      "archive_member": "final_release/V2/README.md",
+      "sha256": "6d20444c8d764d5c37997987f7abc8034f0cc2a9d672c729ab471a2aafbf5d70",
+      "bytes": 4185
+    },
+    "V3_Research_archived_as_V2_original.ipynb": {
+      "archive_member": "final_release/V2/notebook.ipynb",
+      "sha256": "33647fae2a265a55b9d9a9c4b978dd29c5173a5b3c9a0c766749a74425d06544",
+      "bytes": 418916
+    }
+  },
+  "naming": {
+    "research_version": "V3",
+    "release_archive_folder": "V2",
+    "same_submission_bytes": true
+  },
+  "frozen_manifest": {
+    "member_order": [
+      "A3_GLM_Bag5",
+      "A4_GLM_Lead2Slim_Bag5",
+      "B2_LGB_Leaves3_5Seed",
+      "B3_LGB_Depth2_5Seed",
+      "B5_LGB_GLMBoost_3Seed",
+      "B6_LGB_GLMBoost_5Seed",
+      "C0_XGB_Leaves3_5Seed",
+      "C2_XGB_GLMBoost_5Seed",
+      "D1_CatBoost_Sym_3Seed",
+      "D2_CatBoost_GLMBoost_5Seed"
+    ],
+    "recorded_oof_auc_not_recomputed": 0.9510770826396684,
+    "mean_weights": {
+      "A3_GLM_Bag5": 0.03945414416365505,
+      "A4_GLM_Lead2Slim_Bag5": 0.08783051901450786,
+      "B2_LGB_Leaves3_5Seed": 0.1275796608544368,
+      "B3_LGB_Depth2_5Seed": 0.17078171953737883,
+      "B5_LGB_GLMBoost_3Seed": 0.0907299242946907,
+      "B6_LGB_GLMBoost_5Seed": 0.1021940868403363,
+      "C0_XGB_Leaves3_5Seed": 0.051790315198119684,
+      "C2_XGB_GLMBoost_5Seed": 0.11395682917342494,
+      "D1_CatBoost_Sym_3Seed": 0.13272848798090697,
+      "D2_CatBoost_GLMBoost_5Seed": 0.08295431294254287
+    },
+    "artifacts": [
+      {
+        "file": "A3_GLM_Bag5_oof.npy",
+        "sha256": "b0b05ccb2a066e7b76da186b5af9d1353343edd5f646c57495888fa503751236",
+        "bytes": 2799968,
+        "shape": [
+          699960
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "A3_GLM_Bag5_test.npy",
+        "sha256": "ee0f3cfb43ee4ef19947a70b8e9a62126c7133e4142eeeb5a04aa9ca601f0b1f",
+        "bytes": 1200064,
+        "shape": [
+          299984
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "A4_GLM_Lead2Slim_Bag5_oof.npy",
+        "sha256": "2617a63adf224c7090387a90b1f3b5c3d45479b7c54e774fc732b563a83631bb",
+        "bytes": 2799968,
+        "shape": [
+          699960
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "A4_GLM_Lead2Slim_Bag5_test.npy",
+        "sha256": "f0c9320268d2ba10409adafb2569a432661d9864d5ff0d826dd06de8696b45d6",
+        "bytes": 1200064,
+        "shape": [
+          299984
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "B2_LGB_Leaves3_5Seed_oof.npy",
+        "sha256": "f57a36e474fd8bd7c220096f9f91a01755bb384a481831fb886ac62f1cf814ba",
+        "bytes": 2799968,
+        "shape": [
+          699960
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "B2_LGB_Leaves3_5Seed_test.npy",
+        "sha256": "4e2bc315b72c033deeb5e730d5e1a8ae71126dab97d386edd355ae0beedbdd5c",
+        "bytes": 1200064,
+        "shape": [
+          299984
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "B3_LGB_Depth2_5Seed_oof.npy",
+        "sha256": "09e5cb40744013f061698d4d3aa025f7f6b7c5615938e7d887dcecf798720be0",
+        "bytes": 2799968,
+        "shape": [
+          699960
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "B3_LGB_Depth2_5Seed_test.npy",
+        "sha256": "a882c3dee31e67c02540789ad6f7472fb7bbb630f78d40228dc6308dcaca6401",
+        "bytes": 1200064,
+        "shape": [
+          299984
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "B5_LGB_GLMBoost_3Seed_oof.npy",
+        "sha256": "55b4a4ba5b370bf940106e08eebc97550c46773f9821779938ce106c3ccd8ce4",
+        "bytes": 2799968,
+        "shape": [
+          699960
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "B5_LGB_GLMBoost_3Seed_test.npy",
+        "sha256": "59b92ba1ef4caaddcc849b18589e3c9dbb5902a5e98038ebc381d6afe9799f62",
+        "bytes": 1200064,
+        "shape": [
+          299984
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "B6_LGB_GLMBoost_5Seed_oof.npy",
+        "sha256": "9180c3ce9b0e3fbe7883b172693685e9e099da5070dd076f84646b86900b2eee",
+        "bytes": 2799968,
+        "shape": [
+          699960
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "B6_LGB_GLMBoost_5Seed_test.npy",
+        "sha256": "631920a9a0f22258b660ce8548d955c865f2686271813845e85083eb477ae64e",
+        "bytes": 1200064,
+        "shape": [
+          299984
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "C0_XGB_Leaves3_5Seed_oof.npy",
+        "sha256": "5bc3d457f696a38e62465123cc86c09f22e84f77301985f8c4bddd1f5efa9647",
+        "bytes": 2799968,
+        "shape": [
+          699960
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "C0_XGB_Leaves3_5Seed_test.npy",
+        "sha256": "eeb7ca2e864b8eb1e93e92cf74768ec28903f9285e1902f89dcab7f3de892420",
+        "bytes": 1200064,
+        "shape": [
+          299984
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "C2_XGB_GLMBoost_5Seed_oof.npy",
+        "sha256": "edde7e4dc5b0d40c2b514df19a85d46f714e3807efe77f63ead028ff1e83f6c7",
+        "bytes": 2799968,
+        "shape": [
+          699960
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "C2_XGB_GLMBoost_5Seed_test.npy",
+        "sha256": "5412b888700a225b1c1c4e6c0b5719197310aa9c5a3fbb41a9b2d98ca7403d1e",
+        "bytes": 1200064,
+        "shape": [
+          299984
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "D1_CatBoost_Sym_3Seed_oof.npy",
+        "sha256": "bc9c3e5029902e0cc063158b980c093620251e96a0e24a7b4aa1dd11d1a4cd46",
+        "bytes": 2799968,
+        "shape": [
+          699960
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "D1_CatBoost_Sym_3Seed_test.npy",
+        "sha256": "de2cbdaf6cc7b0beb1e185d35914642c48a43aed0b92145b276e5b13ba2bbcf4",
+        "bytes": 1200064,
+        "shape": [
+          299984
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "D2_CatBoost_GLMBoost_5Seed_oof.npy",
+        "sha256": "45f17bdb9c757be73cbaa1f160d3578cca60fa47a979e8bdf4b7d151f47fd061",
+        "bytes": 2799968,
+        "shape": [
+          699960
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "D2_CatBoost_GLMBoost_5Seed_test.npy",
+        "sha256": "744899b2671c089f0491b286be5323f19c9a4a8a4a5506e79c4760c9d1fdecf6",
+        "bytes": 1200064,
+        "shape": [
+          299984
+        ],
+        "dtype": "float32"
+      },
+      {
+        "file": "clean_glm_margins_5fold.npz",
+        "sha256": "182518fadf9b430f56f65bae3e30e77ef523654be04dad600b6f0d7898a4e0ae",
+        "bytes": 20002742
+      }
+    ]
+  },
+  "V51_pilot_margin_exact_matches_to_V3": [
+    {
+      "V51_cache_member": "s6e11_v5/full/cache/6d11df6044d0fffa036b4f0b/glm_margin_2f0b5c550a33a8e5b5131a98.npz",
+      "V3_outer_fold": 3
+    },
+    {
+      "V51_cache_member": "s6e11_v5/full/cache/6d11df6044d0fffa036b4f0b/glm_margin_902c90bbc0fddca7e5508514.npz",
+      "V3_outer_fold": 0
+    },
+    {
+      "V51_cache_member": "s6e11_v5/full/cache/6d11df6044d0fffa036b4f0b/glm_margin_a6c254cbcf14c6eadf81211e.npz",
+      "V3_outer_fold": 1
+    },
+    {
+      "V51_cache_member": "s6e11_v5/full/cache/6d11df6044d0fffa036b4f0b/glm_margin_c2f3453476c37de7d166badf.npz",
+      "V3_outer_fold": 2
+    },
+    {
+      "V51_cache_member": "s6e11_v5/full/cache/6d11df6044d0fffa036b4f0b/glm_margin_f93cf6541fdbee07db962062.npz",
+      "V3_outer_fold": 4
+    }
+  ],
+  "V3_V51_shared_helpers": {
+    "factorize_codes": {
+      "V3_cell": 6,
+      "V51_cell": 7,
+      "AST_identical_ignoring_docstrings": true
+    },
+    "build_key_bank": {
+      "V3_cell": 6,
+      "V51_cell": 7,
+      "AST_identical_ignoring_docstrings": true
+    },
+    "get_dot_inner_permutation": {
+      "V3_cell": 6,
+      "V51_cell": 7,
+      "AST_identical_ignoring_docstrings": true
+    },
+    "encode_bayesian_m_estimate": {
+      "V3_cell": 6,
+      "V51_cell": 7,
+      "AST_identical_ignoring_docstrings": true
+    },
+    "precompute_glm_static": {
+      "V3_cell": 9,
+      "V51_cell": 8,
+      "AST_identical_ignoring_docstrings": true
+    },
+    "compute_te_and_rel_block": {
+      "V3_cell": 9,
+      "V51_cell": 8,
+      "AST_identical_ignoring_docstrings": true
+    },
+    "fit_predict_glm": {
+      "V3_cell": 9,
+      "V51_cell": 8,
+      "AST_identical_ignoring_docstrings": false
+    },
+    "build_tree_design_df": {
+      "V3_cell": 11,
+      "V51_cell": 7,
+      "AST_identical_ignoring_docstrings": true
+    },
+    "fit_simplex_logit_weights": {
+      "V3_cell": 17,
+      "V51_cell": 5,
+      "AST_identical_ignoring_docstrings": false
+    }
+  },
+  "V3_original_vs_V51_companion_test_only": {
+    "original_V3_sha256": "2cfae2ca1787437e9739e53cc0d57b7387e85f6eca3d68b78fe3e1e8f8c197bf",
+    "V51_companion_V3_sha256": "b51cddf80353e4b6b5552a7bc5eb95bb4c7f6ac4f6b751c00c3be12c5895b179",
+    "byte_identical": false,
+    "max_absolute_probability_difference": 1.4432899320127035e-15,
+    "mean_absolute_probability_difference": 1.5915686681810074e-17,
+    "not_an_auc_comparison": true
+  },
+  "dependency_findings": {
+    "V3_prediction_needs_V1_predictions": false,
+    "V1_history_and_benchmark_usage": "Frozen baseline and prior-work experiments; optional diagnostic comparisons in final V3 notebook",
+    "V3_scratch_needs_competition_CSV_and_packages": true,
+    "V3_original_notebook_writes_submission_but_does_not_export_full_manifest_bank": true,
+    "V51_FULL_reads_V3_manifest_and_frozen_bank": true,
+    "available_research_archive_is_already_compatible_with_V51_input_contract": true,
+    "raw_retrain_to_new_V51_requires_explicit_checkpoint_export_step": true
+  },
+  "validation_note": "Historical strict/nested/statistical-proof wording is retained only in original source copies, not adopted as a new validation claim.",
+  "checks_passed": 85,
+  "checks": [
+    "byte-exact source copy V3_REFERENCE_AUDIT_original.md",
+    "byte-exact source copy V3_RESEARCH_STATE_original.md",
+    "byte-exact source copy V3_FINAL_RESEARCH_REPORT_original.md",
+    "byte-exact source copy v3_manifest_original.json",
+    "byte-exact source copy V3_final_ensemble_summary_original.json",
+    "byte-exact source copy RELEASE_README_original.md",
+    "byte-exact source copy RELEASE_VERSION_COMPARISON_original.md",
+    "byte-exact source copy V1_README_original.md",
+    "byte-exact source copy V1_Frozen_original.ipynb",
+    "byte-exact source copy V3_README_archived_as_V2_original.md",
+    "byte-exact source copy V3_Research_archived_as_V2_original.ipynb",
+    "V3 bank is exactly V51 ten-member order",
+    "21 frozen V3 artifacts",
+    "frozen manifest SHA A3_GLM_Bag5_oof.npy",
+    "frozen array shape/finite A3_GLM_Bag5_oof.npy",
+    "frozen manifest SHA A3_GLM_Bag5_test.npy",
+    "frozen array shape/finite A3_GLM_Bag5_test.npy",
+    "frozen manifest SHA A4_GLM_Lead2Slim_Bag5_oof.npy",
+    "frozen array shape/finite A4_GLM_Lead2Slim_Bag5_oof.npy",
+    "frozen manifest SHA A4_GLM_Lead2Slim_Bag5_test.npy",
+    "frozen array shape/finite A4_GLM_Lead2Slim_Bag5_test.npy",
+    "frozen manifest SHA B2_LGB_Leaves3_5Seed_oof.npy",
+    "frozen array shape/finite B2_LGB_Leaves3_5Seed_oof.npy",
+    "frozen probability scale B2_LGB_Leaves3_5Seed_oof.npy",
+    "frozen manifest SHA B2_LGB_Leaves3_5Seed_test.npy",
+    "frozen array shape/finite B2_LGB_Leaves3_5Seed_test.npy",
+    "frozen probability scale B2_LGB_Leaves3_5Seed_test.npy",
+    "frozen manifest SHA B3_LGB_Depth2_5Seed_oof.npy",
+    "frozen array shape/finite B3_LGB_Depth2_5Seed_oof.npy",
+    "frozen probability scale B3_LGB_Depth2_5Seed_oof.npy",
+    "frozen manifest SHA B3_LGB_Depth2_5Seed_test.npy",
+    "frozen array shape/finite B3_LGB_Depth2_5Seed_test.npy",
+    "frozen probability scale B3_LGB_Depth2_5Seed_test.npy",
+    "frozen manifest SHA B5_LGB_GLMBoost_3Seed_oof.npy",
+    "frozen array shape/finite B5_LGB_GLMBoost_3Seed_oof.npy",
+    "frozen manifest SHA B5_LGB_GLMBoost_3Seed_test.npy",
+    "frozen array shape/finite B5_LGB_GLMBoost_3Seed_test.npy",
+    "frozen manifest SHA B6_LGB_GLMBoost_5Seed_oof.npy",
+    "frozen array shape/finite B6_LGB_GLMBoost_5Seed_oof.npy",
+    "frozen manifest SHA B6_LGB_GLMBoost_5Seed_test.npy",
+    "frozen array shape/finite B6_LGB_GLMBoost_5Seed_test.npy",
+    "frozen manifest SHA C0_XGB_Leaves3_5Seed_oof.npy",
+    "frozen array shape/finite C0_XGB_Leaves3_5Seed_oof.npy",
+    "frozen manifest SHA C0_XGB_Leaves3_5Seed_test.npy",
+    "frozen array shape/finite C0_XGB_Leaves3_5Seed_test.npy",
+    "frozen manifest SHA C2_XGB_GLMBoost_5Seed_oof.npy",
+    "frozen array shape/finite C2_XGB_GLMBoost_5Seed_oof.npy",
+    "frozen manifest SHA C2_XGB_GLMBoost_5Seed_test.npy",
+    "frozen array shape/finite C2_XGB_GLMBoost_5Seed_test.npy",
+    "frozen manifest SHA D1_CatBoost_Sym_3Seed_oof.npy",
+    "frozen array shape/finite D1_CatBoost_Sym_3Seed_oof.npy",
+    "frozen manifest SHA D1_CatBoost_Sym_3Seed_test.npy",
+    "frozen array shape/finite D1_CatBoost_Sym_3Seed_test.npy",
+    "frozen manifest SHA D2_CatBoost_GLMBoost_5Seed_oof.npy",
+    "frozen array shape/finite D2_CatBoost_GLMBoost_5Seed_oof.npy",
+    "frozen manifest SHA D2_CatBoost_GLMBoost_5Seed_test.npy",
+    "frozen array shape/finite D2_CatBoost_GLMBoost_5Seed_test.npy",
+    "frozen manifest SHA clean_glm_margins_5fold.npz",
+    "research V3 and release V2 submission byte identity",
+    "original V3 submission expected SHA",
+    "Grandmaster is separate pinned archive member",
+    "V51 archive matches pinned CSV",
+    "V3_original schema/unique ID",
+    "V3_original complete sample order/probabilities",
+    "V51_companion_V3 schema/unique ID",
+    "V51_companion_V3 complete sample order/probabilities",
+    "V51 pilot margin is exact V3 frozen margin glm_margin_2f0b5c550a33a8e5b5131a98.npz",
+    "V51 pilot margin is exact V3 frozen margin glm_margin_902c90bbc0fddca7e5508514.npz",
+    "V51 pilot margin is exact V3 frozen margin glm_margin_a6c254cbcf14c6eadf81211e.npz",
+    "V51 pilot margin is exact V3 frozen margin glm_margin_c2f3453476c37de7d166badf.npz",
+    "V51 pilot margin is exact V3 frozen margin glm_margin_f93cf6541fdbee07db962062.npz",
+    "all five V3 frozen margin folds reused by V51 pilots",
+    "shared V3/V51 function exists factorize_codes",
+    "shared V3/V51 function exists build_key_bank",
+    "shared V3/V51 function exists get_dot_inner_permutation",
+    "shared V3/V51 function exists encode_bayesian_m_estimate",
+    "shared V3/V51 function exists precompute_glm_static",
+    "shared V3/V51 function exists compute_te_and_rel_block",
+    "shared V3/V51 function exists fit_predict_glm",
+    "shared V3/V51 function exists build_tree_design_df",
+    "shared V3/V51 function exists fit_simplex_logit_weights",
+    "archived V3 notebook has no NumPy checkpoint export calls",
+    "V1 data usage is guarded diagnostic paths in V3 notebook",
+    "V51 dispatcher directly invokes full refit",
+    "all input archive bytes unchanged"
+  ],
+  "elapsed_seconds": 1.969907199993031
+}

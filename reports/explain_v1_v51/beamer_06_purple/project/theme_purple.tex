@@ -1,0 +1,66 @@
+% Rebuilt from the supplied PDF reference, not from an editable original .sty.
+\usepackage{fontspec}
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\setmainfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,tikz,pgfplots}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\pgfplotsset{compat=1.18}
+\usetheme{Madrid}
+\usefonttheme{professionalfonts}
+\definecolor{FJPurple}{HTML}{662378}
+\definecolor{FJDark}{HTML}{33123C}
+\definecolor{FJBlock}{HTML}{9753A6}
+\definecolor{FJLight}{HTML}{F2EBF5}
+\definecolor{FJText}{HTML}{373737}
+\definecolor{FJMuted}{HTML}{6B6270}
+\definecolor{FJGrid}{HTML}{D9D0DC}
+\definecolor{FJRed}{HTML}{BF0000}
+\setbeamercolor{normal text}{fg=FJText,bg=white}
+\setbeamercolor{structure}{fg=FJPurple}
+\setbeamercolor{title}{fg=white,bg=FJPurple}
+\setbeamercolor{frametitle}{fg=white,bg=FJPurple}
+\setbeamercolor{block title}{fg=white,bg=FJBlock}
+\setbeamercolor{block body}{fg=FJText,bg=FJLight}
+\setbeamercolor{block title alerted}{fg=white,bg=FJRed}
+\setbeamercolor{block body alerted}{fg=FJText,bg=red!7!white}
+\setbeamercolor{author in head/foot}{fg=white,bg=FJDark}
+\setbeamercolor{date in head/foot}{fg=white,bg=FJPurple}
+\setbeamercolor{itemize item}{fg=FJPurple}
+\setbeamercolor{itemize subitem}{fg=FJPurple}
+\setbeamerfont{title}{size=\Large,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize,series=\bfseries}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\normalsize}
+\setbeamersize{text margin left=6pt,text margin right=6pt}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{itemize items}[triangle]
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.82\paperwidth,ht=5.5pt,dp=1.8pt,leftskip=10pt]{author in head/foot}%
+      \fontsize{7}{8}\selectfont Phát hiện gian lận giao dịch: V1, V3, V5.1
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.18\paperwidth,ht=5.5pt,dp=1.8pt,center]{date in head/foot}%
+      \fontsize{7}{8}\selectfont\insertframenumber\,/\,\inserttotalframenumber
+    \end{beamercolorbox}%
+  }}
+\setbeameroption{hide notes}
+% Uncomment to add a note page after each slide (for rehearsal only):
+% \setbeameroption{show notes}
+\setbeamertemplate{note page}{\insertnote}
+\newcommand{\speak}[2]{\note{\textbf{Gợi ý lời nói}\par #1\par\bigskip\textbf{Nguồn}\par #2}}
+\newcommand{\fjsource}[1]{\par\smallskip{\fontsize{6}{7.2}\selectfont\color{FJMuted}Nguồn: #1\par}}
+\newcommand{\fjhint}[1]{\par{\fontsize{7}{8.5}\selectfont\color{FJMuted}#1\par}}
+\newcommand{\fjlead}[1]{{\bfseries\color{FJPurple}#1}\par\smallskip}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tikzset{
+  stage/.style={draw=FJPurple,fill=FJLight,rounded corners=2pt,text=FJText,align=center,inner sep=5pt,font=\small},
+  arrow/.style={-{Stealth[length=1.6mm]},draw=FJPurple,line width=.7pt},
+  lab/.style={font=\scriptsize,align=center,text=FJMuted}
+}
+\pgfplotsset{every axis/.append style={font=\scriptsize,
+ tick label style={font=\scriptsize},label style={font=\scriptsize},
+ title style={font=\small\bfseries},axis line style={draw=FJGrid},tick style={draw=FJGrid},
+ grid style={draw=FJGrid},legend style={draw=none,fill=none,font=\scriptsize},
+ /pgf/number format/use comma}}

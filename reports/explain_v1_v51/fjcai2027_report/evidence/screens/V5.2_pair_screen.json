@@ -1,0 +1,52 @@
+{
+  "variant": "pair",
+  "split": 42,
+  "smoke": false,
+  "build": "7b84890de8afc4ba9355",
+  "data": {
+    "train.csv": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+    "test.csv": "10f516959020357b565abaaa4fd25baae97fc2f536d0805695bb7cc15c1660f0",
+    "sample_submission.csv": "13fc6ed8b73de5329884ec490f2a0b750cf29a7cda772b78cfa0cf486f6f35fa"
+  },
+  "external_sha": null,
+  "packages": {
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10"
+  },
+  "pred_sha": "9f527af2b31ff4ace3a2ba9a07f6476f1b770c4d64d034b6e48e2c6f8bc69d7b",
+  "base_auc": 0.9510770826396684,
+  "candidate_auc": 0.9510770826396684,
+  "delta": 0.0,
+  "fold_deltas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "folds_up": 0,
+  "passed": false,
+  "individual_auc": 0.950628893144573,
+  "hard_before": 1245,
+  "rescued": 0,
+  "newly_missed": 0,
+  "spearman_with_v3": 0.9960799273176179,
+  "spearman_members": {
+    "A3": 0.9990595598223688,
+    "A4": 1.0,
+    "B2": 0.9864908394651898,
+    "B3": 0.986360108874051,
+    "B5": 0.9984102200191393,
+    "B6": 0.99816141873907,
+    "C0": 0.9846683076675935,
+    "C2": 0.9980699862098904,
+    "D1": 0.9702843473681383,
+    "D2": 0.998849828394304
+  },
+  "control_individual_auc": 0.950628893144573
+}

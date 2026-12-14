@@ -1,0 +1,158 @@
+% ==============================================================================
+% Phần 3: Tổng quan lộ trình cải tiến & Version V1 (Slides 8–10)
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% Slide 8: Tổng quan về lộ trình cải tiến
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide08]{7. Tổng quan lộ trình cải tiến: V1 \(\rightarrow\) V3 \(\rightarrow\) V5.1}
+\vspace*{1mm}
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[node distance=5mm and 7mm]
+  \node[stagev1, text width=4.15cm] (v1) {
+    \textbf{Frozen V1 (Nền tảng)}\\
+    3 họ (GLM + LGB + XGB) · Rank 45/20/35\\
+    OOF: \textbf{0,9508989}\\
+    Public: \textbf{0,95069}
+  };
+  \node[stagev3, text width=4.55cm, right=15mm of v1] (v3) {
+    \textbf{V3 research (Nhãn V2)}\\
+    Spline kép + 93 khóa + GLM Offset\\
+    10 mô hình + \texttt{simplex\_stdlogit} + Platt\\
+    OOF: \textbf{0,9510771} · Public: \textbf{0,95092}
+  };
+  \node[stagev51, text width=4.05cm, right=15mm of v3] (v51) {
+    \textbf{V5.1 Full Refit}\\
+    Giữ bank \& meta OOF V3 · 78 fits mới\\
+    Public: \textbf{0,95123} (\textit{khuyết OOF riêng})
+  };
+
+  \node[stagemute, text width=4.15cm, below=7.5mm of v1] (e0) {
+    \textbf{Thăm dò tiền thân E0--E7}\\
+    Gợi ý tần suất nhóm, chữ số \& đa seed
+  };
+  \node[stagemute, text width=4.55cm, below=7.5mm of v3] (v46) {
+    \textbf{Nhánh thử nghiệm V4.1--V6}\\
+    \textcolor{ColWarn}{Không qua cổng ổn định \(\rightarrow\) bị bác bỏ}
+  };
+  \node[stagemute, text width=4.05cm, below=7.5mm of v51] (other) {
+    \textbf{Hệ ngoài luồng (Bối cảnh)}\\
+    GM A (0,95154), Mốc B (0,95162), NB37 (0,95240)
+  };
+
+  \draw[arrowv1] (v1) -- node[above,lab,yshift=1.5pt]{Vá 4\\điểm mù} (v3);
+  \draw[arrowv3] (v3) -- node[above,lab,yshift=1.5pt]{Mở 100\%\\train} (v51);
+  \draw[arrowdash] (e0) -- (v1);
+  \draw[arrowdash] (e0) -- (v3);
+  \draw[arrowdash] (v3) -- (v46);
+  \draw[arrowdash] (v51) -- node[right,lab,xshift=1pt]{Phối 20\%\\tạo Mốc B} (other);
+\end{tikzpicture}}
+
+\vspace{3mm}
+\begin{block}{Ba điểm nhấn chiến lược từ lộ trình cải tiến}
+  \begin{itemize}\footnotesize\setlength{\itemsep}{1.2pt}
+    \item \textbf{Bước nhảy biểu diễn \& kiến trúc (V1 \(\rightarrow\) V3):} sửa 4 điểm mù dữ liệu + GLM Offset giúp OOF tăng \textbf{+1,78 bp} (5/5 fold), Public \textbf{+2,3 bp}.
+    \item \textbf{Bước nhảy quy mô dữ liệu (V3 \(\rightarrow\) V5.1):} mở 100\% tập train nhưng giữ meta V3 đẩy Public tăng thêm \textbf{+3,1 bp} lên \textbf{0,95123}.
+    \item \textbf{Kỷ luật chọn lọc \& bổ trợ:} loại bỏ nhánh V4--V6 kém ổn định giúp V5.1 nâng Mốc B (80\% GM + 20\% V5.1) lên \textbf{0,95162}.
+  \end{itemize}
+\end{block}
+
+\speak{Bức tranh tổng thể lộ trình cải tiến gồm ba cột mốc chính. Khởi đầu là Frozen V1 với ba họ mô hình phối thứ hạng đạt OOF 0,9508989 và Public LB 0,95069. Tiếp theo, V3 vá trực diện bốn điểm mù của V1, nâng lên 10 mô hình bốn họ kèm cơ chế GLM offset sạch, đưa OOF lên 0,9510771 và Public lên 0,95092; lưu ý rằng V3 trong nghiên cứu chính là bản được phát hành dưới nhãn V2 với mã băm SHA bắt đầu bằng 2cfae2ca. Từ V3, các nhánh thử nghiệm V4 đến V6 đều không vượt qua cổng kiểm định đa fold, riêng V5.1 full refit 100\% dữ liệu giữ được bộ meta sạch của V3 và đẩy Public LB lên 0,95123. Ngoài ra bản phối 20\% V5.1 với 80\% Grandmaster tạo ra Mốc B ở mức 0,95162. Nguồn: lineage\_audit.json; V1\_V3\_V51\_Canonical\_Flow\_20261213.md; V6 cell 0.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 9: Kiến trúc Version V1 & kết quả đạt được
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide09]{8. Kiến trúc Frozen V1 \& Kết quả nền tảng}
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[node distance=4mm and 6mm]
+  \node[stagev1, text width=2.45cm] (raw) {
+    \textbf{24 biến gốc}\\
+    (bỏ \texttt{id}, nhãn)
+  };
+  \node[stagev1, text width=3.55cm, right=6mm of raw] (fe) {
+    \textbf{Đặc trưng V1}\\
+    36 khóa (\texttt{exact/int/dec})\\
+    7-knot Spline (MRS), OHE\\
+    60 cột cho cây
+  };
+  \node[stagev1, text width=4.35cm, right=7mm of fe] (lgb) {
+    \textbf{LightGBM} (\texttt{depth=2, leaves=4, 2000r}) — \textbf{20\%}
+  };
+  \node[stagev1, text width=4.35cm, above=3mm of lgb] (glm) {
+    \textbf{GLM (\texttt{C=1,0}, \texttt{max\_iter=500})} — \textbf{45\%}
+  };
+  \node[stagev1, text width=4.35cm, below=3mm of lgb] (xgb) {
+    \textbf{XGBoost 3-seed} (\texttt{7,42,2026}, \texttt{3000r}) — \textbf{35\%}
+  };
+  \node[stagev1, text width=2.65cm, right=6mm of lgb] (blend) {
+    \textbf{Rank Blend}\\
+    \(0{,}45R_G + 0{,}35R_X\)\\
+    \(+ 0{,}20R_L\)
+  };
+  \draw[arrowv1] (raw) -- (fe);
+  \draw[arrowv1] (fe.east) -- (glm.west);
+  \draw[arrowv1] (fe.east) -- (lgb.west);
+  \draw[arrowv1] (fe.east) -- (xgb.west);
+  \draw[arrowv1] (glm.east) -- (blend.north west);
+  \draw[arrowv1] (lgb.east) -- (blend.west);
+  \draw[arrowv1] (xgb.east) -- (blend.south west);
+\end{tikzpicture}}
+
+\vspace{3.5mm}
+\centering\small
+\begin{tabular}{@{}L{5.6cm}rrr@{}}
+  \toprule
+  \textbf{Thành phần V1} & \textbf{Trọng số} & \textbf{OOF 5-fold} & \textbf{Public / Private} \\
+  \midrule
+  GLM (\texttt{TE smooth=50, cv=5}) & 45\% & 0,9504425 & --- \\
+  XGBoost (3 seeds: \texttt{7, 42, 2026}) & 35\% & 0,9504396 & --- \\
+  LightGBM (\texttt{depth=2, leaves=4}) & 20\% & 0,9504212 & --- \\
+  \midrule
+  \textbf{Rank Ensemble V1} & \textbf{100\%} & \textbf{0,9508989} & \textbf{0,95069} / \missingdata \\
+  \bottomrule
+\end{tabular}
+
+\speak{Frozen V1 đặt viên gạch nền tảng rất rõ ràng. Từ 24 biến gốc, V1 sinh 36 khóa phân tách giá trị, dùng spline 7 nút phân vị và đưa vào 3 họ mô hình gọn nhẹ: GLM nhận 45\% trọng số, XGBoost 3 seed nhận 35\%, và LightGBM nông 4 lá nhận 20\%. Bảng bên dưới ghi nhận điểm từng thành viên lẻ quanh 0,95042 đến 0,95044 và kết quả sau rank blending đạt 0,9508989 trên OOF và 0,95069 trên Public LB; chi tiết lý do cộng hưởng và bốn nhược điểm sẽ phân tích ở slide tiếp theo. Nguồn: V1\_Frozen\_original.ipynb cells 12, 20; V1\_README\_original.md §2; V3\_final\_ensemble\_summary\_original.json.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 10: Phân tích ưu nhược điểm của Version V1
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide10]{9. Phân tích ưu nhược điểm của Version V1}
+\vspace*{-2mm}
+\begin{exampleblock}{Ưu điểm: Vì sao V1 mạnh hơn từng mô hình lẻ?}
+  \footnotesize
+  \begin{itemize}
+    \item \textbf{Cộng hưởng đa họ (\textbf{+4,56 bp}):} mỗi thành viên đơn chỉ quanh \(0{,}95043\), nhưng ghép hạng ba họ tăng vọt lên \textbf{0,9508989}.
+    \item \textbf{Chìa khóa:} GLM cộng tuyến tính mượt bổ trợ trực tiếp cho hai họ cây nông nắm bắt ranh giới cắt phi tuyến.
+  \end{itemize}
+\end{exampleblock}
+
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \begin{alertblock}{Nhược điểm về biểu diễn đặc trưng}
+      \footnotesize
+      \begin{enumerate}
+        \item \textbf{Mù nút quantile ở đuôi MRS:} 90\% mẫu có \texttt{merchant\_risk\_score} \(\le 51{,}6\) nên spline 7 nút bỏ trống vùng \((70,100]\) nơi tỷ lệ fraud gãy \(15{,}52\% \rightarrow 4{,}14\% \rightarrow 7{,}20\%\).
+        \item \textbf{Lỗi \texttt{float32} \& sót chữ số:} làm tròn trùng nhiều giá trị thập phân; phần dư còn sót tín hiệu mạnh ở tiền tố \texttt{amount\_usd[lead2]} (\(+60{,}3\;\chi^2\)).
+      \end{enumerate}
+    \end{alertblock}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{alertblock}{Nhược điểm về rò rỉ \& đầu ra}
+      \footnotesize
+      \begin{enumerate}
+        \setcounter{enumi}{2}
+        \item \textbf{Phạm vi fit \& TE chưa chặt:} một số spline fit trên \texttt{train+test}; các khóa \texttt{TargetEncoder} dùng chung hoán vị, thiếu \texttt{random\_state} và cache chỉ kiểm độ dài.
+        \item \textbf{Đầu ra chỉ là rank (\(\text{mean}=0{,}500\)):} xếp hạng đồng đều làm mất thông tin độ tự tin xác suất khi cần phối hợp về sau.
+      \end{enumerate}
+    \end{alertblock}
+  \end{column}
+\end{columns}
+
+\speak{Slide 9 tổng hợp đầy đủ cả ưu điểm lẫn bốn nhược điểm của Frozen V1. Về ưu điểm, dù ba họ GLM, XGBoost và LightGBM đứng riêng chỉ quanh 0,95043, phép ghép hạng kết hợp tuyến tính mượt với hai họ cây nông giúp OOF tăng vọt cộng 4,56 điểm cơ bản lên 0,9508989. Tuy nhiên, kiểm toán phần dư và mã nguồn chỉ ra bốn nhược điểm kìm hãm hiệu năng: mù vùng đuôi merchant risk score trên 51,6, lỗi float32 làm sót tín hiệu chữ số lead2 với chi-bình phương dư tới cộng 60,3, một phần biến đổi spline chạm dữ liệu test trước chia fold cùng Target Encoding dùng chung hoán vị, và đầu ra rank không phải xác suất thật. Nguồn: V1 cells 6, 12, 20, 24; V3\_RESEARCH\_STATE Diagnostics; V3\_FINAL\_RESEARCH\_REPORT §2.}
+\end{frame}

@@ -1,0 +1,398 @@
+% !TeX program = xelatex
+\documentclass[10pt,aspectratio=169]{beamer}
+\input{theme_purple.tex}
+\input{data/generated.tex}
+\title[Phát hiện gian lận giao dịch: V1, V3, V5.1]{Xếp hạng giao dịch có nguy cơ gian lận}
+\subtitle{Từ Frozen V1 đến V5.1 full refit}
+\author{}
+\date{2026}
+\begin{document}
+
+% KIT_SLIDE 01: research question, also presented in the reference cover layout.
+\begin{frame}[t,label=kit01]
+\vspace*{12mm}
+\begin{beamercolorbox}[wd=\textwidth,sep=8pt,center,rounded=true,shadow=true]{title}
+ {\usebeamerfont{title}Xếp hạng giao dịch có nguy cơ gian lận\\Từ Frozen V1 đến V5.1\par}
+ \vskip4pt
+ {\usebeamerfont{subtitle}Cơ chế mô hình, cách đánh giá và kết quả có bằng chứng\par}
+\end{beamercolorbox}
+\vspace{6mm}
+\centering
+{\normalsize Câu hỏi nghiên cứu: giao dịch nào cần được kiểm tra trước?}\par
+\vspace{3mm}
+\begin{tikzpicture}
+ \node[stage,text width=3cm] (x) at (0,0) {Giao dịch};
+ \node[stage,text width=3cm] (s) at (5.1,0) {Điểm rủi ro};
+ \draw[arrow] (x)--node[above,lab]{Mô hình} (s);
+\end{tikzpicture}
+\par\vspace{2mm}
+{\small Nhãn cần dự đoán: \texttt{is\_fraud}}\par
+\fjsource{S04: schema train. Câu hỏi và sơ đồ theo slide 1 của kit}
+\speak{25 giây. Dự án xếp giao dịch theo nguy cơ gian lận để ưu tiên kiểm tra. Giải thích nhãn is\_fraud; ngưỡng chặn hay ngân sách kiểm tra là quyết định khác.}{06\_presentation\_kit, slide1. S04: data/train.csv và data profiles.}
+\end{frame}
+
+% KIT_SLIDE 02
+\begin{frame}[t,label=kit02]{2. Dữ liệu mất cân bằng}
+\begin{block}{Nhãn dương hiếm trong tập huấn luyện}
+Train có \textbf{\TrainRows} giao dịch, trong đó \textbf{\PositiveRows} hàng gian lận
+(khoảng \textbf{\PositivePct\%}).
+\end{block}
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+ \begin{column}{.53\textwidth}
+  \centering\small
+  \begin{tabular}{@{}lr@{}}
+   \toprule Tập / nhãn & Số dòng\\\midrule
+   Train & \TrainRows\\
+   \quad Gian lận & \PositiveRows\\
+   \quad Không gian lận & \NegativeRows\\
+   Test & \TestRows\\\bottomrule
+  \end{tabular}
+ \end{column}
+ \begin{column}{.43\textwidth}
+  \begin{block}{Cách đọc}
+   \small Mỗi hàng là một giao dịch. Có 24 biến đầu vào sau khi bỏ ID và nhãn.\par\smallskip
+   Accuracy có thể cao ngay cả khi mô hình luôn đoán lớp âm.
+  \end{block}
+ \end{column}
+\end{columns}
+\fjsource{S04: đọc lại train/test/sample CSV, data\_profiles. Metric theo S01--S03}
+\speak{35 giây. Nhãn dương ít nên tỷ lệ đoán đúng toàn bộ chưa đủ phản ánh khả năng xếp giao dịch gian lận lên trước. Các số là thống kê đã đọc lại từ CSV đầy đủ.}{Kit slide2. S04 facts.json, data\_profiles, nguồn data/train.csv, data/test.csv.}
+\end{frame}
+
+% KIT_SLIDE 03
+\begin{frame}[t,label=kit03]{3. ROC-AUC đo thứ tự, chưa đo chất lượng xác suất}
+\begin{columns}[T,onlytextwidth]
+ \begin{column}{.48\textwidth}
+  \begin{block}{Ví dụ minh họa tự đặt}
+   \small Hai hàng dương: 0,8 và 0,3.\\Hai hàng âm: 0,4 và 0,1.
+   \par\smallskip\centering
+   \begin{tabular}{@{}lcc@{}}
+    \toprule & Âm 0,4 & Âm 0,1\\\midrule
+    Dương 0,8 & Đúng & Đúng\\
+    Dương 0,3 & Sai & Đúng\\\bottomrule
+   \end{tabular}
+   \[\mathrm{AUC}=3/4=0{,}75\]
+  \end{block}
+ \end{column}
+ \begin{column}{.48\textwidth}
+  \begin{block}{Public và private leaderboard}
+   \small Hai phần nhãn test ẩn phục vụ chấm điểm. Public tăng chưa xác nhận private tăng.
+   \par\smallskip
+   Xem nhiều public score để chọn cấu hình có thể làm quá trình chọn quá sát public.
+  \end{block}
+  \fjhint{AUC hỏi về khả năng xếp dương cao hơn âm. Chất lượng xác suất cần đánh giá riêng.}
+ \end{column}
+\end{columns}
+\fjsource{Kiến thức nền. Ví dụ trong 01\_overview và slide3 của kit, không phải kết quả run}
+\speak{35 giây. Chỉ cặp dương 0,3 và âm 0,4 để giải thích một cặp sai. AUC 0,75 không có nghĩa phát hiện 75 phần trăm fraud ở một ngưỡng. Phân biệt thứ tự, xác suất và hai leaderboard.}{Kit slide3, ví dụ của 01\_overview. Đây là kiến thức nền.}
+\end{frame}
+
+% KIT_SLIDE 04
+\begin{frame}[t,label=kit04]{4. Luồng có bằng chứng: V1, V3 và V5.1}
+\vspace{3mm}\centering
+\begin{tikzpicture}
+ \node[stage,text width=3.5cm,minimum height=1.5cm] (v1) at (0,0) {\textbf{Frozen V1}\\GLM, LGB, XGB\\Phối thứ hạng};
+ \node[stage,text width=3.5cm,minimum height=1.5cm] (v3) at (4.9,0) {\textbf{V3 research}\\Mở rộng feature/offset\\Học meta};
+ \node[stage,text width=3.5cm,minimum height=1.5cm] (v5) at (9.8,0) {\textbf{V5.1}\\Giữ bộ thành viên\\Full refit};
+ \draw[arrow] (v1)--node[above,lab]{Mở rộng} (v3);
+ \draw[arrow] (v3)--node[above,lab]{Refit} (v5);
+\end{tikzpicture}
+\par\vspace{5mm}\raggedright
+\begin{block}{Nhận diện bằng artifact}
+V3 research được đóng gói dưới tên \textbf{release V2}; submission được đối chiếu cùng byte.
+NB37 thuộc hệ C68/M khác.
+\end{block}
+\fjsource{S10: canonical flow và lineage audit. S05: manifest V3}
+\speak{45 giây. Tên phiên bản có nhiều namespace. Quan hệ này dựa vào source, manifest và CSV, không dựa riêng tên thư mục. Không đặt NB37 giữa V3 và V5.1.}{Kit slide4. S10 canonical flow §§1--4 và lineage.naming, frozen\_manifest.}
+\end{frame}
+
+% KIT_SLIDE 05
+\begin{frame}[t,label=kit05]{5. V1: mô hình đơn giản và phối thứ hạng}
+\begin{block}{Ba họ dự đoán và trọng số rank}
+\centering\small
+\begin{tabular}{@{}lrL{7.3cm}@{}}
+ \toprule Thành viên & Trọng số & Vai trò\\\midrule
+ GLM & 45\% & Logistic regression với feature đã biến đổi\\
+ LightGBM & 20\% & Học luật phân nhánh\\
+ XGBoost & 35\% & Học luật phân nhánh, phối nhiều seed\\\bottomrule
+\end{tabular}
+\end{block}
+\vspace{1mm}\centering
+\begin{tikzpicture}
+ \node[stage,text width=3cm] (a) at (0,0) {Score thành viên};
+ \node[stage,text width=3cm] (b) at (4.5,0) {Rank percentile};
+ \node[stage,text width=3cm] (c) at (9,0) {Phối trọng số};
+ \draw[arrow](a)--(b);\draw[arrow](b)--(c);
+\end{tikzpicture}
+\par\smallskip\raggedright
+\fjhint{Rank thể hiện vị trí tương đối của giao dịch. Output này chưa là xác suất được hiệu chỉnh.}
+\fjsource{S01 cell20. S06 README V1. S05 giữ OOF legacy V1}
+\speak{40 giây. GLM là mô hình cộng trên log-odds, với spline và encoding nên có thể học quan hệ cong theo biến gốc. Trọng số áp lên rank, không phải trung bình xác suất thô.}{Kit slide5. S01 cells12,14,16,20. S06 README V1.}
+\end{frame}
+
+% KIT_SLIDE 06
+\begin{frame}[t,label=kit06]{6. Tạo đặc trưng đúng phạm vi fit}
+\begin{columns}[T,onlytextwidth]
+ \begin{column}{.47\textwidth}
+  \begin{block}{Feature cây}
+   \small
+   \begin{tabular}{@{}lr@{}}
+    \toprule V1 & $24+36=60$\\\midrule
+    Merchant-relative & $+2$\\
+    Bin frequency & $+3$\\
+    Lead2 TE & $+4$\\\midrule
+    V3 & \textbf{69}\\\bottomrule
+   \end{tabular}
+  \end{block}
+ \end{column}
+ \begin{column}{.49\textwidth}
+  \begin{block}{TE dùng nhãn trong phần train}
+   \small Target encoding học rủi ro theo nhóm, có làm trơn.\par\smallskip
+   \centering
+   \begin{tikzpicture}[node distance=3mm]
+    \node[stage,text width=4.5cm,font=\scriptsize](t){Train fold: fit encoder};
+    \node[stage,text width=4.5cm,font=\scriptsize,below=of t](v){Validation: apply encoder};
+    \draw[arrow](t)--(v);
+   \end{tikzpicture}
+  \end{block}
+ \end{column}
+\end{columns}
+\begin{block}{Ngoại lệ cần nói rõ}
+\small Spline V1 fit trên X train+test trước outer CV. V3 fit knots trong GLM fit rows.
+\end{block}
+\fjsource{S01 cells6,8,14. S02 cells6,9,11}
+\speak{45 giây. Raw là cột gốc, key là cách nhóm, feature là cột mô hình nhận. Ví dụ số tiền có thể nhóm exact, phần nguyên, phần lẻ. TE cần giữ nhãn validation ngoài fit. Spline V1 nhìn X toàn bộ, không dùng y nhưng scope khác V3.}{Kit slide6. S01 cells6,8,12,14; S02 cells6,9,11.}
+\end{frame}
+
+% KIT_SLIDE 07
+\begin{frame}[t,label=kit07]{7. V3: mở rộng bank, GLM cung cấp nền}
+\vspace{2mm}\centering
+\begin{tikzpicture}
+ \node[stage,text width=3.2cm] (g) at (0,1.2) {GLM A3/A4};
+ \node[stage,text width=3.2cm] (m) at (4.5,1.2) {Margin nền từ A3};
+ \node[stage,text width=3.2cm] (r) at (9,1.2) {Cây trên nền GLM\\B5, B6, C2, D2};
+ \node[stage,text width=5.4cm] (st) at (2.0,-.7) {Cây độc lập\\B2, B3, C0, D1};
+ \node[stage,text width=3.2cm] (bank) at (9,-.7) {Bank OOF và test};
+ \draw[arrow](g)--(m);\draw[arrow](m)--(r);\draw[arrow](r)--(bank);\draw[arrow](st)--(bank);
+ \draw[arrow](g.west)--(-2.3,1.2)--(-2.3,-2.1)--(9,-2.1)--(bank.south);
+\end{tikzpicture}
+\par\vspace{3mm}\raggedright
+\begin{block}{Mười thành viên, bốn họ mô hình}
+\small A3/A4 là GLM, B là LightGBM, C là XGBoost, D là CatBoost. Offset cộng điểm nền vào
+log-odds. B5 dùng một phần seed của B6.
+\end{block}
+\fjsource{S02 cells9--15. S05: members của manifest}
+\speak{40 giây. Cây offset học phần cần sửa quanh nền GLM. Điểm cuối là margin GLM cộng correction của cây, khác việc train lại một GLM có tên mới. GLM có cả vai trò trực tiếp lẫn gián tiếp.}{Kit slide7. S02 cells9,11,13,15 và S05 members.}
+\end{frame}
+
+% KIT_SLIDE 08
+\begin{frame}[t,label=kit08]{8. OOF và học cách phối}
+\begin{block}{OOF cho từng hàng train}
+\small Base fit tạo prediction cho hàng chưa có trong train của chính fit đó.
+Core dùng outer \textbf{5-fold, seed 42}.
+\end{block}
+\centering
+\begin{tikzpicture}
+ \node[stage,text width=3.1cm](o) at (0,0){Các cột OOF};
+ \node[stage,text width=3.5cm](z) at (4.7,0){Logit đã chuẩn hóa};
+ \node[stage,text width=3.1cm](w) at (9.4,0){Simplex meta};
+ \draw[arrow](o)--(z);\draw[arrow](z)--(w);
+\end{tikzpicture}
+\par\smallskip
+\[w_j\geq0,\qquad\sum_jw_j=1\]
+\fjhint{Meta học weight bằng BCE có điều chuẩn. Cross-fit meta trên bank cố định còn giới hạn về nesting toàn pipeline.}
+\fjsource{S02 cells2,7,17. S10: phạm vi validation}
+\speak{45 giây. Đầu vào base là feature, đầu vào meta là score. OOF base tránh dùng prediction in-sample làm input trực tiếp cho meta, nhưng không tự chứng nhận mọi tầng độc lập. Bộ tối ưu dùng BCE, không trực tiếp AUC.}{Kit slide8. S02 cell17 fit\_simplex và method selection. S10 validation note.}
+\end{frame}
+
+% KIT_SLIDE 09: both weights AND correlation are required by the kit.
+\begin{frame}[t,label=kit09]{9. Những thành viên giống và khác nhau}
+\begin{columns}[T,onlytextwidth]
+ \begin{column}{.49\textwidth}
+  \fjlead{Trọng số trung bình (\%)}
+  \centering
+  \begin{tikzpicture}
+  \begin{axis}[width=7.35cm,height=4.65cm,xbar,bar width=6pt,
+    symbolic y coords={A3,A4,B2,B3,B5,B6,C0,C2,D1,D2},ytick=data,y dir=reverse,
+    xmin=0,xmax=21,xtick={0,10,20},xmajorgrids,axis lines*=left,enlarge y limits=.07,
+    nodes near coords={\pgfmathprintnumber[fixed,precision=1]{\pgfplotspointmeta}},
+    nodes near coords align={horizontal},every node near coord/.append style={font=\fontsize{6}{7}\selectfont},point meta=x]
+   \addplot[fill=FJPurple,draw=none] table[x=weight_pct,y=member,col sep=comma]{data/weights.csv};
+  \end{axis}
+  \end{tikzpicture}
+ \end{column}
+ \begin{column}{.48\textwidth}
+  \fjlead{Tương quan OOF Spearman}
+  \centering\input{data/correlation_tikz.tex}
+  \par\fjhint{Miền màu 0,960--1,000. Số làm tròn ba chữ số.}
+ \end{column}
+\end{columns}
+\fjhint{Weight chưa phải đóng góp nhân quả vào AUC. A3 còn tạo offset; B5/B6 chia sẻ seed.}
+\fjsource{S05: manifest.mean\_weights, OOF arrays. S04: correlation tính lại. Cùng dữ liệu hai hình trong kit}
+\speak{45 giây. Một weight nhỏ chưa chứng minh bỏ được model vì thang, tương quan và vai trò offset đều ảnh hưởng. Cần ablation đúng protocol. Correlation thấp hơn một chút cũng chưa tự bảo đảm thêm tín hiệu hữu ích.}{Kit slide9 yêu cầu cả weights và correlation. S05 manifest, S04 ma trận tính lại từ OOF gốc; S02 cells9,17.}
+\end{frame}
+
+% KIT_SLIDE 10
+\begin{frame}[t,label=kit10]{10. V1 đến V3 đã đo được gì?}
+\begin{columns}[T,onlytextwidth]
+ \begin{column}{.57\textwidth}
+  \begin{tikzpicture}
+  \begin{axis}[width=8.3cm,height=4.1cm,xmin=-.2,xmax=4.2,ymin=.944,ymax=.9585,
+   xtick={0,1,2,3,4},xlabel={Fold},ylabel={ROC-AUC},ytick={.946,.950,.954,.958},scaled y ticks=false,
+   yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},ymajorgrids,legend pos=north east]
+   \addplot[FJBlock,mark=*,line width=.8pt] table[x=fold,y=v1,col sep=comma]{data/folds.csv};\addlegendentry{V1}
+   \addplot[FJDark,mark=*,line width=1pt] table[x=fold,y=v3,col sep=comma]{data/folds.csv};\addlegendentry{V3}
+  \end{axis}
+  \end{tikzpicture}
+ \end{column}
+ \begin{column}{.39\textwidth}
+  \begin{block}{Kết quả đã lưu}
+   \small
+   \begin{tabular}{@{}lrr@{}}
+    \toprule & V1 & V3\\\midrule
+    OOF & 0,95089886 & 0,95107708\\
+    Public & 0,95069 & 0,95092\\\bottomrule
+   \end{tabular}
+   \par\smallskip
+   \textbf{5/5 fold tăng}, với mức tăng khác nhau.
+  \end{block}
+ \end{column}
+\end{columns}
+\fjhint{Kết quả legacy đã fit. Trục AUC phóng to; chưa chứng nhận toàn bộ quá trình nghiên cứu không thiên lệch.}
+\fjsource{S05: v1\_folds, win\_folds, pooled OOF. S06: README V1/V3}
+\speak{45 giây. Fold 0 tăng rất ít, vài fold tăng nhiều hơn. Pooled AUC khác mean fold AUC. Không suy độ chắc chắn của toàn bộ lựa chọn nghiên cứu chỉ từ các fold đã fit hoặc prediction bootstrap.}{Kit slide10. S05 Summary và S06 Public. Biểu đồ cùng số liệu với 04\_v1\_v3\_folds.png.}
+\end{frame}
+
+% KIT_SLIDE 11
+\begin{frame}[t,label=kit11]{11. V5.1 thay cách train cho test}
+\begin{block}{Hai luồng dữ liệu đi vào tầng phối}
+\small
+\begin{tabular}{@{}L{3.3cm}L{4.7cm}L{4.7cm}@{}}
+ \toprule Thành phần & V3 CV & V5.1\\\midrule
+ Fit cuối & Theo fold / phần fit & Toàn train\\
+ Meta training & OOF V3 & Giữ OOF V3\\
+ Meta input test & Test CV của các thành viên & Test mới từ full refit\\\bottomrule
+\end{tabular}
+\end{block}
+\vspace{2mm}\centering
+\begin{tikzpicture}
+ \node[stage,text width=3.4cm](o) at (0,0){OOF V3 giữ lại};
+ \node[stage,text width=3.4cm](m) at (4.8,0){Học cách phối};
+ \node[stage,text width=3.4cm](t) at (9.6,0){Áp test full refit};
+ \draw[arrow](o)--(m);\draw[arrow](m)--(t);
+\end{tikzpicture}
+\par\smallskip\raggedright
+\fjhint{Fit toàn train chưa tự tạo prediction ngoài fit cho chính train. Chưa có OOF riêng của toàn policy full refit.}
+\fjsource{S03 cells5,10--12. S07: refit.json}
+\speak{40 giây. Nhấn mạnh giữ OOF ở nguồn học meta và thay test ở nguồn inference. Train trên nhiều hàng hơn là policy khác; điểm OOF V3 chưa đánh giá độc lập policy full-refit test này.}{Kit slide11. S03 changed giữ OOF bank và thay test ở cell12, blend/calibration ở cell5.}
+\end{frame}
+
+% KIT_SLIDE 12: pilot table AND sigmoid illustration.
+\begin{frame}[t,label=kit12]{12. Fixed rounds và calibration}
+\begin{columns}[T,onlytextwidth]
+ \begin{column}{.48\textwidth}
+  \begin{block}{Median pilot nhân 1,10}
+   \small
+   \[R=\operatorname{round}(1{,}10\times\operatorname{median}(R_{\rm pilot}))\]
+   \centering
+   \begin{tabular}{@{}lr@{}}
+    \toprule Nhánh & Full rounds\\\midrule
+    C0 & 2\,543\\ B6/B5 & 376\\ C2 & \textbf{844}\\ D1 & 3\,611\\ D2 & 1\,178\\\bottomrule
+   \end{tabular}
+   \par\smallskip\raggedright\fjhint{B2/B3 giữ rounds cố định theo recipe.}
+  \end{block}
+ \end{column}
+ \begin{column}{.48\textwidth}
+  \begin{block}{Platt với slope dương}
+   \small $p=\sigma(as+b),\quad a>0$.\par\smallskip
+   \centering
+   \begin{tikzpicture}
+   \begin{axis}[width=6.0cm,height=2.7cm,xmin=-4,xmax=4,ymin=0,ymax=1,
+    xtick={-4,0,4},ytick={0,.5,1},xlabel={Score},ylabel={$\sigma(s)$},axis lines=left,samples=65]
+    \addplot[FJPurple,line width=1pt,domain=-4:4]{1/(1+exp(-x))};
+   \end{axis}
+   \end{tikzpicture}
+   \fjhint{Đường sigmoid minh họa. Ánh xạ tăng giữ thứ hạng của cùng score.}
+  \end{block}
+ \end{column}
+\end{columns}
+\fjsource{S03 cells5,11--12; S07 refit.json. Đường cong là minh họa kiến thức nền}
+\speak{45 giây. Full train không còn validation ES như cũ, nên lấy rounds từ pilot rồi khóa trước. Multiplier là heuristic. Platt slope dương bảo toàn thứ hạng, chưa tự làm AUC tăng. Đường vẽ minh họa sigmoid, không phải calibration curve kiểm chứng.}{Kit slide12. S03 cells5,11,12. S07 rounds\_5fold.csv và refit.json, C2=844.}
+\end{frame}
+
+% KIT_SLIDE 13
+\begin{frame}[t,label=kit13]{13. Kết quả cuối và giới hạn kết luận}
+\begin{columns}[T,onlytextwidth]
+ \begin{column}{.49\textwidth}
+  \fjlead{OOF legacy}
+  \begin{tikzpicture}
+  \begin{axis}[width=7.25cm,height=3.75cm,symbolic x coords={V1,V3,V5.1},xtick=data,
+   ymin=.9504,ymax=.9514,ytick={.9505,.9510,.9514},scaled y ticks=false,
+   yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=4},
+   xmin=V1,xmax=V5.1,enlarge x limits=.18,ymajorgrids,
+   nodes near coords={\pgfmathprintnumber[fixed,precision=8]{\pgfplotspointmeta}},
+   every node near coord/.append style={font=\fontsize{6}{7}\selectfont,above=2pt},point meta=y]
+   \addplot[FJPurple,only marks,mark=*,mark size=2.6pt] coordinates {(V1,.9508988577291527)(V3,.9510770826396684)};
+   \node[font=\scriptsize,text=FJMuted,align=center] at (axis cs:V5.1,.9507){Chưa có\\OOF riêng};
+  \end{axis}
+  \end{tikzpicture}
+ \end{column}
+ \begin{column}{.49\textwidth}
+  \fjlead{Public leaderboard đã báo}
+  \begin{tikzpicture}
+  \begin{axis}[width=7.25cm,height=3.75cm,symbolic x coords={V1,V3,V5.1},xtick=data,
+   ymin=.9504,ymax=.9514,ytick={.9505,.9510,.9514},scaled y ticks=false,
+   yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=4},
+   xmin=V1,xmax=V5.1,enlarge x limits=.18,ymajorgrids,
+   nodes near coords={\pgfmathprintnumber[fixed,precision=5]{\pgfplotspointmeta}},
+   every node near coord/.append style={font=\scriptsize,above=2pt},point meta=y]
+   \addplot[FJPurple,only marks,mark=*,mark size=2.6pt] table[x=version,y=public_lb,col sep=comma]{data/cv_public.csv};
+  \end{axis}
+  \end{tikzpicture}
+ \end{column}
+\end{columns}
+\begin{block}{Kết luận đúng phạm vi}
+\small Public V5.1 là \textbf{0,95123}. Chưa có OOF policy riêng; ảnh có \textbf{0,94843} thiếu header nên chưa gán private.
+\end{block}
+\fjsource{S05: OOF legacy. S06: public V1/V3. S08: public V5.1. Trục AUC phóng to}
+\speak{40 giây. Ô trống là thiếu đánh giá, không phải AUC bằng 0. Khoảng cách trên trục zoom không chứng minh significance. 0,94843 trên ảnh thiếu tên cột nên chưa kết luận private của file.}{Kit slide13. S05/S06/S08. S03 cell12 cho phần chưa có OOF riêng. Hai panel cùng scope như 01\_cv\_public.png.}
+\end{frame}
+
+% KIT_SLIDE 14
+\begin{frame}[t,label=kit14]{14. Điều gì đã thử mà chưa thành công?}
+\begin{block}{Các screen V4, cùng baseline V3: 0,95107708}
+\small\centering
+\begin{tabular}{@{}lL{8.5cm}r@{}}
+ \toprule Nhánh & Thay đổi & AUC ensemble\\\midrule
+ V4.1 & Bỏ lead2 ở B2 & \textbf{0,95106075}\\
+ V4.2 & Amount TE phân cấp & 0,95107043\\
+ V4.3 & Merchant $\times$ channel ở A4 & 0,95107039\\
+ V4.4 & Offset A3 thành A4 & 0,95105158\\\bottomrule
+\end{tabular}
+\end{block}
+\begin{block}{V6: EBM + Digit}
+\small Pooled AUC tăng tới \textbf{0,95110325}, nhưng chỉ \textbf{3/5 fold thắng}, chưa qua tiêu chí ổn định của run.
+\end{block}
+\fjsource{S09: V4 screen JSON. S11: V6 screening.csv. Không suy thất bại của mọi cấu hình từ một phép thử}
+\speak{40 giây. V4.4 minh họa model tốt hơn khi chạy riêng chưa chắc làm offset tốt hơn. V6 cần tách pooled gain và stability gate. Các nhánh này không được tự thêm thành cải tiến đã giữ trong V5.1.}{Kit slide14. S09 V4.x_screen.json. S11 simplex\_EBM\_Digit, AUC, fold\_wins, gate.}
+\end{frame}
+
+% KIT_SLIDE 15
+\begin{frame}[t,label=kit15]{15. Điều đã học và hướng kiểm chứng tiếp}
+\begin{block}{Ba kết luận từ nguồn đã có}
+\begin{enumerate}
+ \item V3 mở rộng biểu diễn, offset và meta, OOF legacy cao hơn V1.
+ \item V5.1 tăng public sau full refit, chưa có OOF riêng của toàn policy.
+ \item Tái lập raw-scratch cần bridge export đủ bank, ID, fold và checksum.
+\end{enumerate}
+\end{block}
+\begin{block}{Một bước kiểm chứng tiếp, là đề xuất}
+Khóa recipe rồi đánh giá full policy trên outer-held, giữ mọi bước học từ nhãn trong outer
+train. Lưu OOF, metric từng fold và artifact tương ứng.
+\end{block}
+\fjsource{S10, S12: hạn chế và hướng tiếp. Phần đề xuất là suy luận, chưa thực hiện hoặc hứa gain}
+\speak{35 giây. Kết bằng một thí nghiệm có phạm vi rõ thay vì hứa kết quả mới. Chọn đúng artifact và scope để đánh giá thay đổi. Bridge export là việc tái lập còn cần hoàn thiện, không phải chứng nhận thêm gain AUC.}{Kit slide15. S10 canonical flow/lineage và S12 giới hạn, gaps.}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,212 @@
+[Kiến thức nền] [Ví dụ minh họa, số tự đặt] Selector; không kết luận AUC cuộc thi.
+{
+  "kind": "Ví dụ minh họa, số tự đặt",
+  "single_auc": [
+    0.9375,
+    1.0,
+    1.0
+  ],
+  "history": [
+    {
+      "iteration": 0,
+      "counts": [
+        0,
+        1,
+        0
+      ],
+      "candidate_auc": [
+        0.96875,
+        1.0,
+        1.0
+      ],
+      "best_gain": 0.0
+    }
+  ],
+  "weights": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "rows": [
+    {
+      "i": 0,
+      "y": 0.0,
+      "base": [
+        0.1,
+        0.15,
+        0.25
+      ],
+      "hill_score": 0.15,
+      "tri": 0.21875,
+      "fallback": 0.25,
+      "selected": 0.25
+    },
+    {
+      "i": 1,
+      "y": 0.0,
+      "base": [
+        0.2,
+        0.05,
+        0.3
+      ],
+      "hill_score": 0.05,
+      "tri": 0.25625,
+      "fallback": 0.375,
+      "selected": 0.375
+    },
+    {
+      "i": 2,
+      "y": 1.0,
+      "base": [
+        0.4,
+        0.65,
+        0.55
+      ],
+      "hill_score": 0.65,
+      "tri": 0.56875,
+      "fallback": 0.5625,
+      "selected": 0.5625
+    },
+    {
+      "i": 3,
+      "y": 0.0,
+      "base": [
+        0.3,
+        0.2,
+        0.15
+      ],
+      "hill_score": 0.2,
+      "tri": 0.325,
+      "fallback": 0.25,
+      "selected": 0.25
+    },
+    {
+      "i": 4,
+      "y": 1.0,
+      "base": [
+        0.8,
+        0.75,
+        0.6
+      ],
+      "hill_score": 0.75,
+      "tri": 0.80625,
+      "fallback": 0.8125,
+      "selected": 0.8125
+    },
+    {
+      "i": 5,
+      "y": 1.0,
+      "base": [
+        0.7,
+        0.85,
+        0.7
+      ],
+      "hill_score": 0.85,
+      "tri": 0.8625,
+      "fallback": 0.8125,
+      "selected": 0.8125
+    },
+    {
+      "i": 6,
+      "y": 0.0,
+      "base": [
+        0.6,
+        0.45,
+        0.2
+      ],
+      "hill_score": 0.45,
+      "tri": 0.50625,
+      "fallback": 0.4375,
+      "selected": 0.4375
+    },
+    {
+      "i": 7,
+      "y": 1.0,
+      "base": [
+        0.9,
+        0.8,
+        0.95
+      ],
+      "hill_score": 0.8,
+      "tri": 0.95625,
+      "fallback": 1.0,
+      "selected": 1.0
+    }
+  ],
+  "bootstrap": {
+    "n": 64,
+    "seed": 42,
+    "sorted_deltas": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "low_order_statistic": 0.0,
+    "high_order_statistic": 0.0,
+    "p_le_zero": 1.0,
+    "gate": false
+  },
+  "caution": "Điểm discovery trên tám dòng; KHÔNG là validation độc lập. Order statistics minh họa, không dùng percentile CI chính thức của repo."
+}
+PASS: phép tính nhỏ đã hoàn tất.

@@ -1,0 +1,40 @@
+% !TeX program = xelatex
+\documentclass[9pt,conference,a4paper,compsocconf]{IEEEtran}
+\input{preamble.tex}
+\input{data/macros.tex}
+\title{Phân tích luồng phát triển mô hình phát hiện gian lận giao dịch từ V1 đến V5.1}
+% Điền tên, đơn vị và email thật trước khi dùng làm bản nộp chính thức.
+% Không giữ các tên và địa chỉ minh họa của template gốc.
+\author{}
+\begin{document}
+\pagenumbering{gobble}
+\fontsize{9}{10}\selectfont
+\maketitle
+
+\begin{abstract}
+Báo cáo phân tích luồng phát triển mô hình phát hiện gian lận giao dịch từ Frozen V1 qua
+V3 research đến V5.1 full refit, dựa trên notebook, bảng kết quả và artifact đã lưu của dự án
+Kaggle S6E11. V1 phối thứ hạng của hồi quy logistic và hai họ boosting cây. V3 mở rộng biểu
+diễn đặc trưng, thêm CatBoost và các cây học điều chỉnh trên điểm nền logistic, đồng thời
+học trọng số phối từ dự đoán ngoài fold. V5.1 giữ bộ thành viên nhưng fit lại trên toàn bộ
+dữ liệu huấn luyện để tạo dự đoán test. Kết quả đã lưu cho thấy ROC-AUC OOF tăng từ
+0,95089886 ở V1 lên 0,95107708 ở V3; public leaderboard lần lượt ghi 0,95069, 0,95092 và
+0,95123~\cite{v3manifest,v1readme,v3readme,v6public}. Báo cáo phân biệt kết quả quan sát với suy luận thiết kế: V5.1 chưa có OOF riêng
+đánh giá toàn bộ policy full refit, việc cross-fit tầng phối trên bank cố định còn giới hạn,
+và đường tái lập từ dữ liệu gốc cần bổ sung bước export artifact. Đây là phân tích nguồn và
+kết quả lịch sử, không phải một lần tái huấn luyện hoặc một tuyên bố gain private mới.
+\end{abstract}
+
+\begin{IEEEkeywords}
+phát hiện gian lận, dữ liệu bảng, hồi quy logistic, gradient boosting, dự đoán ngoài fold,
+stacking, full refit, tái lập
+\end{IEEEkeywords}
+\IEEEpeerreviewmaketitle
+
+\input{sections/01_scope_data.tex}
+\input{sections/02_features_models.tex}
+\input{sections/03_versions.tex}
+\input{sections/04_results_limits.tex}
+\input{sections/05_appendix.tex}
+\input{references.tex}
+\end{document}

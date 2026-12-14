@@ -1,0 +1,20 @@
+note: using only cached resource files
+note: Running TeX ...
+error: main.tex:3: ! LaTeX Error: File `beamer.cls' not found.
+note: Writing `../verification\main.log` (293 B)
+error: something bad happened inside XeTeX; its output follows:
+
+===============================================================================
+(main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24>
+! ! LaTeX Error: File `beamer.cls' not found..
+\@missingfileerror ...or: File `#1.#2' not found.}
+                                                  
+l.3 \usepackage
+               {fontspec}
+No pages of output.
+Transcript written on main.log.
+===============================================================================
+error: the XeTeX engine had an unrecoverable error
+caused by: halted on potentially-recoverable error as specified

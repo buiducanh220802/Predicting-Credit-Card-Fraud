@@ -1,0 +1,12 @@
+Executing cell 1
+Mode: SMOKE
+Executing cell 2
+512 ID duy nhất. Đã căn hai bản theo thứ tự của submission mẫu.
+Executing cell 3
+Executing cell 4
+                    variant  rows  top_n  top_n_replacements_vs_logit80  max_abs_change_vs_logit80
+       baseline_grandmaster   512      5                              1                   0.032256
+                 submission   512      5                              0                   0.000000
+candidate_probability_80_20   512      5                              0                   0.002645
+Tệp kết quả: D:\Antigravity_S6E11\reports\deep_dive_models\evidence\_temporary_smoke_kjg1dmtp\outputs\smoke
+SMOKE PROCESS EXIT=0; elapsed=1.098s

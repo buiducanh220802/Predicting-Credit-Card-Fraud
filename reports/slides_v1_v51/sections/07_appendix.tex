@@ -1,0 +1,90 @@
+% ==============================================================================
+% Phụ lục kỹ thuật sau \appendix (Slides A1–A3)
+% ==============================================================================
+\appendix
+
+% ------------------------------------------------------------------------------
+% Slide A1: Siêu tham số đầy đủ 10 thành viên V3/V5.1
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=appA1]{A1 · Siêu tham số 10 thành viên V3 \& V5.1}
+\begin{block}{Cấu hình cố định của 4 họ mô hình (\texttt{v3\_manifest} \& \texttt{V5.1/rounds\_full.json})}
+  \footnotesize\centering
+  {\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.92}
+  \begin{tabular}{@{}llL{4.55cm}rrr@{}}
+    \toprule
+    \textbf{Mã} & \textbf{Họ} & \textbf{Cấu hình khóa chính} & \textbf{Seeds} & \textbf{OOF V3} & \textbf{Weight / Rounds V5.1} \\
+    \midrule
+    \texttt{A3} & GLM & Variant \texttt{A1}, \texttt{C=1,0}, LBFGS \texttt{max\_iter=600}, 209 cột & 5 & 0,9505778 & 3,95\% / Offset A3 \\
+    \texttt{A4} & GLM & \texttt{C=0,5}, thêm digit/tương tác, 248 cột & 5 & 0,9506289 & 8,78\% / solver 600 \\
+    \texttt{B2} & LGB & Standalone, \texttt{depth=2, leaves=3, lr=0,03, mc=80, L2=2} & 5 & 0,9506693 & 12,76\% / \textbf{2800} (fix) \\
+    \texttt{B3} & LGB & Standalone, \texttt{depth=2, leaves=4, lr=0,03, mc=60, L2=1} & 5 & 0,9506205 & 17,08\% / \textbf{2200} (fix) \\
+    \texttt{B5} & LGB & Offset \texttt{A3}, dùng lại 3 seed đầu của \texttt{B6} & 3 & 0,9507832 & 9,07\% / \textbf{376} (sub) \\
+    \texttt{B6} & LGB & Offset \texttt{A3}, \texttt{depth=2, leaves=4, lr=0,025, mc=100, L2=5} & 5 & 0,9508124 & 10,22\% / \textbf{376} (pilot) \\
+    \texttt{C0} & XGB & Standalone, \texttt{lossguide, max\_leaves=3, lr=0,03, mcw=15} & 5 & 0,9505244 & 5,18\% / \textbf{2543} (pilot) \\
+    \texttt{C2} & XGB & Offset \texttt{A3}, \texttt{lossguide, max\_leaves=5, lr=0,025, mcw=10} & 5 & \textbf{0,9508547} & 11,40\% / \textbf{844} (pilot) \\
+    \texttt{D1} & CAT & Standalone, \texttt{depth=3, oh=16, lr=0,03, L2=10, rs=1,5} & 3 & 0,9498938 & 13,27\% / \textbf{3611} (pilot) \\
+    \texttt{D2} & CAT & Offset \texttt{A3}, \texttt{depth=3, oh=16, lr=0,025, L2=15} & 5 & 0,9507547 & 8,30\% / \textbf{1178} (pilot) \\
+    \bottomrule
+  \end{tabular}}
+\end{block}
+
+\par\smallskip
+{\footnotesize\textbf{Ghi chú:} 5 seeds chính là \texttt{(7, 42, 101, 777, 2026)}; 3 seeds của \texttt{B5/D1} là \texttt{(7, 42, 2026)}. Trong V5.1 full refit, seed cây cộng thêm tag \(+15\) (\texttt{22, 57, 116, 792, 2041}).}
+
+\speak{Phụ lục A1 liệt kê toàn bộ siêu tham số của 10 thành viên V3 và số vòng refit của V5.1. Nhóm standalone cần 2.200 đến 3.611 vòng để học từ đầu, còn nhóm cây phần dư có offset A3 hội tụ nhanh trong 376 đến 1.178 vòng. Nguồn: V3 cells 9--15; V5.1 cells 3, 10, 12; v3\_manifest\_original.json; V5.1.zip::refit.json, rounds\_full.json.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide A2: Đối chiếu mâu thuẫn, số thiếu & ranh giới hệ khác
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=appA2]{A2 · Đối chiếu mâu thuẫn, số thiếu \& ranh giới hệ khác}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \begin{block}{Mâu thuẫn \& sai lệch đã kiểm toán}
+      \begin{itemize}
+        \item \textbf{V2 vs V3:} \texttt{final\_release/V2} trùng byte \texttt{research\_v3} (\texttt{2cfae2ca...}); khác với \texttt{GLM/*\_V2\_Audit} và \texttt{EDA\_Research\_v3}.
+        \item \textbf{V6 \texttt{residual\_std}:} \texttt{screening.csv} ghi \(p=0{,}4304\); file history ghi \(0{,}506\).
+        \item \textbf{Số cột GLM:} FULL metadata ghi \textbf{209/248}; smoke suy ra \textbf{208/247} do khác mức OHE.
+        \item \textbf{V5.6 (90\% vs 100\%):} tài liệu ghi 100\% outer fold nhưng \texttt{V5\_06} cell 0 ghi dùng 90\%.
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{alertblock}{Danh mục mục \missingdata}
+      \begin{itemize}
+        \item \textbf{Private LB} của V1, V3, V5.1 (ảnh cũ ghi \texttt{0,94843} nhưng thiếu tiêu đề cột).
+        \item \textbf{OOF riêng} cho full refit V5.1 và matched OOF của Mốc B.
+        \item \textbf{Tỷ lệ chia Public/Private} chính thức; \textbf{ZIP V5.3--V5.6}.
+      \end{itemize}
+    \end{alertblock}
+    \begin{block}{Ranh giới với các nhánh điểm cao hơn}
+      \textbf{GM A} (0,95154), \textbf{V7.3} (0,951291 vs 0,951280), \textbf{NB11-D} (0,95195) và \textbf{NB37} (0,95240 Public / 0,94893 Private) thuộc hệ kiến trúc khác, không phải bản con của V5.1.
+    \end{block}
+  \end{column}
+\end{columns}
+
+\speak{Phụ lục A2 lưu lại các điểm kiểm toán mâu thuẫn, danh sách các mục thiếu số liệu chính thức và ranh giới rõ ràng với các hệ kiến trúc khác như Grandmaster, V7.3 hay NB37 để tránh gộp nhầm hệ trong phần hỏi đáp. Nguồn: 08\_inconsistencies\_and\_gaps.md; AGENTS.md; v6.zip::screening.csv; lineage\_audit.json.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide A3: Trả lời nhanh 5 câu hỏi phản biện chuyên sâu
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=appA3]{A3 · Trả lời nhanh 5 câu hỏi phản biện chuyên sâu}
+\begin{block}{Bộ câu hỏi thường gặp và mức trả lời đúng phạm vi bằng chứng}
+  \footnotesize\centering
+  {\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.95}
+  \begin{tabular}{@{}L{4.25cm}L{9.45cm}@{}}
+    \toprule
+    \textbf{Câu hỏi phản biện} & \textbf{Câu trả lời ngắn gọn đúng bằng chứng} \\
+    \midrule
+    \textbf{1. CV của V5.1 bằng bao nhiêu?} & Chưa có OOF riêng cho policy full refit. V5.1 mượn OOF V3 (\texttt{0,9510771}) để học meta nên không gán con số này làm OOF của V5.1 (\texttt{V5.1} cells 5, 12). \\
+    \textbf{2. Platt scaling có làm tăng AUC không?} & Không. Với hệ số dương (\(\gamma > 0\), \texttt{coef=2,2387} ở V3), sigmoid là ánh xạ đơn điệu tăng nên bảo toàn thứ hạng và ROC-AUC (\texttt{V3} cell 19). \\
+    \textbf{3. Trọng số \texttt{A3} chỉ 3,95\%, bỏ được không?} & Không thể bỏ chỉ qua trọng số trực tiếp vì \texttt{A3} còn cấp offset cho \texttt{B5, B6, C2, D2}; muốn kết luận phải chạy ablation toàn chuỗi. \\
+    \textbf{4. 10 thành viên = 10 mô hình độc lập?} & Không. \texttt{B5} là tập con 3 seed của \texttt{B6}, và 4 nhánh offset tương quan Spearman \(>0{,}999\) vì chung nền \texttt{A3} và 69 feature. \\
+    \textbf{5. Chạy Run All từ raw CSV đến V5.1 được không?} & Chưa hoàn toàn tự động: notebook V3 phát hành (cell 21) chỉ xuất CSV, thiếu bước export 21 file bank NPY/NPZ mà \texttt{V5.1} cell 5 cần. \\
+    \bottomrule
+  \end{tabular}}
+\end{block}
+
+\speak{Phụ lục A3 chuẩn bị sẵn năm câu trả lời cho các câu hỏi phản biện khó nhất, luôn giữ nguyên tắc chỉ khẳng định đúng trong phạm vi dữ liệu đã kiểm chứng. Nguồn: 06\_presentation\_kit.md (Q13, Q16, Q22, Q23, Q26); V1\_V3\_V51\_Canonical\_Flow\_20261213.md §7.}
+\end{frame}

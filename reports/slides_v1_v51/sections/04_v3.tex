@@ -1,0 +1,149 @@
+% ==============================================================================
+% Phần 4: Version V3 — Vá lỗi V1, Kiến trúc Offset, Đa dạng & Kết quả (Slides 11–14)
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% Slide 11: V3 khắc phục các hạn chế của V1 như thế nào?
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide11]{10. Version V3 khắc phục các hạn chế của V1}
+\vspace*{-1mm}
+\centering\footnotesize
+{\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}L{2.35cm}L{3.75cm}L{4.45cm}L{3.15cm}@{}}
+  \toprule
+  \textbf{Vấn đề ở V1} & \textbf{Trước (Frozen V1)} & \textbf{Sau (\tagv{ColV3}{V3 research / V2})} & \textbf{Tác động đo được} \\
+  \midrule
+  \textbf{Đuôi MRS bị mù} & 7-knot quantile spline MRS (bỏ trống trên \(51{,}6\)) & \textbf{10-knot Uniform} (MRS, velocity) + \textbf{7-knot Quantile} & GLM: \(0{,}95044 \rightarrow \mathbf{0{,}95063}\) (A4) \\
+  \textbf{Lỗi \texttt{float32} \& ít khóa} & Ép \texttt{float32}; 36 khóa (60 cột cây); sót \texttt{lead2} & \texttt{np.round(float64, 2)}; \textbf{93 khóa}, \textbf{69 cột} cây (\(+4\) \texttt{lead2}) & LGB đơn: \(0{,}95042 \rightarrow \mathbf{0{,}95067}\) (B2) \\
+  \textbf{Rò rỉ fit \& TE trùng} & Spline trên \texttt{train+test}; TE dùng chung hoán vị & Fit mọi transform trong \texttt{fit\_rows}; hoán vị nội độc lập + 5 seeds & Xóa sụt giảm Fold 0; kiểm SHA 21 file \\
+  \textbf{Hợp nhất Rank} & 3 họ rank blend (\(\text{mean}=0{,}500\)) & \textbf{10 thành viên (4 họ)}, \texttt{simplex\_stdlogit} + Platt (\texttt{C=10}) & Mean prob \textbf{0,016599} (\(\approx 1{,}67\%\)) \\
+  \bottomrule
+\end{tabular}}
+
+\vspace{1.5mm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \begin{block}{Vì sao cần 93 khóa nhưng chỉ giữ 69 cột cây?}
+      \footnotesize
+      93 khóa dùng cho tầng tra cứu và GLM, còn mô hình cây chỉ lọc 69 cột sạch (24 raw + 36 TE làm trơn + 2 \texttt{merchant-rel} + 3 \texttt{bin-freq} + 4 \texttt{lead2} \(\alpha=50\)) để tránh phình nhiễu.
+    \end{block}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Giữ ranh giới đối chứng sạch với V1}
+      \footnotesize
+      Notebook V3 chỉ đọc tệp V1 để chạy bootstrap kiểm chứng độ hơn kém; hoàn toàn \textbf{không} trộn dự đoán V1 vào danh sách 10 thành viên.
+    \end{block}
+  \end{column}
+\end{columns}
+
+\speak{Bảng đối chiếu này cho thấy V3 giải quyết trực diện từng điểm yếu của V1. Thứ nhất, V3 ghép 10 nút đều cho merchant risk score và velocity với 7 nút phân vị cho các biến lệch phải, giúp GLM tăng từ 0,95044 lên 0,95063. Thứ hai, làm tròn trên float64 triệt tiêu lỗi mất số lẻ và bổ sung hệ 93 khóa tra cứu cùng các khóa lead2, bin-freq và merchant-rel, đẩy LightGBM standalone lên 0,95067. Thứ ba, toàn bộ phép biến đổi được khóa chặt trong tập fit của từng fold và mỗi khóa TE nhận một hoán vị độc lập qua 5 hạt giống. Cuối cùng, đầu ra nâng lên 10 thành viên thuộc 4 họ ghép simplex kèm Platt calibration để trả về xác suất trung bình 0,016599 sát tỷ lệ thật. Nguồn: V3\_Research\_archived\_as\_V2\_original.ipynb cells 6, 7, 9, 11, 17, 19; V3\_FINAL\_RESEARCH\_REPORT §2.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 12: Kiến trúc V3 — GLM Offset sạch & Cây nông 3-5 lá
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide12]{11. Kiến trúc V3: GLM Offset sạch \& Cây nông 3--5 lá}
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[node distance=4.5mm and 6mm]
+  \node[stagev3, text width=3.05cm] (tr) {
+    \textbf{Outer Train} (\(4/5\))\\
+    559.968 dòng\\
+    Chia 5 inner folds
+  };
+  \node[stagev3, text width=3.45cm, right=8mm of tr] (a3) {
+    \textbf{GLM \texttt{A3} (\texttt{C=1,0})}\\
+    Fit trên \(4/5\) inner train\\
+    (2 seeds \texttt{42, 2026})
+  };
+  \node[stage, text width=3.45cm, right=16mm of a3] (off) {
+    \textbf{Margin sạch \(m(x)\)} \\
+    (\(\eta_{\text{off}}=1{,}0\), ngoài mẫu)\\
+    \(z = m(x) + F_{\text{tree}}(x)\)
+  };
+  \node[stagev3, text width=3.85cm, right=22mm of off] (res) {
+    \textbf{Cây phần dư (Offset)}\\
+    \texttt{B5/B6} (LGB 4 lá, 0,950812)\\
+    \texttt{C2} (XGB 5 lá, \textbf{0,9508547})\\
+    \texttt{D2} (CAT depth=3, 0,950755)
+  };
+  \draw[arrowv3] (tr) -- (a3);
+  \draw[arrowv3] (a3) -- node[above,lab,yshift=1.5pt]{OOF nội} (off);
+  \draw[arrowv3] (off) -- node[above,lab,yshift=1.5pt]{\texttt{init\_score}\\\texttt{base\_margin}} (res);
+\end{tikzpicture}}
+
+\vspace{3.5mm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Cơ chế song hành: Offset vs Standalone}
+      \begin{itemize}
+        \item \textbf{Nhóm Offset (\texttt{B5, B6, C2, D2}):} mượn nền cộng từ \texttt{A3}, cây chỉ học phần tương tác phi tuyến còn thiếu (\texttt{C2} đạt \textbf{0,9508547}).
+        \item \textbf{Nhóm Standalone (\texttt{B2, B3, C0, D1}):} học độc lập từ 0 để bổ sung góc nhìn phân nhánh khác hẳn.
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \begin{column}{0.49\textwidth}
+    \begin{alertblock}{Vì sao cây nông 3--5 lá thắng các thiết lập khác?}
+      \begin{itemize}
+        \item \textbf{Cây sâu \texttt{B4} (6 lá):} rớt xuống \(0{,}95031\) (kém xa \texttt{B2} 3 lá \(0{,}95067\)) do overfit nhãn dương hiếm.
+        \item \textbf{Cấm offset in-sample / nén \(\eta_{\text{off}}=0{,}85\):} làm lệch prior \(1{,}67\% \rightarrow 3\%\), khiến cây phần dư dừng sớm ở \(9\text{--}48\) vòng.
+      \end{itemize}
+    \end{alertblock}
+  \end{column}
+\end{columns}
+
+\speak{Đột phá kiến trúc quan trọng nhất của V3 là cơ chế GLM offset sạch. Ở mỗi outer fold, V3 chia thêm 5 inner fold để huấn luyện GLM A3 và lấy vector margin ngoài mẫu làm điểm xuất phát cộng vào log-odds cho ba họ cây boosting LightGBM, XGBoost và CatBoost. Nhờ vậy, các cây chỉ cần rất nông từ 3 đến 5 lá để tập trung cắt phần tương tác phi tuyến mà GLM còn sót, giúp C2 XGBoost đạt 0,9508547 — cao nhất trong toàn bộ 10 thành viên. Song song với đó, bốn mô hình standalone vẫn được giữ lại để duy trì độ đa dạng. Thực nghiệm cũng cho thấy nếu tăng số lá lên sâu hơn như B4 hay nén hệ số offset xuống 0,85 thì hiệu năng đều sụt mạnh. Nguồn: V3 cells 9--15; v3\_manifest\_original.json; V3\_FINAL\_RESEARCH\_REPORT §§4.1--4.3.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 13: Phân tích trọng số & đa dạng 10 thành viên V3
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide13]{12. Phân tích trọng số \& Đa dạng 10 thành viên V3}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.44\textwidth}
+    \begin{block}{Bài học thú vị về đa dạng họ mô hình}
+      \begin{itemize}
+        \item \textbf{Tương quan nhóm Offset rất cao:} \texttt{B5, B6, C2, D2} dùng chung nền \texttt{A3} nên Spearman đạt \(>0{,}999\).
+        \item \textbf{Nghịch lý tích cực của \texttt{D1} CatBoost:} có OOF đơn lẻ thấp nhất (\textbf{0,9498938}) nhưng được giao trọng số cao thứ hai (\textbf{13,27\%})!
+        \item \textbf{Lý do:} cây đối xứng của CatBoost độc lập chỉ tương quan khoảng \(0{,}970\) với nhóm còn lại, bổ sung sai số khác biệt cho bộ ghép \texttt{simplex\_stdlogit}.
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \begin{column}{0.53\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=5.5cm,keepaspectratio]{figures/fig4_v3_weights_corr.png}
+  \end{column}
+\end{columns}
+
+\speak{Nhìn vào biểu đồ trọng số simplex và ma trận tương quan bên phải, chúng ta rút ra một trực giác rất hay của ensemble learning. Bốn thành viên cùng dùng GLM offset có điểm đơn lẻ cao nhất, nhưng vì chia sẻ chung một nền tuyến tính nên tương quan giữa chúng lên tới hơn 0,999. Ngược lại, D1 CatBoost học độc lập có điểm đơn lẻ thấp nhất trong 10 thành viên chỉ 0,9498938, nhưng độ tương quan với các nhánh khác giảm xuống quanh 0,970. Kết quả tối ưu L2 đã tự động trao cho D1 tới 13,27\% trọng số vì nó cung cấp đúng nguồn đa dạng mà các cây kia thiếu. Nguồn: V3\_final\_ensemble\_summary\_original.json; v3\_manifest\_original.json.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 14: Kết quả kiểm định V3 & nút thắt dữ liệu dẫn sang V5.1
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide14]{13. Kết quả kiểm định V3 \& Nút thắt dữ liệu}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.53\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=5.1cm,keepaspectratio]{figures/fig3_v1_v3_folds.png}
+    \par\smallskip
+    {\footnotesize\color{FJMuted}Public LB V3: \textbf{0,95092} (\(+2{,}3\text{ bp}\) so với V1 \textbf{0,95069}) · Private LB: \missingdata}
+  \end{column}
+  \begin{column}{0.44\textwidth}
+    \begin{exampleblock}{Kết quả kiểm định thuyết phục}
+      \begin{itemize}
+        \item OOF gộp đạt \textbf{0,9510771} (\textbf{+1,78 bp} vs V1), thắng tuyệt đối \textbf{5/5 folds} (bootstrap \(p=0{,}0080\)).
+        \item Kiểm chứng phân hoạch phụ \texttt{seed=7} giữ ổn định ở \textbf{0,9510790}.
+      \end{itemize}
+    \end{exampleblock}
+    \begin{alertblock}{Nút thắt mở đường sang V5.1}
+      \begin{itemize}
+        \item Khi đánh giá 5-fold CV, mỗi mô hình chỉ được fit trên \textbf{72--80\%} tập train (hoặc trích thêm 10\% early stopping).
+        \item Mất 20--28\% mẫu khiến bảng TE cho các khóa \texttt{exact/digit} hiếm bị loãng \(\Rightarrow\) gợi ý \textbf{Full Refit 100\%} ở V5.1.
+      \end{itemize}
+    \end{alertblock}
+  \end{column}
+\end{columns}
+
+\speak{V3 chứng minh hiệu quả vượt trội một cách rất ổn định: thắng Frozen V1 ở cả 5 trên 5 fold, nâng OOF lên 0,9510771 tức cộng 1,78 bp với p-value bootstrap 0,0080, kiểm tra trên hạt giống chia meta khác vẫn đạt 0,9510790 và đẩy Public LB từ 0,95069 lên 0,95092. Tuy vậy, chính quy trình cross-validation 5 fold lại để lộ một hạn chế tự nhiên: lúc xuất dự đoán trên tập test, mỗi mô hình con của V3 mới chỉ nhìn thấy 72 đến 80\% dữ liệu huấn luyện do mất một phần làm validation và early stopping. Với bài toán dựa nhiều vào Target Encoding cho hàng chục nghìn giá trị chính xác hiếm, việc mở lại đủ 100\% tập train cho bước suy luận cuối là động lực trực tiếp tạo ra phiên bản V5.1. Nguồn: V3\_final\_ensemble\_summary\_original.json; V3\_README\_archived\_as\_V2\_original.md §2; V51\_EndToEnd §13.}
+\end{frame}

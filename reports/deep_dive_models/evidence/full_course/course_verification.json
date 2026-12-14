@@ -1,0 +1,812 @@
+{
+  "status": "PASS",
+  "source_claims_rechecked": 45,
+  "verbatim_code_blocks": 13,
+  "checks": [
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\00_model_inventory.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\99_verification_log.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\README.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\inventory_audit.json",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_manifest.json",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\labs\\inspect_sources.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\labs\\verify_inventory.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\smoke\\smoke_baseline_grandmaster.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\smoke\\smoke_candidate_probability_80_20.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\smoke\\smoke_diagnostics.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\smoke\\smoke_stdout.txt",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\smoke\\smoke_submission.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\baseline00_code.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\build_v3_notebook.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\experiments.jsonl",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_a4_b6.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_a_glm.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_b_lgb.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_c_xgb.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_d_cat_ebm.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\exp_e_ensemble.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V1_code.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V3_code.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\v3_engine.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\v3_manifest.json",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\v3_tree_features.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\V51_code.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\reports\\deep_dive_models\\evidence\\source_views\\winning_tree_fe_flags.json",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\AGENTS.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\START_HERE.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\references\\V5_01_Full_Refit.ipynb",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V1_Frozen_original.ipynb",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\outputs\\v3_to_v51_lineage_20261213\\sources\\V3_Research_archived_as_V2_original.ipynb",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\kaggle_inputs\\gm_test.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "protected unchanged: D:\\Antigravity_S6E11\\kaggle_inputs\\v51_refit_test.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: V1 khai báo 5 outer folds",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: V1 khóa seed chia outer folds bằng 42",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: V1 XGBoost dùng ba seed 7, 42, 2026",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: GLM V1 dùng TargetEncoder sklearn smooth=50, cv=5",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: GLM V1 dùng LogisticRegression C=1, max_iter=500",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Spline V1 được fit trước CV trên merchant risk của train+test",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: LightGBM V1 đặt số lá theo 2 mũ depth",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: XGBoost V1 bỏ 10% outer train theo seed khi fit",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: XGBoost V1 xuất margin để lấy trung bình",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: V1 có trọng số rank blend 45/35/20",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: V1 dùng gate bootstrap để chọn tri-model hoặc fallback 50/50",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Output V1 là blend percentile rank",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Thành viên A3 V3 gọi recipe A1 với C=1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: A4 V3 gọi recipe A4 với C=0,5",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: GLM V3 có spline cubic uniform 10 knots",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: GLM V3 có spline cubic quantile 7 knots",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Margin train V3 được dựng qua inner folds",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: B2 V3 là LightGBM 3 lá, 2800 vòng",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: B3 V3 là LightGBM 4 lá, 2200 vòng",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: B5 V3 dùng tập con seed của B6",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: LightGBM offset cộng lại GLM margin khi dự đoán",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: C0 V3 là XGBoost lossguide tối đa 3 lá",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: C2 V3 truyền GLM margin vào DMatrix",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: D1 V3 là CatBoost depth 3, lr 0,03",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: D2 V3 truyền GLM baseline qua Pool",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Simplex V3 dùng optimizer SLSQP của SciPy",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Fit simplex V3 còn tối ưu scale a và intercept b",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Hàm simplex V3 chỉ trả lại vector trọng số",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: V3 chọn cách ensemble theo OOF đã tính",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Platt V3 là logistic regression một đầu vào C=10",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: V3 yêu cầu slope calibration dương",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Notebook V5.1 mặc định chạy TASK refit",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Meta V5.1 đổi riêng B2/B3 từ probability sang logit",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Meta V5.1 fit weights từ OOF V3",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: V5.1 dùng cùng dạng Platt calibration",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Margin full V5.1 dùng hai inner seeds khi FULL",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Số vòng V5.1 bằng round của 1,10 nhân median pilot",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: V5.1 tái dùng prediction B6 để dựng B5",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: V5.1 giữ nguyên OOF V3 và thay phần test bằng full refit",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Nhánh refit V5.1 return trước all_variants",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: D3 thực sự là HistGradientBoosting sklearn, không phải EBM interpret",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: V3 research có logistic stacking thay thế simplex",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: V3 research có greedy hill climbing trọng số",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: V3 research có Gaussian rank transform",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source claim: Pruning research cho phép loại thành viên nếu delta ít nhất -3e-6",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "at least30 sourced claims",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "fresh toy numbers equal stored JSON",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "logistic gradient independently finite-differenced",
+      "status": "PASS",
+      "detail": -0.5000000000143778
+    },
+    {
+      "name": "one logistic step reduces BCE",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "TE unseen group equals prior",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "TE own-label mutation assertion executed",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "leaf optimum has zero finite-difference derivative",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "best split has maximal saved gain",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "three final leaves cover each toy row once",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "histogram aggregates gradient and Hessian",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "symmetric tree has four distinct leaf ids",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "simplex weights feasible",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "saved simplex steps do not increase objective",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "apply features cannot change fit normalization",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "apply features cannot change fitted simplex",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "apply features cannot change fitted Platt or logistic",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "positive Platt keeps all toy ranks",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "probability versus logit average differ",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "rounds exercise from five real pilots equals2543",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "toy selector has eight finite outputs",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eleven teaching chapters",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "13 required sections: 01_logistic_glm.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "4–6 misconceptions: 01_logistic_glm.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "verbatim source excerpt: 01_logistic_glm.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "13 required sections: 02_lightgbm.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "4–6 misconceptions: 02_lightgbm.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "verbatim source excerpt: 02_lightgbm.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "13 required sections: 03_xgboost.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "4–6 misconceptions: 03_xgboost.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "verbatim source excerpt: 03_xgboost.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "13 required sections: 04_catboost.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "4–6 misconceptions: 04_catboost.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "verbatim source excerpt: 04_catboost.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "13 required sections: 05_histgbdt_research.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "4–6 misconceptions: 05_histgbdt_research.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "verbatim source excerpt: 05_histgbdt_research.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "13 required sections: 06_target_encoding_splines.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "4–6 misconceptions: 06_target_encoding_splines.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "verbatim source excerpt: 06_target_encoding_splines.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "13 required sections: 07_rank_seed_fold_blends.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "4–6 misconceptions: 07_rank_seed_fold_blends.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "verbatim source excerpt: 07_rank_seed_fold_blends.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "13 required sections: 08_simplex_meta.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "4–6 misconceptions: 08_simplex_meta.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "verbatim source excerpt: 08_simplex_meta.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "verbatim source excerpt: 08_simplex_meta.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "13 required sections: 09_platt_calibration.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "4–6 misconceptions: 09_platt_calibration.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "verbatim source excerpt: 09_platt_calibration.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "13 required sections: 11_logistic_meta_research.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "4–6 misconceptions: 11_logistic_meta_research.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "verbatim source excerpt: 11_logistic_meta_research.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "13 required sections: 12_selectors_and_rounds.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "4–6 misconceptions: 12_selectors_and_rounds.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "verbatim source excerpt: 12_selectors_and_rounds.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "verbatim source excerpt: 12_selectors_and_rounds.md",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Q question/answer coverage",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "E question/answer coverage",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "W question/answer coverage",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eleven cheat sheets",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "three separate Mermaid pipelines",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "no unresolved template placeholders",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "all lab/build scripts parse",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "fresh CPU process lab01_glm_te_splines.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "fresh CPU process lab02_boosting_histogram.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "fresh CPU process lab03_symmetric_tree.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "fresh CPU process lab04_meta_calibration.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "fresh CPU process lab05_selector.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "eight real OOF rows with verified labels; no AUC fit",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "real test trace has ten consistent members",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Markdown local links and anchors",
+      "status": "PASS",
+      "detail": []
+    }
+  ],
+  "actual_full_model_training": "NOT_RUN",
+  "toy_fit_rows": 6,
+  "toy_apply_rows": 2,
+  "toy_raw_rows": 8,
+  "scripts_fresh_cpu": [
+    {
+      "script": "lab01_glm_te_splines.py",
+      "exit": 0,
+      "elapsed_seconds": 0.19568270002491772
+    },
+    {
+      "script": "lab02_boosting_histogram.py",
+      "exit": 0,
+      "elapsed_seconds": 0.19866160000674427
+    },
+    {
+      "script": "lab03_symmetric_tree.py",
+      "exit": 0,
+      "elapsed_seconds": 0.19028049998451024
+    },
+    {
+      "script": "lab04_meta_calibration.py",
+      "exit": 0,
+      "elapsed_seconds": 0.2005487999995239
+    },
+    {
+      "script": "lab05_selector.py",
+      "exit": 0,
+      "elapsed_seconds": 0.20200250000925735
+    }
+  ],
+  "real_trace": 699960,
+  "real_oof_rows": 8,
+  "real_auc_recomputed": false,
+  "docx": {
+    "status": "SKIP",
+    "reason": "pandoc not on PATH; no install"
+  },
+  "available_packages": {
+    "numpy": true,
+    "pandas": true,
+    "scipy": false,
+    "sklearn": false,
+    "lightgbm": false,
+    "xgboost": false,
+    "catboost": false
+  },
+  "elapsed_seconds_before_packaging": 1.6295987000048626,
+  "markdown_local_links_checked": 605,
+  "total_checks": 151
+}

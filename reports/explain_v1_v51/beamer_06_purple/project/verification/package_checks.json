@@ -1,0 +1,398 @@
+{
+  "scope": "Kit compliance, native chart values, 15 rendered PDF pages, visual review, source preservation and ZIP integrity. No model training.",
+  "pages": 15,
+  "reference_sha256": "ce34cb3df8868d962a019dc233a32bad2fdbc0a82324d108286768a96f73c68c",
+  "kit_sha256": "ee2856d368221aecff609f4d65e1e10c53357bbb6b8c92b9f96965ac52c6fccc",
+  "pdf_sha256": "f7c42088e0f9b1754c906c53cfe65cba1b2e485962d593bef892c47df8a3c47a",
+  "source_sha256": {
+    "main.tex": "c37ff44882e87a66b70553db6dbe3ae7a50552ba4f30c4ba938df1181be390ec",
+    "theme_purple.tex": "0af8c68b8c62779042fa16a55e0e79e14581a97951600d9ff91b24a177f3db8d"
+  },
+  "checks": [
+    {
+      "check": "Kit source and bundled copy unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Exactly 15 kit rows, 15 frames, 15 rendered PDF pages",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Frame order follows kit01 through kit15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "No extra cover or appendix frames",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "All frames have speaking cues and sources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "30 Q&A and 8 unsupported-claim items retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "10-minute and 5-minute scripts retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Kit slide 01 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 02 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 03 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 04 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 05 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 06 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 07 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 08 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 09 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 10 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 11 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 12 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 13 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 14 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Kit slide 15 required content visible",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Footer page number 1/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 2/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 3/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 4/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 5/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 6/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 7/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 8/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 9/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 10/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 11/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 12/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 13/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 14/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Footer page number 15/15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Slide9 includes both native charts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Slide12 includes pilot rounds table and sigmoid curve",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Slide13 leaves V5.1 OOF absent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Every page matches reference 16:9 dimensions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reference purple palette retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Matching Latin Modern Sans font embedded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "No off-page text characters in rendered PDF",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "No overfull boxes or missing visible font glyphs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "All 15 pages visually reviewed at current PDF hash",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_01.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_02.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_03.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_04.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_05.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_06.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_07.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_08.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_09.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_10.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_11.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_12.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_13.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_14.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Reviewed page image unchanged: slide_15.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Weights backing data match manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "All correlation values match verified full-OOF matrix",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Fold chart matches saved V1/V3 AUC",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Public/OOF CSV keeps exact recorded scopes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Kit PNG unchanged: 01_cv_public.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Kit PNG unchanged: 02_v3_weights.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Kit PNG unchanged: 03_v3_oof_correlation.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Kit PNG unchanged: 04_v1_v3_folds.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Local TeX input exists: theme_purple.tex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Local TeX input exists: data/generated.tex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Local TeX input exists: data/correlation_tikz.tex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "No remote inputs or shell escape",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Earlier source and delivery files unchanged",
+      "passed": true,
+      "detail": {
+        "protected": 460,
+        "changed": []
+      }
+    },
+    {
+      "check": "User PDF reference unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": 75,
+  "failed": 0,
+  "compile_note": "XeTeX/PGF emitted numeric nullfont internal warnings. Required visible text and all numbers were checked in the PDF and rendered pages.",
+  "compiler_warning_count": 44,
+  "zip_main_at_root": true,
+  "zip_crc_passed": true,
+  "zip_members_match_sources": true
+}

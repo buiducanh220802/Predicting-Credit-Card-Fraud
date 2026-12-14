@@ -1,0 +1,75 @@
+{
+  "template_path": "D:\\Antigravity_S6E11\\FJCAI2027-Template.zip",
+  "template_sha256": "6704840815c757a70c051cddeb89cc7b35a41995a8ce40d72d16aa79efae2bfe",
+  "template_members": {
+    "ex.jpg": "f7576a8a64d7ea3be52673519f887f3570eb941906b3f72eeca2f2290d78571b",
+    "FJCAI2027_Template_LaTeX.tex": "7b1c49c3c5e910bdc289d9f89dd4974e1f981832fcb2056fdeec1c2544b1e46f",
+    "FJCAI2027_Template_MSWord.docx": "b81babb0bd8667b92913250f8b5934ef0beece75533f6e7076ca5f1a25657570",
+    "IEEEtran.cls": "4fe32d4d960c1837fa06383a0c7ce8ab64820d1db2b7f9480f8a520e0787919b"
+  },
+  "class_file_copied_unmodified": true,
+  "original_template_tex_copied_unmodified": true,
+  "scope": "Canonical V1/V3/V5.1 report, with failed-branch evidence and technical appendices",
+  "language": "Vietnamese",
+  "engine": "XeLaTeX",
+  "paper": "A4",
+  "class_options": [
+    "9pt",
+    "conference",
+    "a4paper",
+    "compsocconf"
+  ],
+  "layout_from_template": {
+    "top_cm": 2.7,
+    "bottom_cm": 5.4,
+    "left_cm": 2.72,
+    "right_cm": 2.85,
+    "headsep_cm": 0.7,
+    "headheight_cm": 1,
+    "footskip_cm": 1,
+    "voffset_cm": -0.74
+  },
+  "no_model_training": true,
+  "extracted_sources": {
+    "evidence/screens/V4.1_screen.json": {
+      "archive": "version/Submit_V4/outputs/V4.1.zip",
+      "member": "full/V4.1/V4.1_screen.json",
+      "sha256": "4f1db3e89ea5edbef8a44a969fbdb8351a79f7e44c7ba03488af541dcfa7050a"
+    },
+    "evidence/screens/V4.2_screen.json": {
+      "archive": "version/Submit_V4/outputs/V4.2.zip",
+      "member": "full/V4.2/V4.2_screen.json",
+      "sha256": "3eb8b8b587edaeadcfbb19912082e56cf09ebe6599d7ee317fbd7036f5ad8caf"
+    },
+    "evidence/screens/V4.3_screen.json": {
+      "archive": "version/Submit_V4/outputs/V4.3.zip",
+      "member": "full/V4.3/V4.3_screen.json",
+      "sha256": "1c95470c4f09009210e6b30dc575dc9829bd9e168920067d19a8f8b5c928db0e"
+    },
+    "evidence/screens/V4.4_screen.json": {
+      "archive": "version/Submit_V4/outputs/V4.4.zip",
+      "member": "full/V4.4/V4.4_screen.json",
+      "sha256": "78539e7da33566ed7c61e5f471569582623d318f759e080985b1e7dc23f551a6"
+    },
+    "evidence/refit/refit.json": {
+      "archive": "version/Submit_V5/Output/V5.1.zip",
+      "member": "s6e11_v5/full/refit/refit.json",
+      "sha256": "57d9e82a1f3b9054cc1165196a263f2db23b47c316323ecfc0abbaf7eab62dc2"
+    },
+    "evidence/refit/rounds_5fold.csv": {
+      "archive": "version/Submit_V5/Output/V5.1.zip",
+      "member": "s6e11_v5/full/refit/rounds_5fold.csv",
+      "sha256": "f80e93fccda2e169a06d0b60cf52c0a9d0aadc1087d82abb03691f88abb7b08c"
+    },
+    "evidence/screens/V5.2_pair_screen.json": {
+      "archive": "version/Submit_V5/Output/V5.2.zip",
+      "member": "s6e11_v5/full/residual/pair_screen.json",
+      "sha256": "97592257960f28f556432107741d7abd87ac3058753fbf30e1d10de1b9b505d0"
+    },
+    "evidence/screens/V6_screening.csv": {
+      "archive": "version/Submit_V6/outputs/v6.zip",
+      "member": "s6e11_v6/run_k6_csins/screening.csv",
+      "sha256": "265d28eb7f42b6abe6169394ffa39b29c948723724b2a0d25e3f219b2f636664"
+    }
+  }
+}

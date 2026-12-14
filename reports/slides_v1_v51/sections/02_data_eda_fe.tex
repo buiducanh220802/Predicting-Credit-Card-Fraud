@@ -1,0 +1,144 @@
+% ==============================================================================
+% Phần 2: Dữ liệu đầu vào, EDA tổng quan, Feature Engineering & Giao thức (Slides 4–7)
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% Slide 4: Dữ liệu đầu vào & cấu trúc 24 đặc trưng gốc
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide04]{3. Dữ liệu đầu vào \& Cấu trúc 24 đặc trưng}
+\vspace*{-2.5mm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Tóm tắt quy mô bảng dữ liệu}
+      \begin{itemize}
+        \item \textbf{Train:} \textbf{699.960} dòng (\texttt{id} \(0\text{--}699959\)), nhãn \texttt{is\_fraud}.
+        \item \textbf{Test:} \textbf{299.984} dòng (\texttt{id} \(699960\text{--}999943\)).
+        \item \textbf{Độ sạch:} \textbf{0} ô thiếu dữ liệu ở cả hai tập.
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \begin{column}{0.49\textwidth}
+    \begin{block}{Phân loại 24 đặc trưng đầu vào}
+      \begin{itemize}
+        \item \textbf{13 biến số:} số tiền, tuổi, khoảng cách, điểm rủi ro.
+        \item \textbf{5 biến phân loại:} ngành hàng, thẻ, xác thực, kênh.
+        \item \textbf{6 cờ nhị phân:} ngoại tệ, VPN, lệch IP, lừa đảo AI.
+      \end{itemize}
+    \end{block}
+  \end{column}
+\end{columns}
+
+\vspace{1.2mm}
+\centering\footnotesize
+{\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}L{3.2cm}L{10.8cm}@{}}
+  \toprule
+  \textbf{Nhóm nghiệp vụ} & \textbf{Các biến tiêu biểu \& khoảng giá trị quan sát trên train} \\
+  \midrule
+  \textbf{Tài chính \& Tài khoản} & \texttt{amount\_usd} (\(1{,}00\text{--}6.872{,}69\)), \texttt{account\_balance\_usd} (\(58{,}25\text{--}99.701\)), \texttt{card\_age\_months}, \texttt{customer\_age} (\(18\text{--}81\)). \\
+  \textbf{Hành vi \& Tần suất} & \texttt{velocity\_score} (\(0\text{--}72{,}9\)), \texttt{txn\_count\_last\_24h} (\(0\text{--}11\)), \texttt{hours\_since\_last\_txn}, \texttt{cvv\_retry\_count} (\(0\text{--}3\)), \texttt{distance\_from\_home\_km}. \\
+  \textbf{Thương nhân \& Ngữ cảnh} & \texttt{merchant\_risk\_score} (\(0\text{--}100\)), \texttt{merchant\_category} (12 loại), \texttt{auth\_method} (5 loại), \texttt{channel} (5), \texttt{device\_type} (8). \\
+  \textbf{6 cờ cảnh báo nhị phân} & \texttt{is\_foreign\_transaction}, \texttt{is\_new\_merchant}, \texttt{used\_vpn}, \texttt{ip\_country\_mismatch}, \texttt{billing\_shipping\_mismatch}, \texttt{is\_ai\_generated\_scam\_attempt}. \\
+  \bottomrule
+\end{tabular}}
+
+\speak{Dữ liệu đầu vào rất sạch về mặt kỹ thuật: toàn bộ 699.960 dòng train và 299.984 dòng test có đúng 24 đặc trưng gốc sau khi bỏ cột id, hoàn toàn không có giá trị bị khuyết. Trong đó gồm 13 biến số liên tục hoặc đếm, 5 biến phân loại ít hạng mục và 6 cờ nhị phân phản ánh các dấu hiệu bất thường khi quẹt thẻ hoặc thanh toán trực tuyến. Nguồn: data/train.csv; data/test.csv (đọc kiểm trực tiếp toàn bộ dòng).}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 5: EDA tổng quan — các tín hiệu mạnh và biến phẳng
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide05]{4. EDA tổng quan: Tín hiệu gian lận mạnh nhất}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.43\textwidth}
+    \begin{block}{3 phát hiện cốt lõi từ dữ liệu thật}
+      \begin{enumerate}
+        \item \textbf{Cờ rủi ro phân tầng cực gắt:} \texttt{cvv\_retry\_count = 2} có tỷ lệ fraud \textbf{41,73\%} (gấp 25 lần nền); \texttt{ip\_country\_mismatch} đạt \textbf{16,50\%}; \texttt{is\_ai\_generated\_scam\_attempt} đạt \textbf{15,22\%}.
+        \item \textbf{Xác thực quyết định độ an toàn:} \texttt{No Authentication} tăng lên \textbf{6,44\%}, trong khi \texttt{Biometric} hạ xuống chỉ còn \textbf{0,50\%}.
+        \item \textbf{Nhiều biến phân loại gần như phẳng:} \texttt{channel} (\(1{,}55\%\text{--}1{,}74\%\)), \texttt{device\_type} (\(1{,}70\%\text{--}1{,}73\%\)) và \texttt{time\_of\_day\_hour} không tách mạnh đơn lẻ \(\Rightarrow\) buộc phải khai thác tương tác và chữ số.
+      \end{enumerate}
+    \end{block}
+  \end{column}
+  \begin{column}{0.54\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=5.75cm,keepaspectratio]{figures/fig0_eda_signals.png}
+  \end{column}
+\end{columns}
+
+\speak{Khi quét tỷ lệ gian lận thực tế trên toàn bộ 699.960 giao dịch, chúng ta thấy sự phân hóa rất mạnh. Nhóm cờ cảnh báo như thử sai CVV hai lần lên tới 41,73\% gian lận, sai lệch IP quốc gia là 16,50\%, và lừa đảo tạo bởi AI là 15,22\%; ngược lại nhóm giao dịch xác thực sinh trắc học chỉ có 0,50\% rủi ro. Nhưng đáng chú ý hơn là nhiều biến tưởng chừng quan trọng như kênh giao dịch hay loại thiết bị lại phẳng lỳ quanh mức 1,6 đến 1,7\%. Chính điều đó gợi ý bài toán này không thể chỉ trông vào đặc trưng đơn lẻ, mà cần xử lý các điểm gãy phi tuyến và khai thác chi tiết từng chữ số, tương tác. Nguồn: data/train.csv (699.960 dòng, fig0\_eda\_signals.png).}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 6: EDA đuôi MRS & Kỹ thuật Feature Engineering
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide06]{5. Đuôi MRS phi đơn điệu \& Feature Engineering}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.51\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=5.15cm,keepaspectratio]{figures/fig2_mrs_tail.png}
+    \par\smallskip
+    {\footnotesize\color{FJMuted}90\% mẫu có \texttt{merchant\_risk\_score} \(\le 51{,}6\); vùng \((70,100]\) biến động \(15{,}52\% \rightarrow 4{,}14\% \rightarrow 7{,}20\%\).}
+  \end{column}
+  \begin{column}{0.46\textwidth}
+    \begin{block}{4 trụ cột Feature Engineering}
+      \begin{itemize}
+        \item \textbf{Spline kép (Uniform + Quantile):} đặt nút đều trên dải \([0,100]\) của MRS và \texttt{velocity} để bắt vùng đuôi ít mẫu nhưng đổi chiều gấp.
+        \item \textbf{Hệ khóa chữ số (\texttt{float64}):} tách giá trị chính xác (\texttt{exact}), phần nguyên (\texttt{int}), phần lẻ (\texttt{dec}) và tiền tố \texttt{lead2}.
+        \item \textbf{Tần suất \& Tỉ lệ nhóm:} thêm \texttt{bin-freq} và độ lệch tương đối theo thương nhân (\texttt{merchant-rel}).
+        \item \textbf{Target Encoding làm trơn \(m\)-estimate:} giữ tín hiệu các giá trị chính xác lặp lại cao mà không quá khớp mẫu hiếm.
+      \end{itemize}
+    \end{block}
+  \end{column}
+\end{columns}
+
+\speak{Phát hiện đắt giá nhất trong EDA nằm ở biến merchant risk score bên trái. Có tới 90\% giao dịch mang điểm dưới 51,6, nhưng ở 10\% đuôi còn lại tỷ lệ gian lận hoàn toàn không tăng đều: nó vọt lên 15,52\% ở khoảng (70,80], rồi bất ngờ rơi mạnh xuống 4,14\% ở (80,90] trước khi hồi nhẹ lên 7,20\% ở (90,100]. Bức tranh phi đơn điệu đó dẫn tới bốn trụ cột Feature Engineering ở bên phải: phối hợp spline đều và spline phân vị, trích hệ khóa chữ số chuẩn float64 để không làm méo phần thập phân, thêm tần suất giỏ và tỷ lệ theo nhóm, cuối cùng đưa qua Target Encoding làm trơn. Nguồn: data/train.csv (MRS bins, q90=51,6); V3 cells 6, 9, 11.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 7: Giao thức chia dữ liệu & Kiểm soát rò rỉ nhãn
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide07]{6. Giao thức chia dữ liệu \& Kiểm soát rò rỉ nhãn}
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[node distance=5mm and 7mm]
+  \node[stage, text width=3.85cm] (outer) {
+    \textbf{Lớp 1: Outer 5-Fold CV}\\
+    \texttt{StratifiedKFold(5, seed=42)}\\
+    559.968 train / 139.992 val mỗi fold
+  };
+  \node[stagev3, text width=4.35cm, right=20mm of outer] (innerte) {
+    \textbf{Lớp 2: Inner Out-of-Fold TE}\\
+    Trừ cả nhóm cùng hoán vị khi tính \((s_k, n_k)\)\\
+    Kiểm label-flip: \texttt{maxdiff = 0}
+  };
+  \node[stagev51, text width=4.15cm, right=20mm of innerte] (offset) {
+    \textbf{Lớp 3: Inner 5-Fold Offset}\\
+    Sinh margin GLM ngoài mẫu cho cây phần dư\\
+    Cấm tuyệt đối dùng margin in-sample
+  };
+  \draw[arrow] (outer) -- node[above,lab,yshift=1.5pt]{fit trong\\\texttt{fit\_rows}} (innerte);
+  \draw[arrowv3] (innerte) -- node[above,lab,yshift=1.5pt]{hoán vị\\độc lập} (offset);
+\end{tikzpicture}}
+
+\vspace{3.5mm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Kỷ luật so sánh công bằng}
+      \begin{itemize}
+        \item Mọi phép biến đổi phụ thuộc nhãn (\texttt{TE}, \texttt{scaler}, \texttt{spline}, \texttt{Platt}) phải \texttt{fit} bên trong phần train của từng fold.
+        \item Chỉ so cấu hình mới trên \textbf{đúng ID, fold và seed} với đối chứng nền.
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \begin{column}{0.49\textwidth}
+    \begin{block}{Cổng kiểm định khi thăng hạng nhánh mới}
+      \begin{itemize}
+        \item Phải tăng \textbf{OOF gộp (pooled AUC)} có ý nghĩa thống kê, đồng thời thắng \textbf{đa số fold} (mức độ ổn định \(\ge 4/5\)).
+        \item Kiểm tra toàn vẹn đầu ra: đủ 299.984 ID đúng thứ tự, hữu hạn trong \([0,1]\).
+      \end{itemize}
+    \end{block}
+  \end{column}
+\end{columns}
+
+\speak{Để mọi con số CV phản ánh đúng năng lực tổng quát, dự án áp dụng giao thức chống rò rỉ ba lớp. Lớp ngoài cùng cố định StratifiedKFold 5 fold seed 42 với 559.968 dòng train mỗi fold. Lớp thứ hai tính Target Encoding nội bộ bằng cách trừ luôn nhóm chứa dòng đang xét khi lấy tổng dương và tổng mẫu, bảo đảm nhãn của chính dòng đó không lọt vào đặc trưng. Lớp thứ ba tạo GLM offset trên 5 inner fold ngoài mẫu trước khi đưa sang các mô hình cây phần dư. Mọi thử nghiệm mới chỉ được thăng hạng khi tăng điểm OOF gộp lẫn thắng đa số fold trên cùng bộ chỉ số chia. Nguồn: AGENTS.md; V3 cells 6, 9, 11; 01\_overview.md.}
+\end{frame}

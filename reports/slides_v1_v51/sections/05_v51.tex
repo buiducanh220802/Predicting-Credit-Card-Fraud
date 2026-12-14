@@ -1,0 +1,161 @@
+% ==============================================================================
+% Phần 5: Version V5.1 — Full Refit 100% train, Kiến trúc & Kết quả (Slides 15–17)
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% Slide 15: Cải tiến ở V5.1 so với V3 — Mở 100% train & khóa vòng bằng pilot
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide15]{14. Cải tiến ở V5.1: Full Refit 100\% \& Khóa vòng pilot}
+\vspace*{-3.5mm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.42\textwidth}
+    \begin{block}{So sánh trực tiếp V3 CV vs V5.1 Refit}
+      \footnotesize\centering
+      {\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{0.92}
+      \begin{tabular}{@{}L{1.45cm}L{1.65cm}L{2.00cm}@{}}
+        \toprule
+        \textbf{Thành phần} & \tagv{ColV3}{V3 (5-fold)} & \tagv{ColV51}{V5.1 (Refit)} \\
+        \midrule
+        \textbf{Dữ liệu fit} & 72--80\% train & \textbf{100\% (699.960)} \\
+        \textbf{Số vòng cây} & ES 10\% / fix & \texttt{B2/B3} fix; \textbf{pilot \(\times 1{,}10\)} \\
+        \textbf{Margin GLM} & Nội trong 80\% & Inner 5-fold (\texttt{seed=115}) \\
+        \textbf{Tầng Meta} & OOF V3 (5-fold) & \textbf{Giữ OOF V3} \\
+        \bottomrule
+      \end{tabular}}
+    \end{block}
+    \vspace{-1mm}
+    \begin{block}{Bài toán khi bỏ tập validation}
+      \footnotesize
+      Không còn tập validation để dừng sớm, nên V5.1 chạy 5 fold pilot trước rồi chốt số vòng bằng \texttt{round(1,10} \(\times\) \texttt{median pilot)}.
+    \end{block}
+  \end{column}
+  \begin{column}{0.56\textwidth}
+    \centering
+    \includegraphics[trim=18 14 14 10,clip,width=\textwidth,height=5.7cm,keepaspectratio]{figures/fig5_v51_pilot_rounds.png}
+    \par\vspace{2pt}
+    {\footnotesize\color{FJMuted}Lấy trung vị giảm nhiễu khi \texttt{C2} dao động 74--1284 và \texttt{D2} 31--1553 vòng.}
+  \end{column}
+\end{columns}
+
+\speak{V5.1 cải tiến so với V3 bằng đúng một thay đổi có kiểm soát: giữ nguyên kiến trúc 10 thành viên và bộ đặc trưng V3, chỉ chuyển sang huấn luyện lại trên 100\% tập train gồm đủ 699.960 dòng. Tuy nhiên, khi học trên toàn bộ tập train thì không còn validation fold để dừng sớm tự động. Giải pháp của V5.1 là chạy trước 5 fold pilot, lấy trung vị số vòng tốt nhất rồi nhân thêm hệ số 1,10 để bù tương ứng lượng dữ liệu tăng thêm, chốt được số vòng cố định cho năm nhánh C0, B6, C2, D1 và D2; hai nhánh B2, B3 giữ nguyên mức cố định 2800 và 2200 vòng. Biểu đồ bên phải cho thấy lấy trung vị giúp tránh rủi ro khi C2 dao động từ 74 đến 1284 vòng và D2 dao động từ 31 đến 1553 vòng. Nguồn: V5\_01\_Full\_Refit.ipynb cells 3, 11, 12; V5.1.zip::rounds\_5fold.csv, rounds\_full.json.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 16: Kiến trúc End-to-End V5.1 & Kỷ luật chống OOF giả
+% ------------------------------------------------------------------------------
+\begin{frame}[fragile,t,label=slide16]{15. Kiến trúc End-to-End V5.1 \& Kỷ luật học Meta}
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[node distance=4.2mm and 5.5mm]
+  \node[stage, text width=2.45cm] (raw) {
+    \textbf{Raw CSV}\\
+    \(699.960 \times 24\)\\
+    \(299.984 \times 24\)
+  };
+  \node[stage, text width=2.55cm, right=5.5mm of raw] (kb) {
+    \textbf{93 Khóa}\\
+    Cây: 69 cột\\
+    GLM: 209/248
+  };
+  \node[stagev51, text width=3.55cm, right=5.5mm of kb] (fits) {
+    \textbf{78 Fits mới (100\% train)}\\
+    25 pilot + 10 inner A3\\
+    5 A3 + 5 A4 + 33 cây
+  };
+  \node[stagev51, text width=2.45cm, right=5.5mm of fits] (tnew) {
+    \textbf{Test Refit}\\
+    \(10 \times 299.984\)\\
+    (mean theo seed)
+  };
+
+  \node[stagev3, text width=3.45cm, below=7mm of kb, xshift=8mm] (bank) {
+    \textbf{Frozen V3 Bank}\\
+    Giữ nguyên OOF \texttt{bank[m][0]}\\
+    (\(10 \times 699.960\), kiểm SHA)
+  };
+  \node[stagev3, text width=3.35cm, right=7mm of bank] (meta) {
+    \textbf{Học Meta trên OOF V3}\\
+    \texttt{simplex\_stdlogit} L2\\
+    (\(w \ge 0, \sum w = 1\))
+  };
+  \node[stagev51, text width=3.15cm, right=7mm of meta] (cal) {
+    \textbf{Áp \& Platt Dương}\\
+    Kiểm \texttt{PLATT\_COEF > 0.0}\\
+    (\(\gamma > 0 \Rightarrow\) giữ AUC)
+  };
+  \node[stagev51, text width=2.55cm, right=7mm of cal] (csv) {
+    \textbf{Submission CSV}\\
+    \(299.984 \times 2\)\\
+    Mean: \textbf{0,016663}
+  };
+
+  \draw[arrow] (raw) -- (kb);
+  \draw[arrow] (kb) -- (fits);
+  \draw[arrow] (fits) -- (tnew);
+  \draw[arrowv3] (bank) -- (meta);
+  \draw[arrowv3] (bank.north east) -- node[right,lab,xshift=1mm]{margin pilot} (fits.south west);
+  \draw[arrow] (meta) -- (cal);
+  \draw[arrow] (tnew.south) -- (cal.north);
+  \draw[arrow] (cal) -- (csv);
+\end{tikzpicture}}
+
+\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \begin{block}{Vì sao không tự tính OOF từ mô hình 100\%?}
+      \begin{itemize}
+        \item Dự đoán lại tập train từ mô hình đã học 100\% sẽ bị \textbf{overfit in-sample}, phá hỏng bộ trộn meta và Platt scaling.
+        \item Cell 12 khóa cứng \texttt{bank[m][0]} (OOF sạch của V3) trong từ điển \texttt{changed}, chỉ thay phần dự đoán test mới.
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Điểm chốt trong \texttt{V5\_01\_Full\_Refit.ipynb} (cell 12)}
+\begin{lstlisting}
+changed = {m: (bank[m][0], np.mean(pred[m], axis=0))
+           for m in SHORT}
+_, t, _ = blend(changed)
+submission("submission_v5_full_refit.csv",
+           calibrated(base[0], t))
+\end{lstlisting}
+    \end{block}
+  \end{column}
+\end{columns}
+
+\speak{Sơ đồ end-to-end cho thấy V5.1 vận hành hai luồng phối hợp rất chặt chẽ. Nhánh trên thực hiện 78 lượt huấn luyện mới hoàn toàn trên 100\% tập train để sinh ra 10 vector dự đoán test mới. Nhánh dưới đọc lại bộ OOF sạch của V3 từ 21 file bank đã kiểm chứng, chuẩn hóa z-score, giải bài toán simplex có điều chuẩn L2 và kiểm định hệ số Platt dương PLATT\_COEF lớn hơn 0,0 để bảo toàn thứ hạng AUC, rồi mới áp công thức đó lên các vector test vừa refit. Như đoạn mã trong cell 12 bên dưới, việc giữ nguyên bank[m][0] ngăn tuyệt đối lỗi tạo OOF giả từ chính tập đã học hết 100\%. Đầu ra cuối có trung bình xác suất 0,016663. Nguồn: V5\_01\_Full\_Refit.ipynb cells 5, 12; V3 cell 19; v51\_refit\_test.csv.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% Slide 17: Kết quả V5.1 & khoảng trống phân tích cần minh bạch
+% ------------------------------------------------------------------------------
+\begin{frame}[t,label=slide17]{16. Kết quả V5.1 \& Đối chiếu chuỗi V1 \(\rightarrow\) V3 \(\rightarrow\) V5.1}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.50\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=5.0cm,keepaspectratio]{figures/fig1_cv_public.png}
+    \par\smallskip
+    {\footnotesize\color{FJMuted}Test V3 vs V5.1: Spearman \(= 0{,}999396\), MAE \(= 0{,}000576\).}
+  \end{column}
+  \begin{column}{0.47\textwidth}
+    \centering\small
+    \begin{tabular}{@{}lrrr@{}}
+      \toprule
+      \textbf{Phiên bản} & \textbf{OOF 5-fold} & \textbf{Public LB} & \textbf{Private LB} \\
+      \midrule
+      \tagv{ColV1}{V1} Frozen & 0,9508989 & 0,95069 & \missingdata \\
+      \tagv{ColV3}{V3} (V2) & \textbf{0,9510771} & 0,95092 & \missingdata \\
+      \tagv{ColV51}{V5.1} Refit & \textit{Không có riêng} & \textbf{0,95123} & \missingdata \\
+      \bottomrule
+    \end{tabular}
+    \vspace{2.5mm}
+    \begin{alertblock}{Hai điểm cần trung thực khi đọc kết quả V5.1}
+      \begin{itemize}
+        \item \textbf{Chưa có OOF riêng cho full refit:} không gán OOF \texttt{0,9510771} của V3 làm OOF của V5.1; số \texttt{0,94843} lịch sử thiếu tiêu đề cột nên vẫn giữ nhãn \missingdata.
+        \item \textbf{Giá trị bổ trợ cho Mốc B:} ghép 20\% V5.1 với 80\% GM A (0,95154) nâng Public lên \textbf{0,95162} (Spearman GM–V5.1 \(= 0{,}992828\)).
+      \end{itemize}
+    \end{alertblock}
+  \end{column}
+\end{columns}
+
+\speak{Trên bảng xếp hạng Public Leaderboard, lộ trình ba thế hệ ghi nhận bước tiến đều đặn và đáng kể: từ 0,95069 ở V1 lên 0,95092 ở V3, rồi tăng tiếp cộng 3,1 điểm cơ bản lên 0,95123 ở V5.1 Full Refit. Trên tập test, V5.1 vẫn giữ tương quan Spearman 0,999396 với V3 nhưng sự tinh chỉnh ở nhóm dữ liệu 100\% giúp nó đạt hiệu năng cao hơn và đóng góp trực tiếp 20\% vào bản phối Mốc B đạt 0,95162. Tuy nhiên, về mặt phương pháp luận, ta giữ nguyên ô OOF riêng của V5.1 là không có vì chính sách full refit chưa được bọc trong một lớp outer-nested độc lập, và cả ba mốc đều giữ nhãn thiếu số liệu cho Private LB. Nguồn: V6 cell 0; V5.1.zip::refit.json; outputs/v51\_model\_analysis\_20261212/audit.json; AGENTS.md.}
+\end{frame}

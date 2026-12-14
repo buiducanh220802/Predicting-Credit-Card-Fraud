@@ -137,10 +137,10 @@ V3 và release V2 có submission cùng byte, đã đối chiếu artifact.\par\v
   \end{column}
   \begin{column}{.33\textwidth}
     \paneltitle{Các cách biểu diễn}
-    Rủi ro theo nhóm, độ phổ biến và giá trị tương đối theo ngành hàng.\par\vspace{4mm}
+    TE theo nhóm, tần suất và mức tương đối theo ngành hàng.\par\vspace{3mm}
     \paneltitle{Phạm vi fit}
-    Học thống kê dùng nhãn trong phần train được phép.\par\vspace{3mm}
-    {\small\color{Slate}Spline V1 fit trên X train+test. V3 fit knots trong từng GLM fit scope.}
+    TE dùng nhãn train được phép.\par\vspace{3mm}
+    {\small\color{Slate}V3 fit spline theo từng GLM fit scope.}
   \end{column}
 \end{columns}
 \source{S01: cells6,12,14. S02: cells6,9,11}
@@ -160,7 +160,7 @@ C2 & XGBoost & Điều chỉnh trên điểm nền GLM\\
 D1 & CatBoost & Độc lập\\
 D2 & CatBoost & Điều chỉnh trên điểm nền GLM\\\bottomrule
 \end{tabular}
-\par\vspace{4mm}
+\par\vspace{2mm}
 {\color{Teal}\bfseries Offset: điểm cuối bằng điểm nền GLM cộng phần cây điều chỉnh}\par
 {\small\color{Slate}B5 lấy một phần các seed của B6. Mười đầu ra có thông tin chồng nhau.}
 \source{S02: cells9--15. S05: manifest, members}
@@ -196,7 +196,7 @@ D2 & CatBoost & Điều chỉnh trên điểm nền GLM\\\bottomrule
   \begin{column}{.65\textwidth}
     \begin{tikzpicture}
     \begin{axis}[width=9.2cm,height=5.2cm,xbar,bar width=7pt,
-      symbolic y coords={A3,A4,B2,B3,B5,B6,C0,C2,D1,D2},ytick=data,ydir=reverse,
+      symbolic y coords={A3,A4,B2,B3,B5,B6,C0,C2,D1,D2},ytick=data,y dir=reverse,
       xmin=0,xmax=21,xtick={0,5,10,15,20},xticklabel={\pgfmathprintnumber{\tick}\%},
       xmajorgrids,axis lines*=left,enlarge y limits=.07,
       nodes near coords={\pgfmathprintnumber[fixed,precision=2]{\pgfplotspointmeta}\%},
